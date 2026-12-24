@@ -1,29 +1,6 @@
 {
   "tasks": {
-    "build": {
-      "dependsOn": [
-        "^build"
-      ],
-      "outputs": [
-        "dist/**"
-      ]
-    },
-    "check": {
-      "dependsOn": [
-        "^build"
-      ]
-    },
-    "@gideonjr/docs#build": {
-      "dependsOn": [
-        "^build"
-      ],
-      "outputs": [
-        "out/**"
-      ],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/docs/generated/**"
-      ]
-    }
+    "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
+    "check": { "dependsOn": ["^build"] }
   }
 }

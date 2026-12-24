@@ -8,4 +8,8 @@ code-connect.json
 .next/
 out/
 *.tsbuildinfo
-apps/docs/Usoro.html
+.DS_Store
+
+# Keep the separately licensed docs app and local archives out of this checkout.
+/apps/docs/
+*.zip

@@ -6,18 +6,14 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "build": "turbo run build --filter=@gideonjr/ui --filter=@gideonjr/contracts",
+    "build": "turbo run build",
     "check": "turbo run check && tsc --noEmit",
     "reference": "node examples/generate.mjs",
     "test": "pnpm build && pnpm check && pnpm reference && node --test tests/*.test.mjs",
     "storybook": "pnpm build && storybook dev -p 6006",
     "build:storybook": "pnpm build && storybook build",
     "test:browser": "node tests/browser.mjs",
-    "figma:parse": "figma connect parse -o code-connect.json",
-    "docs:prepare": "pnpm build && pnpm reference",
-    "docs": "pnpm docs:prepare && pnpm --filter @gideonjr/docs dev",
-    "docs:build": "pnpm docs:prepare && pnpm --filter @gideonjr/docs build",
-    "test:docs": "node tests/docs.mjs"
+    "figma:parse": "figma connect parse -o code-connect.json"
   },
   "devDependencies": {
     "@figma/code-connect": "^2.2.0",

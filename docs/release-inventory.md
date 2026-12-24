@@ -24,7 +24,7 @@ The enum adapter does not translate arbitrary label text. Label is a separate st
 
 ### Tokens
 
-The [theme](../packages/ui/src/theme.css) defines action, on-action, surface, ink, muted, outline and error. The generated CSS uses the `--gj-color-` prefix. Current contract references are action, on-action and surface for Button, action and outline for Checkbox, and error and outline for TextField. These lists are partial. Compare the compiled styles, the violet Storybook overrides and the Figma modes before closing R3.
+The [theme](../packages/ui/src/theme.css) defines action, on-action, surface, ink, muted, outline and error. The generated CSS uses the `--gj-color-` prefix. Button uses action, on-action and surface. Checkbox also uses ink and outline. TextField uses action, surface, ink, muted, outline and error. The token coverage test compares these records with static theme utilities in the starter components. Compare the compiled styles, the violet Storybook overrides and the Figma modes before closing R3.
 
 ## Minimum inputs and evidence
 

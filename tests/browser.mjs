@@ -27,7 +27,10 @@ try {
   const input = page.getByRole("textbox", { name: "Display name" }),
     check = page.getByRole("checkbox"),
     submit = page.getByRole("button", { name: "Save changes" });
-  assert.equal(await submit.evaluate(el => getComputedStyle(el).backgroundColor), "rgb(126, 55, 190)");
+  assert.equal(
+    await submit.evaluate((el) => getComputedStyle(el).backgroundColor),
+    "rgb(126, 55, 190)",
+  );
   await input.fill("G");
   await submit.click();
   await page.getByText("Enter at least two characters.").waitFor();
@@ -58,6 +61,19 @@ try {
     await page.getByRole(role).waitFor({ state: "attached" });
     assert.ok(await page.getByRole(role).isDisabled());
   }
+  await visit("components-button--custom-classes");
+  const custom = page.locator('[data-slot="button"]');
+  assert.equal(
+    await custom.evaluate((el) => getComputedStyle(el).paddingLeft),
+    "12px",
+  );
+  await visit("components-checkbox--state-classes");
+  const root = page.locator('[data-slot="checkbox"]');
+  assert.match(await root.getAttribute("class"), /gj:text-muted/);
+  await root.click();
+  await page.waitForSelector('[data-slot="checkbox"][data-selected]');
+  assert.match(await root.getAttribute("class"), /gj:font-semibold/);
+  assert.doesNotMatch(await root.getAttribute("class"), /gj:text-muted/);
   console.log(
     "Passed validation, Tab/Space, edit preservation, mobile width, retry, reset and disabled controls.",
   );

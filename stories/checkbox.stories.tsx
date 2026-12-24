@@ -7,3 +7,14 @@ export const Disabled = { args: { ...Default.args, isDisabled: true } };
 export const SelectedDisabled = {
   args: { ...Selected.args, isDisabled: true },
 };
+export const StateClasses = {
+  render: () => (
+    <Checkbox
+      className={({ isSelected }) =>
+        isSelected ? "gj:font-semibold" : "gj:text-muted"
+      }
+    >
+      Show my name on my profile
+    </Checkbox>
+  ),
+};

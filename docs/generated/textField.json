@@ -4,7 +4,7 @@
     "enum-map"
   ],
   "id": "text-field",
-  "sourceVersion": "0.0.3",
+  "sourceVersion": "0.0.5",
   "importPath": "@gideonjr/ui/text-field",
   "exportName": "TextField",
   "booleanProps": [

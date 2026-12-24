@@ -1,6 +1,6 @@
 # Usoro
 
-**Design engineering infrastructure by Gideon Jr.** · Preview 0.0.3
+**Design engineering infrastructure by Gideon Jr.** · Preview 0.0.5
 
 [Usoro](https://nkowaokwu.com/word?word=usoro) is an Igbo word for a system, pattern or process. Use the tools together or add a single capability to an existing design system.
 
@@ -11,6 +11,8 @@
 Usoro is the product name. The workspace uses `@gideonjr/ui` and `@gideonjr/contracts`. These imports work inside this repository. No public npm release is required.
 
 The violet theme lives in `.storybook/usoro.css`. Remove that import to compare the blue default used in Figma. Theme changes do not affect a consuming team's defaults.
+
+See [Component authoring](docs/authoring.md) for typed variants, state callbacks and styling hooks.
 
 ## Run the comparison
 

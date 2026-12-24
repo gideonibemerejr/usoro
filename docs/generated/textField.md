@@ -1,4 +1,4 @@
-# TextField · 0.0.3
+# TextField · 0.0.5
 
 Supply label. Invalid needs an explicit error string from validation. Ask for the message if missing. Keep the current value.
 

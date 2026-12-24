@@ -1,5 +1,5 @@
 import { cva } from "class-variance-authority";
-export const buttonStyles = cva(
+export const buttonVariants = cva(
   "gj:inline-flex gj:items-center gj:justify-center gj:rounded-lg gj:border gj:border-solid gj:px-4 gj:font-semibold gj:focus-visible:outline-2 gj:focus-visible:outline-offset-4 gj:focus-visible:outline-action gj:disabled:opacity-50",
   {
     variants: {

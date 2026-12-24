@@ -4,7 +4,7 @@
     "enum-map"
   ],
   "id": "checkbox",
-  "sourceVersion": "0.0.5",
+  "sourceVersion": "0.0.6",
   "importPath": "@gideonjr/ui/checkbox",
   "exportName": "Checkbox",
   "booleanProps": [

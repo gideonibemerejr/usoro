@@ -85,6 +85,25 @@ export function Save() {
 
 Use within a form. Override --gj-color-action and --gj-color-on-action together and check contrast. No packages have been published.
 
+## Review a transaction
+
+Run `pnpm storybook` and open Components → Dialog → Transaction Review. Edit the note on fictional transaction TX-1042. The first save fails intentionally. Retry to save in memory. Escape or Cancel discards the current draft and returns focus to the trigger. Read Only has no edit controls. There is no backend.
+
+```tsx
+import { Button } from "@gideonjr/ui/button"
+import { Dialog } from "@gideonjr/ui/dialog"
+
+export function Payment() {
+  return (
+    <Dialog title="Payment details" trigger={<Button>View details</Button>}>
+      <p>Payment TX-1042 was received on December 18.</p>
+    </Dialog>
+  )
+}
+```
+
+Use a React Aria compatible trigger. Provide a visible title and localize closeLabel when needed. For controlled use, pass isOpen and onOpenChange together. Outside clicks dismiss only with isDismissable. The [Dialog contract](contracts/components/dialog.json) includes composition metadata. Its Figma choices are proposed. The generator only emits Code Connect templates for the three original sets.
+
 ## Try the profile editor
 
 Run `pnpm storybook` after installing and open Patterns → Profile → Save And Retry. Edit the name and toggle visibility with Space. A single character triggers validation. The first valid submission simulates a failure. Retry succeeds with the edits intact. Cancel restores the original fixture. This demo has no backend.

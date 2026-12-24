@@ -80,6 +80,21 @@ for (const { id, file } of declarations) {
       checkValues(props, record, prop);
     for (const prop of record.booleanProps ?? [])
       assert.ok(Object.hasOwn(record.props, prop), prop);
+    if (id === "dialog") {
+      const recipe = parameter(file, "dialogVariants");
+      checkValues(recipe, record, "size");
+      assert.deepEqual(record.composition.required, [
+        "trigger",
+        "title",
+        "children",
+      ]);
+      for (const name of record.composition.required) {
+        const symbol = props.getProperty(name);
+        assert.ok(symbol && !(symbol.flags & ts.SymbolFlags.Optional), name);
+      }
+      for (const name of record.composition.controlled)
+        assert.ok(props.getProperty(name), name);
+    }
     if (id === "button") {
       const recipe = parameter(file, "buttonVariants");
       const axes = recipe

@@ -31,9 +31,13 @@ test("all layer combinations preserve independence and workspace identity", (t) 
     const name = "studio-" + mask;
     const dir = scaffold(name, layers, root);
     const pkg = read(dir, "package.json");
+    const bindings = read(dir, "usoro.json").figmaBindings;
+    assert.equal(bindings.includes("dialog"), false);
+    assert.equal(existsSync(join(dir,"contracts/components/dialog.json")),layers.includes("contracts"));
     assert.equal(pkg.name, name);
     assert.deepEqual(read(dir, "usoro.json").layers, layers);
     for (const [layer, path, script] of [
+      ["ui", "packages/ui/src/dialog/dialog.tsx", "storybook"],
       ["ui", "packages/ui/src/button/button.tsx", "storybook"],
       ["contracts", "packages/contracts/src/component.ts", "contracts"],
       ["figma", "figma/button.figma.ts", "figma:parse"],
@@ -52,7 +56,7 @@ test("all layer combinations preserve independence and workspace identity", (t) 
     assert.equal(Boolean(pkg.dependencies?.zod), layers.includes("contracts"));
     if (layers.includes("docs")) {
       const html = render(name, read(dir, "contracts/contracts.json"));
-      for (const label of ["Button", "TextField", "Checkbox"])
+      for (const label of ["Button", "TextField", "Checkbox", "Dialog"])
         assert.ok(html.includes(label));
     }
   }

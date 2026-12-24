@@ -71,7 +71,8 @@ export function scaffold(
         pkg.devDependencies[key] = root.devDependencies[key];
       });
     const has = (layer) => selected.includes(layer);
-    const ids = ["button", "checkbox", "text-field"];
+    const figmaIds = ["button", "checkbox", "text-field"];
+    const ids = [...figmaIds, "dialog"];
     const guide = [
       "# " + name,
       "Layers: " + selected.join(", "),
@@ -163,7 +164,7 @@ export function scaffold(
       const figma = JSON.parse(source("figma.config.json"));
       figma.codeConnect.parser = "react";
       write("figma.config.json", json(figma));
-      for (const id of ids) copy("figma/" + id + ".figma.ts");
+      for (const id of figmaIds) copy("figma/" + id + ".figma.ts");
       dev("@figma/code-connect");
       pkg.scripts["figma:parse"] = root.scripts["figma:parse"];
       guide.push(
@@ -190,7 +191,8 @@ export function scaffold(
       json({
         name,
         layers: selected,
-        components: ids,
+        components: selected.length === 1 && has("figma") ? figmaIds : ids,
+        figmaBindings: has("figma") ? figmaIds : [],
         uiSourceVersion: JSON.parse(source("packages/ui/package.json")).version,
       }),
     );

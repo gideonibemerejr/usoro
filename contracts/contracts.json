@@ -5,7 +5,7 @@
       "enum-map"
     ],
     "id": "button",
-    "sourceVersion": "0.0.5",
+    "sourceVersion": "0.0.6",
     "importPath": "@gideonjr/ui/button",
     "exportName": "Button",
     "props": {
@@ -56,7 +56,7 @@
       "enum-map"
     ],
     "id": "checkbox",
-    "sourceVersion": "0.0.5",
+    "sourceVersion": "0.0.6",
     "importPath": "@gideonjr/ui/checkbox",
     "exportName": "Checkbox",
     "booleanProps": [
@@ -102,13 +102,76 @@
       }
     }
   },
+  "dialog": {
+    "schemaVersion": "1.0.0",
+    "requiredCapabilities": [
+      "enum-map"
+    ],
+    "id": "dialog",
+    "sourceVersion": "0.0.6",
+    "importPath": "@gideonjr/ui/dialog",
+    "exportName": "Dialog",
+    "booleanProps": [
+      "isDismissable"
+    ],
+    "props": {
+      "size": [
+        "sm",
+        "md"
+      ],
+      "isDismissable": [
+        "true",
+        "false"
+      ]
+    },
+    "tokens": [
+      "--gj-color-surface",
+      "--gj-color-ink",
+      "--gj-color-muted",
+      "--gj-color-action"
+    ],
+    "guidance": "Use a React Aria compatible trigger, a visible title and children. Pair isOpen with onOpenChange for controlled use. Escape and Close dismiss. Outside dismissal defaults to false. Preserve edits after failure. Figma bindings are proposed.",
+    "designOnly": [
+      "Hover",
+      "Focus"
+    ],
+    "mappings": {
+      "Size": {
+        "prop": "size",
+        "values": {
+          "Small": "sm",
+          "Medium": "md"
+        }
+      },
+      "Outside dismiss": {
+        "prop": "isDismissable",
+        "values": {
+          "True": "true",
+          "False": "false"
+        }
+      }
+    },
+    "composition": {
+      "required": [
+        "trigger",
+        "title",
+        "children"
+      ],
+      "controlled": [
+        "isOpen",
+        "onOpenChange"
+      ],
+      "focus": "Contain Tab and Shift+Tab. Restore focus to the trigger on close."
+    },
+    "figmaStatus": "proposed"
+  },
   "text-field": {
     "schemaVersion": "1.0.0",
     "requiredCapabilities": [
       "enum-map"
     ],
     "id": "text-field",
-    "sourceVersion": "0.0.5",
+    "sourceVersion": "0.0.6",
     "importPath": "@gideonjr/ui/text-field",
     "exportName": "TextField",
     "booleanProps": [

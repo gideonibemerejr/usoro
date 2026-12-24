@@ -22,7 +22,11 @@ const run = async (cmd, ...args) => {
 };
 const bin = (name) => join(cwd, "node_modules/.bin", name);
 const server = createServer((req, res) => {
-  if (!/^\/(contracts|button|core|checkbox|text-field)\.json$/.test(req.url)) {
+  if (
+    !/^\/(contracts|button|core|dialog|checkbox|text-field)\.json$/.test(
+      req.url,
+    )
+  ) {
     return res.writeHead(404).end();
   }
   res.setHeader("Content-Type", "application/json");
@@ -143,11 +147,13 @@ try {
     'import { Button } from "./components/ui/usoro/button/button";\n<Button variant="primary" size="sm">Save</Button>;',
   );
   assert.ok((await check()).includes("gj\\:bg-action"));
-  await add("@usoro/checkbox", "@usoro/text-field");
-  for (const name of ["checkbox", "text-field"]) {
+  await add("@usoro/checkbox", "@usoro/text-field", "@usoro/dialog");
+  for (const name of ["checkbox", "text-field", "dialog"]) {
     assert.ok(existsSync(join(cwd, ui + name + "/" + name + ".tsx")));
   }
-  assert.ok((await check()).includes("gj\\:text-error"));
+  const css = await check();
+  assert.ok(css.includes("gj\\:text-error"));
+  assert.ok(css.includes("gj\\:max-w-lg"));
 } finally {
   server.close();
   rmSync(cwd, { recursive: true, force: true });

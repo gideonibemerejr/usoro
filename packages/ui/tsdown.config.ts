@@ -1,6 +1,7 @@
 import { defineConfig } from "tsdown";
 export default defineConfig({
   entry: {
+    dialog: "src/dialog/dialog.tsx",
     button: "src/button/button.tsx",
     checkbox: "src/checkbox/checkbox.tsx",
     "text-field": "src/text-field/text-field.tsx",

@@ -1,6 +1,7 @@
 @layer theme, utilities;
 @import "tailwindcss/theme.css" layer(theme) prefix(gj);
 @import "tailwindcss/utilities.css" layer(utilities) prefix(gj) source(none);
+@source "./dialog/dialog.tsx";
 @source "./button/button.variants.ts";
 @theme {
   --color-action: #263db0;

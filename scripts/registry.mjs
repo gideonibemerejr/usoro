@@ -28,13 +28,14 @@ item(
   ["clsx", "tailwind-merge"],
   ["lib/classes.ts", "theme.css"],
 );
-for (const name of ["button", "checkbox", "text-field"]) {
+for (const name of ["button", "checkbox", "text-field", "dialog"]) {
   const packages = ["react-aria-components"];
   const paths = [name + "/" + name + ".tsx"];
   if (name === "button") {
     packages.push("class-variance-authority");
     paths.push("button/button.variants.ts");
   }
+  if (name === "dialog") packages.push("class-variance-authority");
   item(name, "registry:ui", packages, paths);
 }
 

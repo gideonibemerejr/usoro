@@ -11,4 +11,4 @@ Pass a visible string as children. Use boolean props. Pair isSelected with onCha
 
 Design only · Hover, Focus
 
-Tokens · --gj-color-action, --gj-color-outline
+Tokens · --gj-color-action, --gj-color-on-action, --gj-color-surface, --gj-color-ink, --gj-color-outline

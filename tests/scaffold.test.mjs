@@ -11,6 +11,7 @@ import {
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import test from "node:test";
+import { populate } from "../scripts/handoff.mjs";
 import { scaffold } from "../scripts/create-usoro.mjs";
 import { render } from "../scripts/serve-docs.mjs";
 
@@ -41,6 +42,8 @@ test("all layer combinations preserve independence and workspace identity", (t) 
       assert.equal(existsSync(join(dir, path)), layers.includes(layer));
       assert.equal(Boolean(pkg.scripts[script]), layers.includes(layer));
     }
+    assert.equal(existsSync(join(dir, "figma/handoff.html")), layers.includes("figma"));
+    assert.equal(existsSync(join(dir, "scripts/handoff.mjs")), layers.includes("figma") && layers.includes("contracts"));
     assert.equal(Boolean(pkg.devDependencies.react), layers.includes("ui"));
     assert.equal(
       Boolean(pkg.devDependencies["@figma/code-connect"]),
@@ -92,4 +95,12 @@ test("escape team-supplied guidance and names in the docs", () => {
     { ...JSON.parse(record), guidance: "<img onerror=alert(1)>" },
   ]);
   assert.ok(!html.includes("<script>") && html.includes("&lt;img"));
+});
+
+test("offline handoff matches the catalog and escapes script terminators", () => {
+  const html = readFileSync("figma/handoff.html", "utf8");
+  const records = read(".", "contracts/contracts.json");
+  assert.equal(populate(html, records), html, "Run node scripts/handoff.mjs");
+  const hostile = "</script><script>alert(1)</script>";
+  assert.ok(!populate(html, { guidance: hostile }).includes(hostile));
 });

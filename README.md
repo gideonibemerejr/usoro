@@ -5,7 +5,7 @@
 [Usoro](https://nkowaokwu.com/word?word=usoro) is an Igbo word for a system, pattern or process. Use the tools together or add a single capability to an existing design system.
 
 - **Existing team** — Start with the three Button catalogs below. Keep your own component names, imports, tokens and conventions.
-- **Designers** — Open the [Figma starter](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=3-95) and inspect the profile editing pattern.
+- **Designers** — Open the [Figma starter](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=3-95) and follow the [free Figma guide](figma/START.md). Download figma/handoff.html and open it locally without npm or Dev Mode.
 - **React teams** — [Install individual components with shadcn](docs/registry.md) and edit the source in your app.
 - **New project** — Create a local workspace with the layers you need.
 

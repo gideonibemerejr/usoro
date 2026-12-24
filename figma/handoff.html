@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Usoro · Local handoff</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#202023;font:16px/1.5 system-ui,sans-serif}
+main{width:min(940px,90%);margin:4vh auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid #b7b7b3}
+strong{font-size:25px;letter-spacing:-1px}
+small,h2{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.2px}
+h1{font-size:clamp(38px,6vw,72px);letter-spacing:-.055em;line-height:1.08;margin:40px 0 12px}
+p{max-width:62ch;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:2fr 3fr;gap:12px;margin:32px 0}
+section{background:white;padding:clamp(20px,3vw,36px);border-radius:12px;min-width:0}
+h2{color:#6242ce;margin:0 0 24px}
+label{display:block;font-size:14px;font-weight:600;margin-top:18px}
+select{display:block;width:100%;padding:12px;font:inherit;border:1px solid #b1b0bc;border-radius:6px;background:white;color:inherit;margin-top:5px}
+select:focus-visible{outline:3px solid #7852db;outline-offset:3px}
+section+section{background:#211e2e;color:#fafaff}
+section+section h2{color:#c7b2ff}
+pre{font:15px/1.8 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:20px 0 32px}
+#result{color:#beefd5;font-weight:600}
+#result.review{color:#ffca8e}
+#guide{font-size:15px;color:#ddd9ee}
+footer{border:0;border-top:1px solid #b7b7b3;font-size:14px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+<header><strong>Usoro</strong><small>01 / Local handoff</small></header>
+<h1>From Figma to props</h1>
+<p>Match a choice from your local component set. This reference uses the starter contracts and does not read or update your Figma file.</p>
+<div class="grid">
+<section>
+<h2>Design choice</h2>
+<label>Component<select id="component"></select></label>
+<label>Property<select id="property"></select></label>
+<label>Value<select id="value"></select></label>
+</section>
+<section aria-live="polite">
+<h2 id="version">React</h2>
+<div id="result"></div>
+<pre id="code"></pre>
+<p id="guide"></p>
+</section>
+</div>
+<footer>Compare each property separately. If the names differ, ask the component maintainer before translating.</footer>
+</main>
+<script id="records" type="application/json">{"button":{"schemaVersion":"1.0.0","requiredCapabilities":["enum-map"],"id":"button","sourceVersion":"0.0.5","importPath":"@gideonjr/ui/button","exportName":"Button","props":{"variant":["primary","secondary"],"size":["sm","md"],"type":["button","reset","submit"]},"tokens":["--gj-color-action","--gj-color-on-action","--gj-color-surface"],"guidance":"Use a verb as the label. Reserve primary for the main action. Set type=\"submit\" only for form submission. Defaults are primary, md and button.","designOnly":["Hover","Focus"],"mappings":{"Variant":{"prop":"variant","values":{"Primary":"primary","Secondary":"secondary"}},"Size":{"prop":"size","values":{"Small":"sm","Medium":"md"}}}},"checkbox":{"schemaVersion":"1.0.0","requiredCapabilities":["enum-map"],"id":"checkbox","sourceVersion":"0.0.5","importPath":"@gideonjr/ui/checkbox","exportName":"Checkbox","booleanProps":["isSelected","isDisabled"],"props":{"isSelected":["true","false"],"isDisabled":["true","false"]},"tokens":["--gj-color-action","--gj-color-on-action","--gj-color-surface","--gj-color-ink","--gj-color-outline"],"guidance":"Pass a visible string as children. Use boolean props. Pair isSelected with onChange for controlled state.","designOnly":["Hover","Focus"],"mappings":{"Selected":{"prop":"isSelected","values":{"True":"true","False":"false"}},"Disabled":{"prop":"isDisabled","values":{"True":"true","False":"false"}}}},"text-field":{"schemaVersion":"1.0.0","requiredCapabilities":["enum-map"],"id":"text-field","sourceVersion":"0.0.5","importPath":"@gideonjr/ui/text-field","exportName":"TextField","booleanProps":["isDisabled"],"props":{"isDisabled":["true","false"]},"tokens":["--gj-color-action","--gj-color-surface","--gj-color-ink","--gj-color-muted","--gj-color-outline","--gj-color-error"],"guidance":"Supply label. Invalid needs an explicit error string from validation. Ask for the message if missing. Keep the current value.","designOnly":["Hover","Focus"],"mappings":{"State":{"prop":"isDisabled","values":{"Default":"false","Disabled":"true"}}}}}</script>
+<script>
+const get = id => document.getElementById(id);
+const catalog = JSON.parse(get("records").textContent);
+const component = get("component"), property = get("property"), value = get("value");
+function fill(menu, names) {
+  menu.replaceChildren(...names.map(name => new Option(name, name)));
+}
+function record() { return catalog[component.value]; }
+function properties() {
+  const c = record();
+  fill(property, [...Object.keys(c.mappings), "Label", ...c.designOnly, "Other"]);
+  values();
+}
+function values() {
+  const m = record().mappings[property.value];
+  const choices = m ? Object.keys(m.values) : [];
+  if (component.value === "text-field" && property.value === "State") choices.push("Invalid");
+  fill(value, m ? [...new Set([...choices,"Other"])] : ["Any"]);
+  value.disabled = !m;
+  render();
+}
+function render() {
+  const c = record(), key = property.value;
+  const m = c.mappings[key];
+  const mapped = m && m.values[value.value];
+  let status = "Review required", detail = "No supported translation. Ask the maintainer.";
+  if (c.designOnly.includes(key)) {
+    status = "Design only";
+    detail = "Check the interaction in the browser. No prop is needed.";
+  } else if (key === "Label") {
+    status = "Text binding";
+    detail = c.id === "text-field" ? 'label="Account name"' : "Use the visible label as children.";
+  } else if (mapped !== undefined && c.props[m.prop]?.includes(mapped)) {
+    status = "Mapped";
+    const literal = c.booleanProps?.includes(m.prop) ? "{" + mapped + "}" : JSON.stringify(mapped);
+    detail = m.prop + "=" + literal;
+  } else if (c.id === "text-field" && value.value === "Invalid") {
+    detail = "Ask for the form’s validation message before setting error. Preserve the input value.";
+  }
+  get("version").textContent = "React / " + c.exportName + " " + c.sourceVersion;
+  get("result").textContent = status;
+  get("result").classList.toggle("review", status === "Review required");
+  get("code").textContent = 'import { ' + c.exportName + ' } from "' + c.importPath + '"\n\n' + detail;
+  get("guide").textContent = c.guidance;
+}
+for (const c of Object.values(catalog)) component.add(new Option(c.exportName,c.id));
+component.onchange = properties;
+property.onchange = values;
+value.onchange = render;
+properties();
+</script>
+</html>

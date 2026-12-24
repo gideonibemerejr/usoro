@@ -32,7 +32,7 @@ export const custom = {
 };
 export const starter = {
   ...base,
-  sourceVersion: "0.0.3",
+  sourceVersion: "0.0.5",
   importPath: "@gideonjr/ui/button",
   props: {
     variant: ["primary", "secondary"],
@@ -55,7 +55,7 @@ export const checkbox = {
   booleanProps: ["isSelected", "isDisabled"],
   id: "checkbox",
   exportName: "Checkbox",
-  sourceVersion: "0.0.3",
+  sourceVersion: "0.0.5",
   importPath: "@gideonjr/ui/checkbox",
   props: { isSelected: ["true", "false"], isDisabled: ["true", "false"] },
   tokens: ["--gj-color-action", "--gj-color-outline"],
@@ -71,7 +71,7 @@ export const textField = {
   booleanProps: ["isDisabled"],
   id: "text-field",
   exportName: "TextField",
-  sourceVersion: "0.0.3",
+  sourceVersion: "0.0.5",
   importPath: "@gideonjr/ui/text-field",
   props: { isDisabled: ["true", "false"] },
   tokens: ["--gj-color-error", "--gj-color-outline"],

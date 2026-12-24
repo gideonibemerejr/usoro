@@ -1,22 +1,27 @@
 "use client";
+import { classes } from "../lib/classes";
 import {
   Checkbox as Control,
   type CheckboxProps as Props,
 } from "react-aria-components";
-export type CheckboxProps = Omit<
-  Props,
-  "children" | "className" | "isIndeterminate"
-> & { children: string };
-export function Checkbox({ children, ...props }: CheckboxProps) {
+export type CheckboxProps = Omit<Props, "children" | "isIndeterminate"> & {
+  children: string;
+};
+export function Checkbox({ children, className, ...props }: CheckboxProps) {
   return (
     <Control
       {...props}
-      className="gj:inline-flex gj:min-h-9 gj:items-center gj:gap-2.5 gj:text-base gj:text-ink gj:data-disabled:opacity-50 gj:data-focus-visible:outline-2 gj:data-focus-visible:outline-offset-4 gj:data-focus-visible:outline-action"
+      data-slot="checkbox"
+      className={classes(
+        "gj:inline-flex gj:min-h-9 gj:items-center gj:gap-2.5 gj:text-base gj:text-ink gj:data-disabled:opacity-50 gj:data-focus-visible:outline-2 gj:data-focus-visible:outline-offset-4 gj:data-focus-visible:outline-action",
+        className,
+      )}
     >
       {({ isSelected }) => (
         <>
           <span
             aria-hidden="true"
+            data-slot="checkbox-indicator"
             className={
               isSelected
                 ? "gj:grid gj:size-5 gj:place-items-center gj:rounded-sm gj:bg-action gj:text-on-action"
@@ -34,7 +39,7 @@ export function Checkbox({ children, ...props }: CheckboxProps) {
               </svg>
             )}
           </span>
-          {children}
+          <span data-slot="checkbox-label">{children}</span>
         </>
       )}
     </Control>

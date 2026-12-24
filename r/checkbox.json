@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "dependencies": [
+    "react-aria-components@^1.12"
+  ],
+  "registryDependencies": [
+    "@usoro/core"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/checkbox/checkbox.tsx",
+      "target": "@ui/usoro/checkbox/checkbox.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport { classes } from \"../lib/classes\";\nimport {\n  Checkbox as Control,\n  type CheckboxProps as Props,\n} from \"react-aria-components\";\nexport type CheckboxProps = Omit<Props, \"children\" | \"isIndeterminate\"> & {\n  children: string;\n};\nexport function Checkbox({ children, className, ...props }: CheckboxProps) {\n  return (\n    <Control\n      {...props}\n      data-slot=\"checkbox\"\n      className={classes(\n        \"gj:inline-flex gj:min-h-9 gj:items-center gj:gap-2.5 gj:text-base gj:text-ink gj:data-disabled:opacity-50 gj:data-focus-visible:outline-2 gj:data-focus-visible:outline-offset-4 gj:data-focus-visible:outline-action\",\n        className,\n      )}\n    >\n      {({ isSelected }) => (\n        <>\n          <span\n            aria-hidden=\"true\"\n            data-slot=\"checkbox-indicator\"\n            className={\n              isSelected\n                ? \"gj:grid gj:size-5 gj:place-items-center gj:rounded-sm gj:bg-action gj:text-on-action\"\n                : \"gj:box-border gj:size-5 gj:rounded-sm gj:border gj:border-solid gj:border-outline gj:bg-surface\"\n            }\n          >\n            {isSelected && (\n              <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\">\n                <path\n                  d=\"M3 8l3 3 7-7\"\n                  fill=\"none\"\n                  stroke=\"currentColor\"\n                  strokeWidth=\"2\"\n                />\n              </svg>\n            )}\n          </span>\n          <span data-slot=\"checkbox-label\">{children}</span>\n        </>\n      )}\n    </Control>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "core",
+  "type": "registry:lib",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.3"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/lib/classes.ts",
+      "target": "@ui/usoro/lib/classes.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { extendTailwindMerge } from \"tailwind-merge\";\n\nconst merge = extendTailwindMerge({ prefix: \"gj\" });\nexport function cn(...values: ClassValue[]) {\n  return merge(clsx(values));\n}\n\n// Resolve overrides after React Aria has computed the current interaction state.\nexport function classes<T>(\n  base: string,\n  override?: string | ((state: T) => string),\n) {\n  return typeof override === \"function\"\n    ? (state: T) => cn(base, override(state))\n    : cn(base, override);\n}\n"
+    },
+    {
+      "path": "packages/ui/src/theme.css",
+      "target": "@ui/usoro/theme.css",
+      "type": "registry:file",
+      "content": "@layer theme, utilities;\n@import \"tailwindcss/theme.css\" layer(theme) prefix(gj);\n@import \"tailwindcss/utilities.css\" layer(utilities) prefix(gj) source(none);\n@source \"./button/button.variants.ts\";\n@theme {\n  --color-action: #263db0;\n  --color-on-action: #ffffff;\n  --color-surface: #ffffff;\n}\n@source \"./checkbox/checkbox.tsx\";\n@source \"./text-field/text-field.tsx\";\n@theme {\n  --color-ink: #15182b;\n  --color-muted: #515971;\n  --color-outline: #737d96;\n  --color-error: #a23223;\n}\n"
+    }
+  ]
+}

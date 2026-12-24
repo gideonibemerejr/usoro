@@ -8,6 +8,8 @@
   "scripts": {
     "build": "turbo run build",
     "check": "turbo run check && tsc --noEmit",
+    "registry": "node scripts/registry.mjs",
+    "test:registry": "node scripts/test-registry.mjs",
     "reference": "node examples/generate.mjs",
     "test": "pnpm build && pnpm check && pnpm reference && node --test tests/*.test.mjs",
     "storybook": "pnpm build && storybook dev -p 6006",

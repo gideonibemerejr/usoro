@@ -1,11 +1,12 @@
 # Usoro
 
-**Design engineering infrastructure by Gideon Jr.** · Preview 0.0.5
+**Design engineering infrastructure by Gideon Jr.** · Preview 0.0.6
 
 [Usoro](https://nkowaokwu.com/word?word=usoro) is an Igbo word for a system, pattern or process. Use the tools together or add a single capability to an existing design system.
 
 - **Existing team** — Start with the three Button catalogs below. Keep your own component names, imports, tokens and conventions.
 - **Designers** — Open the [Figma starter](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=3-95) and inspect the profile editing pattern.
+- **React teams** — [Install individual components with shadcn](docs/registry.md) and edit the source in your app.
 - **New project** — Run Storybook locally to explore all three React components. The generator is still planned.
 
 Usoro is the product name. The workspace uses `@gideonjr/ui` and `@gideonjr/contracts`. These imports work inside this repository. No public npm release is required.

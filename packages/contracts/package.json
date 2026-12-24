@@ -1,0 +1,22 @@
+{
+  "name": "@gideonjr/contracts",
+  "type": "module",
+  "private": true,
+  "version": "0.0.3",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./component": {
+      "types": "./dist/component.d.mts",
+      "import": "./dist/component.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4"
+  }
+}

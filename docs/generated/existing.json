@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requiredCapabilities": [
+    "enum-map"
+  ],
+  "id": "button",
+  "sourceVersion": "0.0.0",
+  "importPath": "@acme/ui/button",
+  "exportName": "Button",
+  "props": {
+    "type": [
+      "button",
+      "reset",
+      "submit"
+    ]
+  },
+  "tokens": [],
+  "guidance": "Use a visible action label. This package exposes native behavior only. Ask before adding visual variants.",
+  "designOnly": [
+    "Hover",
+    "Focus"
+  ],
+  "mappings": {}
+}

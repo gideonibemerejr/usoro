@@ -1,0 +1,291 @@
+@font-face {
+  font-family: Plex;
+  src: url("/ibm-plex-serif400.woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url("/ibm-plex-serif600.woff2");
+  font-weight: 600 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fira;
+  src: url("/fira-code400.woff2");
+  font-display: swap;
+}
+:root {
+  --font-inter: Arial, system-ui, sans-serif;
+  --font-lexend: Plex, Georgia, serif;
+  --font-mono: Fira, monospace;
+  --color-sky-500: #7e37be;
+  --color-sky-600: #7030ac;
+  --color-sky-400: #b98be8;
+  --color-slate-900: #292d32;
+  --color-slate-50: #f2f2f2;
+  --gj-color-action: #7e37be;
+  --gj-color-ink: #292d32;
+  --accent: #7e37be;
+}
+.dark {
+  --accent: #d7acf9;
+  --color-sky-500: #d7acf9;
+}
+.mast {
+  background: #f2f2f2;
+  color: #292d32;
+  border-bottom: 1px solid #d1d1d1;
+}
+.dark .mast {
+  background: #21242a;
+  color: white;
+}
+.mast > div {
+  max-width: 88rem;
+  margin: auto;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 6vw;
+  align-items: center;
+}
+.eyebrow,
+.proof,
+.links,
+.tools,
+.lab summary {
+  font:
+    13px/1.5 Fira,
+    monospace;
+}
+.eyebrow,
+.proof span {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.word {
+  font:
+    600 clamp(5rem, 9vw, 9rem)/1 Plex,
+    serif;
+  letter-spacing: -0.062em;
+  color: var(--accent);
+  margin: 10px 0 16px;
+}
+.mast p {
+  font:
+    400 clamp(20px, 1.8vw, 27px)/1.35 Plex,
+    Georgia;
+  letter-spacing: -0.025em;
+  max-width: 36rem;
+}
+.links {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  margin-top: 26px;
+}
+.links a:first-child {
+  background: #7e37be;
+  color: white;
+  padding: 12px 17px;
+  border-radius: 6px;
+}
+.links a:last-child,
+.tools a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mast figure {
+  height: 315px;
+  background: radial-gradient(#7e37be43 0.85px, transparent 1px) 0 0/15px 15px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid #7e37be55;
+  border-radius: 4px;
+  color: var(--accent);
+}
+.proof {
+  position: absolute;
+  left: 6%;
+  top: 9%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.proof span {
+  font-size: 11px;
+}
+.proof b {
+  font-size: 15px;
+  font-weight: 400;
+}
+.lower {
+  top: auto;
+  left: auto;
+  right: 6%;
+  bottom: 9%;
+  text-align: right;
+}
+.sample {
+  font: 600 18px Arial;
+  background: #7e37be;
+  color: white;
+  padding: 18px 27px;
+  border-radius: 9px;
+  position: relative;
+}
+.sample i {
+  position: absolute;
+  bottom: 100%;
+  left: 22%;
+  height: 48px;
+  width: 1px;
+  background: var(--accent);
+}
+.sample i:last-child {
+  top: 100%;
+  left: 78%;
+}
+.sample i:after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: absolute;
+  top: 0;
+  left: -3px;
+}
+.sample i:last-child:after {
+  top: auto;
+  bottom: 0;
+}
+article h1 {
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.prose h2 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.lab {
+  margin: 24px 0;
+  line-height: 1.5;
+  font-size: 16px;
+  min-width: 0;
+}
+.live {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: #292d32;
+  padding: 36px 20px;
+  border: 1px solid #ccc;
+  min-height: 155px;
+  border-radius: 6px 6px 0 0;
+}
+.live h2 {
+  font: 600 26px Plex;
+}
+.live button,
+.tools button,
+summary,
+select {
+  cursor: pointer;
+}
+.live button:disabled {
+  cursor: not-allowed;
+}
+.live button {
+  line-height: 1.3;
+}
+.live input {
+  line-height: 1.5;
+}
+.tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 14px 0;
+}
+.tools select {
+  border: 1px solid #999;
+  border-radius: 4px;
+  padding: 6px;
+  color: inherit;
+}
+.tools option {
+  color: #292d32;
+  background: white;
+}
+.tools button,
+.tools a,
+.lab summary {
+  color: var(--accent);
+}
+.lab pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #25252e;
+  color: white;
+  padding: 18px;
+  font:
+    13px/1.65 Fira,
+    monospace;
+  max-height: 430px;
+  overflow: auto;
+}
+.lab details {
+  margin-top: 10px;
+}
+.lab summary {
+  padding: 10px 0;
+}
+.lab a:focus-visible,
+.lab button:focus-visible,
+.mast a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .mast > div {
+    padding: 32px 20px;
+    display: block;
+  }
+  .mast figure {
+    margin-top: 32px;
+    height: 240px;
+  }
+  .sample {
+    font-size: 15px;
+    padding: 14px 18px;
+  }
+  .sample i {
+    height: 24px;
+  }
+  .links {
+    gap: 14px;
+  }
+  .proof b {
+    font-size: 13px;
+  }
+  .proof {
+    top: 6%;
+  }
+  .lower {
+    top: auto;
+    bottom: 6%;
+  }
+  .live {
+    padding: 24px 12px;
+  }
+  .lab pre {
+    font-size: 12px;
+  }
+}

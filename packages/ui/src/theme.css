@@ -1,0 +1,17 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(gj);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(gj) source(none);
+@source "./button/button.variants.ts";
+@theme {
+  --color-action: #263db0;
+  --color-on-action: #ffffff;
+  --color-surface: #ffffff;
+}
+@source "./checkbox/checkbox.tsx";
+@source "./text-field/text-field.tsx";
+@theme {
+  --color-ink: #15182b;
+  --color-muted: #515971;
+  --color-outline: #737d96;
+  --color-error: #a23223;
+}

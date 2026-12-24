@@ -1,0 +1,39 @@
+{
+  "name": "@gideonjr/ui",
+  "type": "module",
+  "private": true,
+  "version": "0.0.3",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./button": {
+      "types": "./dist/button.d.mts",
+      "import": "./dist/button.mjs"
+    },
+    "./theme.css": "./dist/theme.css",
+    "./checkbox": {
+      "types": "./dist/checkbox.d.mts",
+      "import": "./dist/checkbox.mjs"
+    },
+    "./text-field": {
+      "types": "./dist/text-field.d.mts",
+      "import": "./dist/text-field.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown && tailwindcss -i src/theme.css -o dist/theme.css --minify",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react-aria-components": "^1.12",
+    "class-variance-authority": "^0.7.1"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  }
+}

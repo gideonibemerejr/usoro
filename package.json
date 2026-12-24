@@ -1,0 +1,41 @@
+{
+  "name": "usoro",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "turbo run build --filter=@gideonjr/ui --filter=@gideonjr/contracts",
+    "check": "turbo run check && tsc --noEmit",
+    "reference": "node examples/generate.mjs",
+    "test": "pnpm build && pnpm check && pnpm reference && node --test tests/*.test.mjs",
+    "storybook": "pnpm build && storybook dev -p 6006",
+    "build:storybook": "pnpm build && storybook build",
+    "test:browser": "node tests/browser.mjs",
+    "figma:parse": "figma connect parse -o code-connect.json",
+    "docs:prepare": "pnpm build && pnpm reference",
+    "docs": "pnpm docs:prepare && pnpm --filter @gideonjr/docs dev",
+    "docs:build": "pnpm docs:prepare && pnpm --filter @gideonjr/docs build",
+    "test:docs": "node tests/docs.mjs"
+  },
+  "devDependencies": {
+    "@figma/code-connect": "^2.2.0",
+    "@gideonjr/contracts": "workspace:*",
+    "@gideonjr/ui": "workspace:*",
+    "@storybook/react-vite": "^10.6.11",
+    "@tailwindcss/cli": "^4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3",
+    "react": "^19",
+    "react-dom": "^19",
+    "storybook": "^10.6.11",
+    "tailwindcss": "^4",
+    "tsdown": "0.23.12",
+    "turbo": "^2.5.0",
+    "typescript": "5.9.3",
+    "vite": "^7.3.8"
+  }
+}

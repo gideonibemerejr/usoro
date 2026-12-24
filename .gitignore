@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.turbo/
+.env*
+*.tgz
+storybook-static/
+code-connect.json
+.next/
+out/
+*.tsbuildinfo
+apps/docs/Usoro.html

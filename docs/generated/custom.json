@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "requiredCapabilities": [
+    "enum-map"
+  ],
+  "id": "button",
+  "sourceVersion": "2.1.0",
+  "importPath": "@example/controls",
+  "exportName": "Button",
+  "props": {
+    "appearance": [
+      "brand",
+      "quiet"
+    ]
+  },
+  "tokens": [
+    "--brand"
+  ],
+  "guidance": "Reserve brand for the main action.",
+  "designOnly": [
+    "Hover",
+    "Focus"
+  ],
+  "mappings": {
+    "Variant": {
+      "prop": "appearance",
+      "values": {
+        "Primary": "brand",
+        "Secondary": "quiet"
+      }
+    }
+  }
+}

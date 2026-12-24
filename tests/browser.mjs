@@ -139,6 +139,69 @@ try {
   console.log(
     "Passed Dialog keyboard containment, focus restoration, dismissal, draft recovery, retry and view-only behavior.",
   );
+
+  const status = page.getByRole("button", { name: /statuses Status/ });
+  const account = page.getByRole("combobox", { name: "Account" });
+  const payroll = page.getByRole("option", { name: "Payroll" });
+  await visit("components-select--status");
+  await status.press("Space");
+  await page.getByRole("option", { name: "Locked", disabled: true }).waitFor();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  const flagged = page.getByRole("button", { name: "Flagged Status" });
+  await flagged.click();
+  await page.getByRole("listbox").waitFor();
+  await page.keyboard.press("Escape");
+  await page.getByRole("listbox").waitFor({ state: "hidden" });
+  assert.ok(await flagged.evaluate((el) => el === document.activeElement));
+  await visit("components-select--disabled");
+  assert.ok(await status.isDisabled());
+  await visit("components-combobox--disabled");
+  assert.ok(await account.isDisabled());
+  await visit("components-combobox--local");
+  await account.fill("zzz");
+  await page.getByText("No matches").waitFor();
+  await account.fill("pa");
+  await payroll.waitFor();
+  assert.equal(await page.getByRole("option").count(), 1);
+  await account.press("ArrowDown");
+  await account.press("Enter");
+  assert.equal(await account.inputValue(), "Payroll");
+
+  await visit("components-combobox--async-search");
+  await page.getByRole("status").filter({ hasText: "3 accounts" }).waitFor();
+  await account.fill("o");
+  await page
+    .locator('[role="status"]')
+    .filter({ hasText: "Searching" })
+    .waitFor();
+  await account.fill("pa");
+  await payroll.waitFor();
+  await page.waitForTimeout(800);
+  assert.deepEqual(await page.getByRole("option").allTextContents(), [
+    "Payroll",
+  ]);
+  await payroll.click();
+  await page.getByText("Selected ID: pay").waitFor();
+  await visit("components-combobox--failed-search");
+  await page.getByRole("button", { name: "Retry search" }).click();
+  await page.getByText("3 accounts").waitFor();
+
+  await visit("components-dialog--transaction-review");
+  await status.click();
+  await page.getByRole("option", { name: "Flagged" }).click();
+  await account.fill("pa");
+  await payroll.waitFor();
+  assert.equal(await page.locator("li:visible article").count(), 1);
+  await payroll.click();
+  await page.getByText("No matching transactions").waitFor();
+  await page.getByRole("button", { name: "Reset filters" }).click();
+  await status.waitFor();
+  assert.equal(await account.inputValue(), "");
+  assert.equal(await page.getByRole("article").count(), 2);
+  console.log(
+    "Passed Select, Combobox, stale search, retry and queue filters.",
+  );
 } finally {
   await browser.close();
 }

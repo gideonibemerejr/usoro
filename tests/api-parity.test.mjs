@@ -80,6 +80,22 @@ for (const { id, file } of declarations) {
       checkValues(props, record, prop);
     for (const prop of record.booleanProps ?? [])
       assert.ok(Object.hasOwn(record.props, prop), prop);
+    if (id === "select" || id === "combobox") {
+      checkValues(parameter(file, id + "Variants"), record, "size");
+      for (const name of record.collection.required) {
+        const symbol = props.getProperty(name);
+        assert.ok(symbol && !(symbol.flags & ts.SymbolFlags.Optional), name);
+      }
+      for (const name of [
+        ...record.collection.controlled,
+        ...(record.collection.query ?? []),
+      ])
+        assert.ok(props.getProperty(name), name);
+      const items = checker.getTypeOfSymbol(props.getProperty("items"));
+      const item = checker.getIndexTypeOfType(items, ts.IndexKind.Number);
+      for (const name of record.collection.itemFields)
+        assert.ok(item?.getProperty(name), name);
+    }
     if (id === "dialog") {
       const recipe = parameter(file, "dialogVariants");
       checkValues(recipe, record, "size");

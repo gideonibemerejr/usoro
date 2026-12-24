@@ -27,10 +27,61 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "options",
+      "type": "registry:lib",
+      "dependencies": [
+        "react-aria-components@^1.23.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@usoro/core"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/lib/options.tsx",
+          "target": "@ui/usoro/lib/options.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "select",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "@usoro/options"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/select/select.tsx",
+          "target": "@ui/usoro/select/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "combobox",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "@usoro/options"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/combobox/combobox.tsx",
+          "target": "@ui/usoro/combobox/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "button",
       "type": "registry:ui",
       "dependencies": [
-        "react-aria-components@^1.12",
+        "react-aria-components@^1.23.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
@@ -54,7 +105,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "dependencies": [
-        "react-aria-components@^1.12"
+        "react-aria-components@^1.23.0"
       ],
       "registryDependencies": [
         "@usoro/core"
@@ -72,7 +123,7 @@
       "name": "text-field",
       "type": "registry:ui",
       "dependencies": [
-        "react-aria-components@^1.12"
+        "react-aria-components@^1.23.0"
       ],
       "registryDependencies": [
         "@usoro/core"
@@ -90,7 +141,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "dependencies": [
-        "react-aria-components@^1.12",
+        "react-aria-components@^1.23.0",
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [

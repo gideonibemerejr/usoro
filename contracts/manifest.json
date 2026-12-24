@@ -4,7 +4,7 @@
   "components": [
     {
       "id": "button",
-      "sourceVersion": "0.0.6",
+      "sourceVersion": "0.0.7",
       "schemaVersion": "1.0.0",
       "exportName": "Button",
       "importPath": "@gideonjr/ui/button",
@@ -12,23 +12,39 @@
     },
     {
       "id": "checkbox",
-      "sourceVersion": "0.0.6",
+      "sourceVersion": "0.0.7",
       "schemaVersion": "1.0.0",
       "exportName": "Checkbox",
       "importPath": "@gideonjr/ui/checkbox",
       "path": "./components/checkbox.json"
     },
     {
+      "id": "combobox",
+      "sourceVersion": "0.0.7",
+      "schemaVersion": "1.0.0",
+      "exportName": "Combobox",
+      "importPath": "@gideonjr/ui/combobox",
+      "path": "./components/combobox.json"
+    },
+    {
       "id": "dialog",
-      "sourceVersion": "0.0.6",
+      "sourceVersion": "0.0.7",
       "schemaVersion": "1.0.0",
       "exportName": "Dialog",
       "importPath": "@gideonjr/ui/dialog",
       "path": "./components/dialog.json"
     },
     {
+      "id": "select",
+      "sourceVersion": "0.0.7",
+      "schemaVersion": "1.0.0",
+      "exportName": "Select",
+      "importPath": "@gideonjr/ui/select",
+      "path": "./components/select.json"
+    },
+    {
       "id": "text-field",
-      "sourceVersion": "0.0.6",
+      "sourceVersion": "0.0.7",
       "schemaVersion": "1.0.0",
       "exportName": "TextField",
       "importPath": "@gideonjr/ui/text-field",

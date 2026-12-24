@@ -2,7 +2,7 @@
 
 Baseline [3817285](https://github.com/gideonibemerejr/usoro/commit/381728573e8fe15e6f2eebde10da1805adb268e9) · Foundation in progress · Target MVP 0.1.0
 
-The repository preview is 0.0.6. UI source is 0.0.6, the contracts workspace package is 0.0.3, and the starter records use schema 1.0.0. These numbers describe different artifacts. The workspace packages are private. No npm release or verified Figma duplicate is implied.
+The repository preview is 0.0.7. UI source is 0.0.7, the contracts workspace package is 0.0.3, and the starter records use schema 1.0.0. These numbers describe different artifacts. The workspace packages are private. No npm release or verified Figma duplicate is implied.
 
 ## What each layer owns
 
@@ -19,6 +19,8 @@ Each ID is also the suffix of its `@gideonjr/ui/` import. Hover and Focus are de
 | [button](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=2-19) · Button | Variant Primary / Secondary → variant primary / secondary. Size Small / Medium → size sm / md. Label → children. | Defaults primary, md, type button. Choose submit or reset only for explicit form behavior. | Both variants at both sizes, hover, keyboard focus, disabled |
 | [checkbox](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=6-62) · Checkbox | Selected → isSelected. Disabled → isDisabled. Both are booleans. Label → children. | A controlled checkbox needs live state and onChange. The template setter is an example. | Selected and unselected, enabled and disabled, hover, keyboard focus, Space |
 | dialog · Dialog (proposed Figma set) | Size Small / Medium → size sm / md. Outside dismiss → isDismissable. Title → title. | Pass a React Aria trigger and children. Pair isOpen with onOpenChange when controlled. No live Figma set or Code Connect binding yet. | Tab and Shift+Tab containment, Escape, Close, outside dismissal, focus return, retry and read-only mode |
+| select · Select (proposed Figma set) | Size Small / Medium → sm / md. Disabled → isDisabled. | Supply label and items. Control selection with value and onChange. | Arrow navigation, unavailable options, Escape, disabled field |
+| combobox · Combobox (proposed Figma set) | Size Small / Medium → sm / md. Disabled → isDisabled. | Keep inputValue separate from the selected ID. Use external filtering for remote results. | Empty results, keyboard selection, loading, stale results, retry |
 | [text-field](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=6-36) · TextField | State Default / Disabled → isDisabled false / true. Label → label. | Invalid needs a real error string. Code Connect references validationMessage. The enum adapter returns review for Invalid. Preserve value and obtain the message. | Default, disabled, description, invalid, hover, keyboard focus |
 
 The enum adapter does not translate arbitrary label text. Label is a separate string binding in each template. These checks describe expected behavior, not a record of completed visual tests.

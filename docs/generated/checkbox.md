@@ -1,4 +1,4 @@
-# Checkbox · 0.0.6
+# Checkbox · 0.0.7
 
 Pass a visible string as children. Use boolean props. Pair isSelected with onChange for controlled state.
 

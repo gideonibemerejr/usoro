@@ -1,6 +1,6 @@
 # Usoro
 
-**Design engineering infrastructure by Gideon Jr.** · Preview 0.0.6
+**Design engineering infrastructure by Gideon Jr.** · Preview 0.0.7
 
 [Usoro](https://nkowaokwu.com/word?word=usoro) is an Igbo word for a system, pattern or process. Use the tools together or add a single capability to an existing design system.
 
@@ -119,3 +119,25 @@ The three figma/*.figma.ts templates reference the original component sets. Run 
 ## Scope
 
 This is an original Turbo workspace. The design variables and hand-maintained catalogs are not synced automatically. Remaining work includes live Code Connect, duplicate verification, Chromatic baselines, additional accessibility checks, CMS providers, redistributable documentation, Changesets and public CLI distribution. npm scope and distribution licenses remain undecided.
+
+## Filter the transaction queue
+
+In Components → Dialog → Transaction Review, choose Flagged and type “pa”. The flagged transaction stays visible until you select Payroll. That account has only a cleared transaction, so the queue shows an empty state. Reset filters restores both rows.
+
+```tsx
+import { Select } from "@gideonjr/ui/select"
+import { Combobox } from "@gideonjr/ui/combobox"
+
+export function Filters() {
+  return (
+    <>
+      <Select label="Status" items={[{ id: "flagged", label: "Flagged" }, { id: "cleared", label: "Cleared" }]} />
+      <Combobox label="Account" items={[{ id: "pay", label: "Payroll" }, { id: "op", label: "Operating" }]} />
+    </>
+  )
+}
+```
+
+Use stable, unique IDs and pass `value` and `onChange` for controlled selection. Set `isDisabled` on an unavailable item. Combobox filters locally by default. For remote data, pass `filterMode="external"`, `inputValue` and `onInputChange`. Keep the query separate from the selected ID. When controlling both, update the displayed label on selection.
+
+The [async story](stories/combobox.stories.tsx) uses `useOptionSearch(query, load)` with a stable loader accepting a query and AbortSignal. The hook ignores superseded results and returns items, status and retry. The example simulates latency and failure locally. The [Select](contracts/components/select.json) and [Combobox](contracts/components/combobox.json) design mappings are proposals pending Figma verification.

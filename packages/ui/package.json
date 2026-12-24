@@ -2,7 +2,7 @@
   "name": "@gideonjr/ui",
   "type": "module",
   "private": true,
-  "version": "0.0.6",
+  "version": "0.0.7",
   "files": [
     "dist"
   ],
@@ -26,6 +26,14 @@
     "./dialog": {
       "types": "./dist/dialog.d.mts",
       "import": "./dist/dialog.mjs"
+    },
+    "./select": {
+      "types": "./dist/select.d.mts",
+      "import": "./dist/select.mjs"
+    },
+    "./combobox": {
+      "types": "./dist/combobox.d.mts",
+      "import": "./dist/combobox.mjs"
     }
   },
   "scripts": {
@@ -35,7 +43,7 @@
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "react-aria-components": "^1.12",
+    "react-aria-components": "^1.23.0",
     "tailwind-merge": "^3.7.3"
   },
   "peerDependencies": {

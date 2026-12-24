@@ -9,7 +9,7 @@
   "requiredCapabilities": [
     "enum-map"
   ],
-  "sourceVersion": "0.0.6",
+  "sourceVersion": "0.0.7",
   "importPath": "@gideonjr/ui/button",
   "props": {
     "variant": [

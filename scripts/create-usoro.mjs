@@ -72,7 +72,7 @@ export function scaffold(
       });
     const has = (layer) => selected.includes(layer);
     const figmaIds = ["button", "checkbox", "text-field"];
-    const ids = [...figmaIds, "dialog"];
+    const ids = [...figmaIds, "dialog", "select", "combobox"];
     const guide = [
       "# " + name,
       "Layers: " + selected.join(", "),
@@ -90,6 +90,7 @@ export function scaffold(
         "packages/ui/src/theme.css",
         "packages/ui/src/button/button.variants.ts",
         "packages/ui/src/lib/classes.ts",
+        "packages/ui/src/lib/options.tsx",
         ".storybook/main.ts",
         ".storybook/preview.ts",
         ".storybook/usoro.css",

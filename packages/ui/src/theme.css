@@ -1,6 +1,9 @@
 @layer theme, utilities;
 @import "tailwindcss/theme.css" layer(theme) prefix(gj);
 @import "tailwindcss/utilities.css" layer(utilities) prefix(gj) source(none);
+@source "./select/select.tsx";
+@source "./combobox/combobox.tsx";
+@source "./lib/options.tsx";
 @source "./dialog/dialog.tsx";
 @source "./button/button.variants.ts";
 @theme {

@@ -18,7 +18,7 @@
       "path": "packages/ui/src/theme.css",
       "target": "@ui/usoro/theme.css",
       "type": "registry:file",
-      "content": "@layer theme, utilities;\n@import \"tailwindcss/theme.css\" layer(theme) prefix(gj);\n@import \"tailwindcss/utilities.css\" layer(utilities) prefix(gj) source(none);\n@source \"./dialog/dialog.tsx\";\n@source \"./button/button.variants.ts\";\n@theme {\n  --color-action: #263db0;\n  --color-on-action: #ffffff;\n  --color-surface: #ffffff;\n}\n@source \"./checkbox/checkbox.tsx\";\n@source \"./text-field/text-field.tsx\";\n@theme {\n  --color-ink: #15182b;\n  --color-muted: #515971;\n  --color-outline: #737d96;\n  --color-error: #a23223;\n}\n"
+      "content": "@layer theme, utilities;\n@import \"tailwindcss/theme.css\" layer(theme) prefix(gj);\n@import \"tailwindcss/utilities.css\" layer(utilities) prefix(gj) source(none);\n@source \"./select/select.tsx\";\n@source \"./combobox/combobox.tsx\";\n@source \"./lib/options.tsx\";\n@source \"./dialog/dialog.tsx\";\n@source \"./button/button.variants.ts\";\n@theme {\n  --color-action: #263db0;\n  --color-on-action: #ffffff;\n  --color-surface: #ffffff;\n}\n@source \"./checkbox/checkbox.tsx\";\n@source \"./text-field/text-field.tsx\";\n@theme {\n  --color-ink: #15182b;\n  --color-muted: #515971;\n  --color-outline: #737d96;\n  --color-error: #a23223;\n}\n"
     }
   ]
 }

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "usoro",
+  "homepage": "https://github.com/gideonibemerejr/usoro",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "core",
+      "type": "registry:lib",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/ui/src/lib/classes.ts",
+          "target": "@ui/usoro/lib/classes.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/ui/src/theme.css",
+          "target": "@ui/usoro/theme.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-aria-components@^1.12",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@usoro/core"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/button/button.tsx",
+          "target": "@ui/usoro/button/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/ui/src/button/button.variants.ts",
+          "target": "@ui/usoro/button/button.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "checkbox",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-aria-components@^1.12"
+      ],
+      "registryDependencies": [
+        "@usoro/core"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/checkbox/checkbox.tsx",
+          "target": "@ui/usoro/checkbox/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "text-field",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-aria-components@^1.12"
+      ],
+      "registryDependencies": [
+        "@usoro/core"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/text-field/text-field.tsx",
+          "target": "@ui/usoro/text-field/text-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

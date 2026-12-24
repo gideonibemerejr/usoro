@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "dependencies": [
+    "react-aria-components@^1.12",
+    "class-variance-authority@^0.7.1"
+  ],
+  "registryDependencies": [
+    "@usoro/core"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/button/button.tsx",
+      "target": "@ui/usoro/button/button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport { classes } from \"../lib/classes\";\nimport {\n  Button as AriaButton,\n  type ButtonProps as AriaProps,\n} from \"react-aria-components\";\nimport type { VariantProps } from \"class-variance-authority\";\nexport { buttonVariants } from \"./button.variants\";\nimport { buttonVariants } from \"./button.variants\";\ntype Choices = VariantProps<typeof buttonVariants>;\nexport type ButtonProps = Omit<AriaProps, \"children\"> & {\n  variant?: NonNullable<Choices[\"variant\"]>;\n  size?: NonNullable<Choices[\"size\"]>;\n  children: string;\n};\nexport function Button({\n  variant = \"primary\",\n  size = \"md\",\n  className,\n  type = \"button\",\n  children,\n  ...props\n}: ButtonProps) {\n  return (\n    <AriaButton\n      {...props}\n      type={type}\n      data-slot=\"button\"\n      data-variant={variant}\n      data-size={size}\n      className={classes(buttonVariants({ variant, size }), className)}\n    >\n      {children}\n    </AriaButton>\n  );\n}\n"
+    },
+    {
+      "path": "packages/ui/src/button/button.variants.ts",
+      "target": "@ui/usoro/button/button.variants.ts",
+      "type": "registry:ui",
+      "content": "import { cva } from \"class-variance-authority\";\nexport const buttonVariants = cva(\n  \"gj:inline-flex gj:items-center gj:justify-center gj:rounded-lg gj:border gj:border-solid gj:px-4 gj:font-semibold gj:focus-visible:outline-2 gj:focus-visible:outline-offset-4 gj:focus-visible:outline-action gj:disabled:opacity-50\",\n  {\n    variants: {\n      variant: {\n        primary: \"gj:bg-action gj:border-action gj:text-on-action\",\n        secondary: \"gj:bg-surface gj:text-action gj:border-action\",\n      },\n      size: { sm: \"gj:min-h-9 gj:text-sm\", md: \"gj:min-h-11 gj:text-base\" },\n    },\n    defaultVariants: { variant: \"primary\", size: \"md\" },\n  },\n);\n"
+    }
+  ]
+}

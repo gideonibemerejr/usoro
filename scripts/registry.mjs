@@ -28,6 +28,16 @@ item(
   ["clsx", "tailwind-merge"],
   ["lib/classes.ts", "theme.css"],
 );
+item(
+  "options",
+  "registry:lib",
+  ["react-aria-components", "class-variance-authority"],
+  ["lib/options.tsx"],
+);
+for (const name of ["select", "combobox"]) {
+  const entry = item(name, "registry:ui", [], [name + "/" + name + ".tsx"]);
+  entry.registryDependencies = ["@usoro/options"];
+}
 for (const name of ["button", "checkbox", "text-field", "dialog"]) {
   const packages = ["react-aria-components"];
   const paths = [name + "/" + name + ".tsx"];

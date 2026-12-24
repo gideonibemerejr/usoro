@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "@usoro/options"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/select/select.tsx",
+      "target": "@ui/usoro/select/select.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport {\n  Button,\n  Label,\n  Select as Control,\n  SelectValue,\n  type SelectProps as Props,\n} from \"react-aria-components\";\nimport { classes } from \"../lib/classes\";\nimport {\n  Options,\n  fieldVariants,\n  type Option,\n  type FieldSize,\n} from \"../lib/options\";\n\nexport { fieldVariants as selectVariants } from \"../lib/options\";\nexport type { Option } from \"../lib/options\";\nexport type SelectProps = Pick<\n  Props<Option>,\n  | \"value\"\n  | \"defaultValue\"\n  | \"onChange\"\n  | \"isDisabled\"\n  | \"className\"\n  | \"name\"\n  | \"placeholder\"\n  | \"onOpenChange\"\n> & {\n  label: string;\n  items: readonly Option[];\n  size?: FieldSize;\n  emptyText?: string;\n};\n\nexport function Select({\n  label,\n  items,\n  size = \"md\",\n  emptyText = \"No options\",\n  className,\n  ...props\n}: SelectProps) {\n  return (\n    <Control<Option>\n      {...props}\n      data-slot=\"select\"\n      data-size={size}\n      className={classes(\n        \"gj:grid gj:min-w-0 gj:gap-1.5 gj:text-ink gj:data-disabled:opacity-50\",\n        className,\n      )}\n    >\n      <Label data-slot=\"select-label\" className=\"gj:text-sm gj:font-semibold\">\n        {label}\n      </Label>\n      <Button data-slot=\"select-trigger\" className={fieldVariants({ size })}>\n        <SelectValue className=\"gj:flex-1 gj:truncate gj:text-left gj:data-placeholder:text-muted\" />\n        <span aria-hidden=\"true\">⌄</span>\n      </Button>\n      <Options items={items} emptyText={emptyText} />\n    </Control>\n  );\n}\n"
+    }
+  ]
+}

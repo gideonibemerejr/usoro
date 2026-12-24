@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { Select } from "@gideonjr/ui/select";
+import { Combobox } from "@gideonjr/ui/combobox";
 import { Dialog } from "@gideonjr/ui/dialog";
 import { Button } from "@gideonjr/ui/button";
 import { TextField } from "@gideonjr/ui/text-field";
@@ -126,25 +128,78 @@ function Transaction({
     </article>
   );
 }
-export const TransactionReview = {
-  render: () => (
-    <ul
-      aria-label="Transactions"
+
+const rows = [
+  { ...flagged, account: "op" },
+  { ...cleared, account: "pay" },
+];
+const statuses = [
+  { id: "all", label: "All statuses" },
+  { id: "Flagged", label: "Flagged" },
+  { id: "Cleared", label: "Cleared" },
+];
+const accounts = [
+  { id: "op", label: "Operating" },
+  { id: "pay", label: "Payroll" },
+];
+function ReviewQueue() {
+  const [status, setStatus] = useState<string | number | null>("all");
+  const [account, setAccount] = useState<string | number | null>(null);
+  const visible = rows.filter(
+    (row) =>
+      (status === "all" || status === row.status) &&
+      (account === null || row.account === account),
+  );
+  return (
+    <main
       style={{
-        listStyle: "none",
-        padding: 0,
-        margin: 0,
+        fontFamily: "system-ui",
+        width: "min(340px,84vw)",
         display: "grid",
-        gap: 12,
+        gap: 14,
       }}
     >
-      <li>
-        <Transaction />
-      </li>
-      <li>
-        <Transaction item={cleared} readOnly />
-      </li>
-    </ul>
-  ),
-};
+      <Select
+        label="Status"
+        items={statuses}
+        value={status}
+        onChange={setStatus}
+      />
+      <Combobox
+        label="Account"
+        placeholder="All accounts"
+        items={accounts}
+        value={account}
+        onChange={setAccount}
+      />
+      <Button
+        variant="secondary"
+        onPress={() => {
+          setAccount(null);
+          setStatus("all");
+        }}
+      >
+        Reset filters
+      </Button>
+      {visible.length === 0 && <p role="status">No matching transactions</p>}
+      <ul
+        aria-label="Transactions"
+        style={{
+          listStyle: "none",
+          padding: 0,
+          margin: 0,
+          display: "grid",
+          gap: 12,
+        }}
+      >
+        {rows.map((row) => (
+          <li key={row.id} hidden={!visible.includes(row)}>
+            <Transaction item={row} readOnly={row.id === cleared.id} />
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+export const TransactionReview = { render: () => <ReviewQueue /> };
 export const ReadOnly = { render: () => <Transaction readOnly /> };

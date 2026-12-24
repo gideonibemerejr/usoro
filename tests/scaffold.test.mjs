@@ -37,6 +37,9 @@ test("all layer combinations preserve independence and workspace identity", (t) 
     assert.equal(pkg.name, name);
     assert.deepEqual(read(dir, "usoro.json").layers, layers);
     for (const [layer, path, script] of [
+      ["ui", "packages/ui/src/select/select.tsx", "storybook"],
+      ["ui", "packages/ui/src/combobox/combobox.tsx", "storybook"],
+      ["ui", "packages/ui/src/lib/options.tsx", "storybook"],
       ["ui", "packages/ui/src/dialog/dialog.tsx", "storybook"],
       ["ui", "packages/ui/src/button/button.tsx", "storybook"],
       ["contracts", "packages/contracts/src/component.ts", "contracts"],
@@ -56,7 +59,7 @@ test("all layer combinations preserve independence and workspace identity", (t) 
     assert.equal(Boolean(pkg.dependencies?.zod), layers.includes("contracts"));
     if (layers.includes("docs")) {
       const html = render(name, read(dir, "contracts/contracts.json"));
-      for (const label of ["Button", "TextField", "Checkbox", "Dialog"])
+      for (const label of ["Button", "TextField", "Checkbox", "Dialog", "Select", "Combobox"])
         assert.ok(html.includes(label));
     }
   }

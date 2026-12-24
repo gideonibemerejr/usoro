@@ -36,3 +36,5 @@ export { default as dialog } from "../contracts/components/dialog.json" with { t
 export { default as starter } from "../contracts/components/button.json" with { type: "json" };
 export { default as checkbox } from "../contracts/components/checkbox.json" with { type: "json" };
 export { default as textField } from "../contracts/components/text-field.json" with { type: "json" };
+export { default as select } from "../contracts/components/select.json" with { type: "json" };
+export { default as combobox } from "../contracts/components/combobox.json" with { type: "json" };

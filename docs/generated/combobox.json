@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "requiredCapabilities": [
+    "enum-map"
+  ],
+  "id": "combobox",
+  "sourceVersion": "0.0.7",
+  "importPath": "@gideonjr/ui/combobox",
+  "exportName": "Combobox",
+  "booleanProps": [
+    "isDisabled"
+  ],
+  "props": {
+    "size": [
+      "sm",
+      "md"
+    ],
+    "isDisabled": [
+      "true",
+      "false"
+    ],
+    "filterMode": [
+      "local",
+      "external"
+    ]
+  },
+  "tokens": [
+    "--gj-color-action",
+    "--gj-color-on-action",
+    "--gj-color-ink",
+    "--gj-color-surface",
+    "--gj-color-outline",
+    "--gj-color-muted"
+  ],
+  "guidance": "Pass a visible label and items with stable unique string or numeric IDs. Use value and onChange for controlled selection. Keep query text separate from selection. Use external filtering for server results and announce loading, errors and empty results. Figma choices are proposed.",
+  "designOnly": [
+    "Hover",
+    "Focus",
+    "Open"
+  ],
+  "mappings": {
+    "Size": {
+      "prop": "size",
+      "values": {
+        "Small": "sm",
+        "Medium": "md"
+      }
+    },
+    "Disabled": {
+      "prop": "isDisabled",
+      "values": {
+        "True": "true",
+        "False": "false"
+      }
+    }
+  },
+  "collection": {
+    "required": [
+      "label",
+      "items"
+    ],
+    "itemFields": [
+      "id",
+      "label"
+    ],
+    "controlled": [
+      "value",
+      "onChange"
+    ],
+    "query": [
+      "inputValue",
+      "onInputChange"
+    ]
+  },
+  "figmaStatus": "proposed"
+}

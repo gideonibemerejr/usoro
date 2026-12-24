@@ -5,7 +5,7 @@
       "enum-map"
     ],
     "id": "button",
-    "sourceVersion": "0.0.6",
+    "sourceVersion": "0.0.7",
     "importPath": "@gideonjr/ui/button",
     "exportName": "Button",
     "props": {
@@ -56,7 +56,7 @@
       "enum-map"
     ],
     "id": "checkbox",
-    "sourceVersion": "0.0.6",
+    "sourceVersion": "0.0.7",
     "importPath": "@gideonjr/ui/checkbox",
     "exportName": "Checkbox",
     "booleanProps": [
@@ -102,13 +102,89 @@
       }
     }
   },
+  "combobox": {
+    "schemaVersion": "1.0.0",
+    "requiredCapabilities": [
+      "enum-map"
+    ],
+    "id": "combobox",
+    "sourceVersion": "0.0.7",
+    "importPath": "@gideonjr/ui/combobox",
+    "exportName": "Combobox",
+    "booleanProps": [
+      "isDisabled"
+    ],
+    "props": {
+      "size": [
+        "sm",
+        "md"
+      ],
+      "isDisabled": [
+        "true",
+        "false"
+      ],
+      "filterMode": [
+        "local",
+        "external"
+      ]
+    },
+    "tokens": [
+      "--gj-color-action",
+      "--gj-color-on-action",
+      "--gj-color-ink",
+      "--gj-color-surface",
+      "--gj-color-outline",
+      "--gj-color-muted"
+    ],
+    "guidance": "Pass a visible label and items with stable unique string or numeric IDs. Use value and onChange for controlled selection. Keep query text separate from selection. Use external filtering for server results and announce loading, errors and empty results. Figma choices are proposed.",
+    "designOnly": [
+      "Hover",
+      "Focus",
+      "Open"
+    ],
+    "mappings": {
+      "Size": {
+        "prop": "size",
+        "values": {
+          "Small": "sm",
+          "Medium": "md"
+        }
+      },
+      "Disabled": {
+        "prop": "isDisabled",
+        "values": {
+          "True": "true",
+          "False": "false"
+        }
+      }
+    },
+    "collection": {
+      "required": [
+        "label",
+        "items"
+      ],
+      "itemFields": [
+        "id",
+        "label"
+      ],
+      "controlled": [
+        "value",
+        "onChange"
+      ],
+      "query": [
+        "inputValue",
+        "onInputChange"
+      ]
+    },
+    "figmaStatus": "proposed"
+  },
   "dialog": {
     "schemaVersion": "1.0.0",
     "requiredCapabilities": [
       "enum-map"
     ],
     "id": "dialog",
-    "sourceVersion": "0.0.6",
+    "sourceVersion": "0.0.7",
     "importPath": "@gideonjr/ui/dialog",
     "exportName": "Dialog",
     "booleanProps": [
@@ -165,13 +241,81 @@
     },
     "figmaStatus": "proposed"
   },
+  "select": {
+    "schemaVersion": "1.0.0",
+    "requiredCapabilities": [
+      "enum-map"
+    ],
+    "id": "select",
+    "sourceVersion": "0.0.7",
+    "importPath": "@gideonjr/ui/select",
+    "exportName": "Select",
+    "booleanProps": [
+      "isDisabled"
+    ],
+    "props": {
+      "size": [
+        "sm",
+        "md"
+      ],
+      "isDisabled": [
+        "true",
+        "false"
+      ]
+    },
+    "tokens": [
+      "--gj-color-action",
+      "--gj-color-on-action",
+      "--gj-color-ink",
+      "--gj-color-surface",
+      "--gj-color-outline",
+      "--gj-color-muted"
+    ],
+    "guidance": "Pass a visible label and items with stable unique string or numeric IDs. Use value and onChange for controlled selection. Use for a finite list. Disable unavailable options with isDisabled. Use Combobox when users need search. Figma choices are proposed.",
+    "designOnly": [
+      "Hover",
+      "Focus",
+      "Open"
+    ],
+    "mappings": {
+      "Size": {
+        "prop": "size",
+        "values": {
+          "Small": "sm",
+          "Medium": "md"
+        }
+      },
+      "Disabled": {
+        "prop": "isDisabled",
+        "values": {
+          "True": "true",
+          "False": "false"
+        }
+      }
+    },
+    "collection": {
+      "required": [
+        "label",
+        "items"
+      ],
+      "itemFields": [
+        "id",
+        "label"
+      ],
+      "controlled": [
+        "value",
+        "onChange"
+      ]
+    },
+    "figmaStatus": "proposed"
+  },
   "text-field": {
     "schemaVersion": "1.0.0",
     "requiredCapabilities": [
       "enum-map"
     ],
     "id": "text-field",
-    "sourceVersion": "0.0.6",
+    "sourceVersion": "0.0.7",
     "importPath": "@gideonjr/ui/text-field",
     "exportName": "TextField",
     "booleanProps": [

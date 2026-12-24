@@ -4,17 +4,28 @@ import test from "node:test";
 
 const read = (path) => readFileSync(path, "utf8");
 const theme = read("packages/ui/src/theme.css");
-const names = [...theme.matchAll(/--color-([\w-]+)\s*:/g)].map(m => m[1]);
+const names = [...theme.matchAll(/--color-([\w-]+)\s*:/g)].map((m) => m[1]);
 
 for (const { id } of JSON.parse(read("contracts/manifest.json")).components) {
   test(id + " declares its static theme colors", () => {
     const { tokens } = JSON.parse(read("contracts/components/" + id + ".json"));
-    const source = read("packages/ui/src/" + id + "/" + id + ".tsx") +
-      (id === "button" ? read("packages/ui/src/button/button.variants.ts") : "");
-    const colors = [...source.matchAll(/gj:(?:[\w-]+:)*(?:bg|text|outline|border)-([\w-]+)/g)]
-      .map(m => m[1]).filter(name => names.includes(name));
+    const source =
+      read("packages/ui/src/" + id + "/" + id + ".tsx") +
+      (["select", "combobox"].includes(id)
+        ? read("packages/ui/src/lib/options.tsx")
+        : "") +
+      (id === "button"
+        ? read("packages/ui/src/button/button.variants.ts")
+        : "");
+    const colors = [
+      ...source.matchAll(/gj:(?:[\w-]+:)*(?:bg|text|outline|border)-([\w-]+)/g),
+    ]
+      .map((m) => m[1])
+      .filter((name) => names.includes(name));
     assert.ok(colors.length, "No matching theme utilities found");
-    assert.deepEqual(tokens.filter(t => t.startsWith("--gj-color-")).sort(),
-      [...new Set(colors)].map(name => "--gj-color-" + name).sort());
+    assert.deepEqual(
+      tokens.filter((t) => t.startsWith("--gj-color-")).sort(),
+      [...new Set(colors)].map((name) => "--gj-color-" + name).sort(),
+    );
   });
 }

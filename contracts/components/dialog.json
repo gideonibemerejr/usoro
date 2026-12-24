@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "requiredCapabilities": ["enum-map"],
   "id": "dialog",
-  "sourceVersion": "0.0.6",
+  "sourceVersion": "0.0.7",
   "importPath": "@gideonjr/ui/dialog",
   "exportName": "Dialog",
   "booleanProps": ["isDismissable"],

@@ -3,7 +3,7 @@
   "name": "dialog",
   "type": "registry:ui",
   "dependencies": [
-    "react-aria-components@^1.12",
+    "react-aria-components@^1.23.0",
     "class-variance-authority@^0.7.1"
   ],
   "registryDependencies": [

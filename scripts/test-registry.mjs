@@ -23,7 +23,7 @@ const run = async (cmd, ...args) => {
 const bin = (name) => join(cwd, "node_modules/.bin", name);
 const server = createServer((req, res) => {
   if (
-    !/^\/(contracts|button|core|dialog|checkbox|text-field)\.json$/.test(
+    !/^\/(contracts|select|combobox|options|button|core|dialog|checkbox|text-field)\.json$/.test(
       req.url,
     )
   ) {
@@ -139,6 +139,11 @@ try {
   );
   assert.equal(bundle.button.importPath, "./Button");
   await run(bin("tsc"), "--noEmit");
+  await add("@usoro/combobox");
+  assert.ok(!existsSync(join(cwd, ui + "select")));
+  assert.ok(existsSync(join(cwd, ui + "lib/options.tsx")));
+  await check();
+  await add("@usoro/select");
   await add("@usoro/button");
   assert.ok(!existsSync(join(cwd, ui + "checkbox")));
   assert.ok(!existsSync(join(cwd, ui + "text-field")));
@@ -148,7 +153,7 @@ try {
   );
   assert.ok((await check()).includes("gj\\:bg-action"));
   await add("@usoro/checkbox", "@usoro/text-field", "@usoro/dialog");
-  for (const name of ["checkbox", "text-field", "dialog"]) {
+  for (const name of ["checkbox", "text-field", "dialog", "select", "combobox"]) {
     assert.ok(existsSync(join(cwd, ui + name + "/" + name + ".tsx")));
   }
   const css = await check();

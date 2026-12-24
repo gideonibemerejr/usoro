@@ -1,4 +1,4 @@
-# Dialog · 0.0.6
+# Dialog · 0.0.7
 
 Use a React Aria compatible trigger, a visible title and children. Pair isOpen with onOpenChange for controlled use. Escape and Close dismiss. Outside dismissal defaults to false. Preserve edits after failure. Figma bindings are proposed.
 

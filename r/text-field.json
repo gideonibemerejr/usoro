@@ -3,7 +3,7 @@
   "name": "text-field",
   "type": "registry:ui",
   "dependencies": [
-    "react-aria-components@^1.12"
+    "react-aria-components@^1.23.0"
   ],
   "registryDependencies": [
     "@usoro/core"

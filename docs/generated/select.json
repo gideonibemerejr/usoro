@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "requiredCapabilities": [
+    "enum-map"
+  ],
+  "id": "select",
+  "sourceVersion": "0.0.7",
+  "importPath": "@gideonjr/ui/select",
+  "exportName": "Select",
+  "booleanProps": [
+    "isDisabled"
+  ],
+  "props": {
+    "size": [
+      "sm",
+      "md"
+    ],
+    "isDisabled": [
+      "true",
+      "false"
+    ]
+  },
+  "tokens": [
+    "--gj-color-action",
+    "--gj-color-on-action",
+    "--gj-color-ink",
+    "--gj-color-surface",
+    "--gj-color-outline",
+    "--gj-color-muted"
+  ],
+  "guidance": "Pass a visible label and items with stable unique string or numeric IDs. Use value and onChange for controlled selection. Use for a finite list. Disable unavailable options with isDisabled. Use Combobox when users need search. Figma choices are proposed.",
+  "designOnly": [
+    "Hover",
+    "Focus",
+    "Open"
+  ],
+  "mappings": {
+    "Size": {
+      "prop": "size",
+      "values": {
+        "Small": "sm",
+        "Medium": "md"
+      }
+    },
+    "Disabled": {
+      "prop": "isDisabled",
+      "values": {
+        "True": "true",
+        "False": "false"
+      }
+    }
+  },
+  "collection": {
+    "required": [
+      "label",
+      "items"
+    ],
+    "itemFields": [
+      "id",
+      "label"
+    ],
+    "controlled": [
+      "value",
+      "onChange"
+    ]
+  },
+  "figmaStatus": "proposed"
+}

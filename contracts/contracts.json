@@ -75,6 +75,9 @@
     },
     "tokens": [
       "--gj-color-action",
+      "--gj-color-on-action",
+      "--gj-color-surface",
+      "--gj-color-ink",
       "--gj-color-outline"
     ],
     "guidance": "Pass a visible string as children. Use boolean props. Pair isSelected with onChange for controlled state.",
@@ -118,8 +121,12 @@
       ]
     },
     "tokens": [
-      "--gj-color-error",
-      "--gj-color-outline"
+      "--gj-color-action",
+      "--gj-color-surface",
+      "--gj-color-ink",
+      "--gj-color-muted",
+      "--gj-color-outline",
+      "--gj-color-error"
     ],
     "guidance": "Supply label. Invalid needs an explicit error string from validation. Ask for the message if missing. Keep the current value.",
     "designOnly": [

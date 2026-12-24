@@ -9,4 +9,4 @@ Supply label. Invalid needs an explicit error string from validation. Ask for th
 
 Design only · Hover, Focus
 
-Tokens · --gj-color-error, --gj-color-outline
+Tokens · --gj-color-action, --gj-color-surface, --gj-color-ink, --gj-color-muted, --gj-color-outline, --gj-color-error

@@ -32,6 +32,7 @@ export const custom = {
 };
 
 // Keep the original comparison names and reference URLs stable.
+export { default as dialog } from "../contracts/components/dialog.json" with { type: "json" };
 export { default as starter } from "../contracts/components/button.json" with { type: "json" };
 export { default as checkbox } from "../contracts/components/checkbox.json" with { type: "json" };
 export { default as textField } from "../contracts/components/text-field.json" with { type: "json" };

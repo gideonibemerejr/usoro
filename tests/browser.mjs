@@ -77,6 +77,68 @@ try {
   console.log(
     "Passed validation, Tab/Space, edit preservation, mobile width, retry, reset and disabled controls.",
   );
+  await visit("components-dialog--transaction-review");
+  const review = page.getByRole("button", { name: "Review transaction" });
+  const dialog = page.getByRole("dialog", { name: "Transaction TX-1042" });
+  const note = dialog.getByRole("textbox", { name: "Review note" });
+  const closed = async () => {
+    await dialog.waitFor({ state: "hidden" });
+    await page.waitForFunction(
+      () => document.activeElement?.textContent === "Review transaction",
+    );
+  };
+  await review.press("Enter");
+  await note.fill("Discard this");
+  for (const key of ["Tab", "Tab", "Tab", "Tab", "Shift+Tab", "Shift+Tab"]) {
+    await page.keyboard.press(key);
+    assert.ok(
+      await dialog.evaluate((el) => el.contains(document.activeElement)),
+      key + " escaped the modal",
+    );
+  }
+  await page.mouse.click(4, 4);
+  // React Aria restores focus on the next frame after a backdrop click.
+  await page.waitForFunction(() =>
+    document.querySelector('[role="dialog"]')?.contains(document.activeElement),
+  );
+  assert.ok(await dialog.isVisible());
+  await page.keyboard.press("Escape");
+  await closed();
+  await review.click();
+  assert.equal(await note.inputValue(), "Check the invoice number.");
+  await note.fill("Invoice 193 confirmed");
+  await dialog.getByRole("button", { name: "Save note" }).click();
+  await dialog.getByRole("alert").waitFor();
+  assert.equal(await note.inputValue(), "Invoice 193 confirmed");
+  assert.ok(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await dialog.getByRole("button", { name: "Try again" }).click();
+  await closed();
+  await page.getByText("Note saved.").waitFor();
+  await review.click();
+  assert.equal(await note.inputValue(), "Invoice 193 confirmed");
+  await note.fill("Unsaved changes");
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await closed();
+  await page.getByText("Invoice 193 confirmed").waitFor();
+  await visit("components-dialog--read-only");
+  await page.getByRole("button", { name: "View transaction" }).click();
+  await dialog.getByText("View only").waitFor();
+  assert.equal(await note.count(), 0);
+  assert.equal(
+    await dialog.getByRole("button", { name: "Save note" }).count(),
+    0,
+  );
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await dialog.waitFor({ state: "hidden" });
+  await visit("components-dialog--basic");
+  await page.getByRole("button", { name: "View details" }).click();
+  const basic = page.getByRole("dialog", { name: "Payment details" });
+  await basic.waitFor();
+  await page.mouse.click(4, 4);
+  await basic.waitFor({ state: "hidden" });
+  console.log(
+    "Passed Dialog keyboard containment, focus restoration, dismissal, draft recovery, retry and view-only behavior.",
+  );
 } finally {
   await browser.close();
 }

@@ -1,4 +1,4 @@
-# Button · 0.0.5
+# Button · 0.0.6
 
 Use a verb as the label. Reserve primary for the main action. Set type="submit" only for form submission. Defaults are primary, md and button.
 

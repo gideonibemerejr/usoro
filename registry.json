@@ -87,6 +87,25 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dialog",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-aria-components@^1.12",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@usoro/core"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/dialog/dialog.tsx",
+          "target": "@ui/usoro/dialog/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "contracts",
       "type": "registry:lib",
       "dependencies": [

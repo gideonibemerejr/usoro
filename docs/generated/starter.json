@@ -4,7 +4,7 @@
     "enum-map"
   ],
   "id": "button",
-  "sourceVersion": "0.0.5",
+  "sourceVersion": "0.0.6",
   "importPath": "@gideonjr/ui/button",
   "exportName": "Button",
   "props": {

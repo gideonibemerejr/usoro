@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:ui",
+  "dependencies": [
+    "react-aria-components@^1.12",
+    "class-variance-authority@^0.7.1"
+  ],
+  "registryDependencies": [
+    "@usoro/core"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/dialog/dialog.tsx",
+      "target": "@ui/usoro/dialog/dialog.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { ReactElement, ReactNode } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport {\n  Button as CloseButton,\n  Dialog as AriaDialog,\n  DialogTrigger,\n  Heading,\n  Modal,\n  ModalOverlay,\n} from \"react-aria-components\";\nimport { cn } from \"../lib/classes\";\n\nexport const dialogVariants = cva(\n  \"gj:box-border gj:w-full gj:max-h-full gj:overflow-y-auto gj:rounded-2xl gj:bg-surface gj:text-ink gj:shadow-xl\",\n  {\n    variants: { size: { sm: \"gj:max-w-sm\", md: \"gj:max-w-lg\" } },\n    defaultVariants: { size: \"md\" },\n  },\n);\n\nexport type DialogProps = {\n  trigger: ReactElement;\n  title: string;\n  children: ReactNode;\n  closeLabel?: string;\n  size?: NonNullable<VariantProps<typeof dialogVariants>[\"size\"]>;\n  isDismissable?: boolean;\n  isOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  className?: string;\n};\n\nexport function Dialog({\n  trigger,\n  title,\n  children,\n  closeLabel = \"Close\",\n  size = \"md\",\n  isDismissable = false,\n  isOpen,\n  onOpenChange,\n  className,\n}: DialogProps) {\n  return (\n    <DialogTrigger isOpen={isOpen} onOpenChange={onOpenChange}>\n      {trigger}\n      <ModalOverlay\n        isDismissable={isDismissable}\n        data-slot=\"dialog-overlay\"\n        className=\"gj:fixed gj:inset-0 gj:z-50 gj:box-border gj:grid gj:place-items-center gj:bg-ink/45 gj:p-4\"\n      >\n        <Modal\n          data-slot=\"dialog-panel\"\n          data-size={size}\n          className={cn(dialogVariants({ size }), className)}\n        >\n          <AriaDialog\n            data-slot=\"dialog\"\n            className=\"gj:box-border gj:p-6 gj:outline-none\"\n          >\n            <div className=\"gj:mb-5 gj:flex gj:items-start gj:justify-between gj:gap-4\">\n              <Heading\n                slot=\"title\"\n                data-slot=\"dialog-title\"\n                className=\"gj:m-0 gj:text-xl gj:font-semibold\"\n              >\n                {title}\n              </Heading>\n              <CloseButton\n                slot=\"close\"\n                aria-label={closeLabel}\n                data-slot=\"dialog-close\"\n                className=\"gj:grid gj:size-9 gj:shrink-0 gj:place-items-center gj:rounded-lg gj:border-0 gj:bg-surface gj:text-xl gj:text-muted gj:hover:bg-ink/10 gj:focus-visible:outline-2 gj:focus-visible:outline-action\"\n              >\n                <span aria-hidden=\"true\">×</span>\n              </CloseButton>\n            </div>\n            {children}\n          </AriaDialog>\n        </Modal>\n      </ModalOverlay>\n    </DialogTrigger>\n  );\n}\n"
+    }
+  ]
+}

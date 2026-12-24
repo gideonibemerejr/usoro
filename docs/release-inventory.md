@@ -2,29 +2,30 @@
 
 Baseline [3817285](https://github.com/gideonibemerejr/usoro/commit/381728573e8fe15e6f2eebde10da1805adb268e9) · Foundation in progress · Target MVP 0.1.0
 
-The repository preview is 0.0.6. UI source is 0.0.5, the contracts workspace package is 0.0.3, and the starter records use schema 1.0.0. These numbers describe different artifacts. The workspace packages are private. No npm release or verified Figma duplicate is implied.
+The repository preview is 0.0.6. UI source is 0.0.6, the contracts workspace package is 0.0.3, and the starter records use schema 1.0.0. These numbers describe different artifacts. The workspace packages are private. No npm release or verified Figma duplicate is implied.
 
 ## What each layer owns
 
 - The editable Figma sets own the design choices and display names. The [Code Connect templates](../figma) describe the intended translation. Check a duplicate in Dev Mode before claiming parity.
-- [UI source](../packages/ui/src) owns exports, prop types and runtime behavior. The Button CVA recipe owns its visual defaults. The theme owns token values. Storybook demonstrates expected states.
+- [UI source](../packages/ui/src) owns exports, prop types and runtime behavior. Button and Dialog CVA recipes own their visual defaults. The theme owns token values. Storybook demonstrates expected states.
 - [Component records](../contracts/components) own reviewed translations and guidance. The [manifest](../contracts/manifest.json), schema, bundle, references and registry payloads are derived. Resolve disagreements with the component maintainer before publishing.
 
 ## Starter components
 
-Each ID is also the suffix of its `@gideonjr/ui/` import. Hover and Focus are design-only in all three records. Keep keyboard focus visible. Never persist interaction states as variant props.
+Each ID is also the suffix of its `@gideonjr/ui/` import. Hover and Focus are design-only in the starter records. Keep keyboard focus visible. Never persist interaction states as variant props.
 
 | ID and original set | Design choices and code | Runtime inputs and review cases | States to verify |
 | --- | --- | --- | --- |
 | [button](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=2-19) · Button | Variant Primary / Secondary → variant primary / secondary. Size Small / Medium → size sm / md. Label → children. | Defaults primary, md, type button. Choose submit or reset only for explicit form behavior. | Both variants at both sizes, hover, keyboard focus, disabled |
 | [checkbox](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=6-62) · Checkbox | Selected → isSelected. Disabled → isDisabled. Both are booleans. Label → children. | A controlled checkbox needs live state and onChange. The template setter is an example. | Selected and unselected, enabled and disabled, hover, keyboard focus, Space |
+| dialog · Dialog (proposed Figma set) | Size Small / Medium → size sm / md. Outside dismiss → isDismissable. Title → title. | Pass a React Aria trigger and children. Pair isOpen with onOpenChange when controlled. No live Figma set or Code Connect binding yet. | Tab and Shift+Tab containment, Escape, Close, outside dismissal, focus return, retry and read-only mode |
 | [text-field](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=6-36) · TextField | State Default / Disabled → isDisabled false / true. Label → label. | Invalid needs a real error string. Code Connect references validationMessage. The enum adapter returns review for Invalid. Preserve value and obtain the message. | Default, disabled, description, invalid, hover, keyboard focus |
 
 The enum adapter does not translate arbitrary label text. Label is a separate string binding in each template. These checks describe expected behavior, not a record of completed visual tests.
 
 ### Tokens
 
-The [theme](../packages/ui/src/theme.css) defines action, on-action, surface, ink, muted, outline and error. The generated CSS uses the `--gj-color-` prefix. Button uses action, on-action and surface. Checkbox also uses ink and outline. TextField uses action, surface, ink, muted, outline and error. The token coverage test compares these records with static theme utilities in the starter components. Compare the compiled styles, the violet Storybook overrides and the Figma modes before closing R3.
+The [theme](../packages/ui/src/theme.css) defines action, on-action, surface, ink, muted, outline and error. The generated CSS uses the `--gj-color-` prefix. Button uses action, on-action and surface. Checkbox also uses ink and outline. TextField uses action, surface, ink, muted, outline and error. Dialog uses ink, surface, muted and action. The token coverage test compares these records with static theme utilities in the starter components. Compare the compiled styles, the violet Storybook overrides and the Figma modes before closing R3.
 
 ## Minimum inputs and evidence
 

@@ -145,6 +145,7 @@ const accounts = [
 function ReviewQueue() {
   const [status, setStatus] = useState<string | number | null>("all");
   const [account, setAccount] = useState<string | number | null>(null);
+  const [query, setQuery] = useState("");
   const visible = rows.filter(
     (row) =>
       (status === "all" || status === row.status) &&
@@ -170,12 +171,18 @@ function ReviewQueue() {
         placeholder="All accounts"
         items={accounts}
         value={account}
-        onChange={setAccount}
+        inputValue={query}
+        onInputChange={setQuery}
+        onChange={(key) => {
+          setAccount(key);
+          setQuery(accounts.find((item) => item.id === key)?.label ?? "");
+        }}
       />
       <Button
         variant="secondary"
         onPress={() => {
           setAccount(null);
+          setQuery("");
           setStatus("all");
         }}
       >

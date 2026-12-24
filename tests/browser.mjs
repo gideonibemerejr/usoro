@@ -165,7 +165,17 @@ try {
   await payroll.waitFor();
   assert.equal(await page.getByRole("option").count(), 1);
   await account.press("ArrowDown");
+  // Wait for the input to point to the highlighted option before committing.
+  await page.waitForFunction(
+    (id) => document.activeElement?.getAttribute("aria-activedescendant") === id,
+    await payroll.getAttribute("id"),
+  );
   await account.press("Enter");
+  await page.getByRole("listbox").waitFor({ state: "hidden" });
+  await page.waitForFunction(
+    (input) => input.value === "Payroll",
+    await account.elementHandle(),
+  );
   assert.equal(await account.inputValue(), "Payroll");
 
   await visit("components-combobox--async-search");

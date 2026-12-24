@@ -1,0 +1,58 @@
+# Usoro release inventory
+
+Baseline [3817285](https://github.com/gideonibemerejr/usoro/commit/381728573e8fe15e6f2eebde10da1805adb268e9) · Foundation in progress · Target MVP 0.1.0
+
+The repository preview is 0.0.6. UI source is 0.0.5, the contracts workspace package is 0.0.3, and the starter records use schema 1.0.0. These numbers describe different artifacts. The workspace packages are private. No npm release or verified Figma duplicate is implied.
+
+## What each layer owns
+
+- The editable Figma sets own the design choices and display names. The [Code Connect templates](../figma) describe the intended translation. Check a duplicate in Dev Mode before claiming parity.
+- [UI source](../packages/ui/src) owns exports, prop types and runtime behavior. The Button CVA recipe owns its visual defaults. The theme owns token values. Storybook demonstrates expected states.
+- [Component records](../contracts/components) own reviewed translations and guidance. The [manifest](../contracts/manifest.json), schema, bundle, references and registry payloads are derived. Resolve disagreements with the component maintainer before publishing.
+
+## Starter components
+
+Each ID is also the suffix of its `@gideonjr/ui/` import. Hover and Focus are design-only in all three records. Keep keyboard focus visible. Never persist interaction states as variant props.
+
+| ID and original set | Design choices and code | Runtime inputs and review cases | States to verify |
+| --- | --- | --- | --- |
+| [button](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=2-19) · Button | Variant Primary / Secondary → variant primary / secondary. Size Small / Medium → size sm / md. Label → children. | Defaults primary, md, type button. Choose submit or reset only for explicit form behavior. | Both variants at both sizes, hover, keyboard focus, disabled |
+| [checkbox](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=6-62) · Checkbox | Selected → isSelected. Disabled → isDisabled. Both are booleans. Label → children. | A controlled checkbox needs live state and onChange. The template setter is an example. | Selected and unselected, enabled and disabled, hover, keyboard focus, Space |
+| [text-field](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=6-36) · TextField | State Default / Disabled → isDisabled false / true. Label → label. | Invalid needs a real error string. Code Connect references validationMessage. The enum adapter returns review for Invalid. Preserve value and obtain the message. | Default, disabled, description, invalid, hover, keyboard focus |
+
+The enum adapter does not translate arbitrary label text. Label is a separate string binding in each template. These checks describe expected behavior, not a record of completed visual tests.
+
+### Tokens
+
+The [theme](../packages/ui/src/theme.css) defines action, on-action, surface, ink, muted, outline and error. The generated CSS uses the `--gj-color-` prefix. Current contract references are action, on-action and surface for Button, action and outline for Checkbox, and error and outline for TextField. These lists are partial. Compare the compiled styles, the violet Storybook overrides and the Figma modes before closing R3.
+
+## Minimum inputs and evidence
+
+| Path | Inputs | Evidence still needed |
+| --- | --- | --- |
+| Start fresh | Workspace name, destination, selected layers, Figma copy | Clean scaffold, local docs and Storybook without credentials, rerun and interrupted setup preserving user edits |
+| Figma alone | Editable duplicate and intended theme | Verify links, naming, modes and extension without npm |
+| Existing Figma | Component URLs, local names, values and code imports | Review proposed bindings, flag ambiguity, verify snippets on the adopter’s file |
+| Existing UI | Actual source version, export, import, allowed props, states, tokens, mappings and guidance | Compare generated references to an installed external API. Keep example catalogs separate. |
+| Existing CMS | Provider, component IDs, approved revision and local fallback | Compare local and Sanity output, private drafts, unavailable provider and rollback |
+
+### Adapter compatibility
+
+Record the source version separately from the schema version. The component reader currently accepts 1.x.y records and the enum-map capability. Preserve unknown optional fields on the record. Reject unsupported major versions or required capabilities. Request review for unsupported choices. Check actual imports, values and version before generation. Version support for Figma rebinding and CMS providers remains undecided.
+
+## Release checks
+
+| Requirement | Acceptance evidence |
+| --- | --- |
+| R1 Installation | Generate a named workspace and run it in a clean directory. Registry installation alone covers a subset. |
+| R2 Design parity | Rebind a duplicate and an existing file. Check each choice, design-only state and unresolved input. |
+| R3 Customization | Compare a second theme across code, docs, stories and Figma. |
+| R4 Quality | Verify accessible names, keyboard behavior, visual baselines and interaction checks for each component. |
+| R5 Knowledge | Compare website and agent facts against the same installed release. Exercise an unsupported choice. |
+| R6 Editorial access | Preview, publish, revise and revert guidance without code. Verify draft isolation. |
+| R7 Portability | Record all five setup paths for MVP. Expand compatibility and recovery cases in beta. |
+| R8 Maintenance | Exercise upgrade and rollback with a deprecated option and local edits before 1.0. |
+
+Run `pnpm test`, `pnpm contracts`, `pnpm registry` and inspect generated diffs. Run `pnpm test:registry` for clean consumer installs, `pnpm figma:parse` for local parsing and `pnpm build:storybook` followed by `pnpm test:browser` for browser interactions. Record skipped checks and hosted prerequisites separately.
+
+Before public distribution, settle npm names, licensing, asset permissions and hosting. Keep separately licensed documentation templates outside the reusable starter. A public repository alone does not settle redistribution rights.

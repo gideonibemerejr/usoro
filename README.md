@@ -7,13 +7,42 @@
 - **Existing team** — Start with the three Button catalogs below. Keep your own component names, imports, tokens and conventions.
 - **Designers** — Open the [Figma starter](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=3-95) and inspect the profile editing pattern.
 - **React teams** — [Install individual components with shadcn](docs/registry.md) and edit the source in your app.
-- **New project** — Run Storybook locally to explore all three React components. The generator is still planned.
+- **New project** — Create a local workspace with the layers you need.
 
 Usoro is the product name. The workspace uses `@gideonjr/ui` and `@gideonjr/contracts`. These imports work inside this repository. No public npm release is required.
 
 The violet theme lives in `.storybook/usoro.css`. Remove that import to compare the blue default used in Figma. Theme changes do not affect a consuming team's defaults.
 
 See [Component authoring](docs/authoring.md) for typed variants, state callbacks and styling hooks.
+
+## Create a workspace
+
+Use Node 24 from a checkout of this repository. The local preview creates a new directory under your current working directory. It never installs dependencies automatically. No npm publication or hosted credentials are required.
+
+```sh
+node scripts/create-usoro.mjs studio
+cd studio
+npm install
+npm run check
+npm run contracts
+npm run figma:parse
+npm run storybook
+```
+
+Start `npm run docs` in a second terminal in the generated directory. The local reference at http://127.0.0.1:4173 reads the contract bundle on refresh. It contains no licensed template assets.
+
+For an independent install, run one of these examples from the checkout.
+
+```sh
+node scripts/create-usoro.mjs atlas --layers contracts
+node scripts/create-usoro.mjs palette --layers ui,docs
+node scripts/create-usoro.mjs bindings --layers figma
+node scripts/create-usoro.mjs reference --layers docs
+```
+
+Choose any combination of ui, contracts, figma and docs. The generated README lists the available commands. The Figma layer includes local templates and a link to the original starter. Duplicate the file manually and rebind the URLs before publishing. Docs without contracts use a snapshot. The contracts layer includes example records that need your own API details.
+
+Use a fresh lowercase name. Existing directories, files and symlinks are refused. A failed copy leaves the destination available for retry. If a process is forcibly killed, inspect any hidden staging directory before removing it. If npm install is interrupted, rerun it inside the generated directory. Keep your edits there.
 
 ## Run the comparison
 
@@ -70,4 +99,4 @@ The three figma/*.figma.ts templates reference the original component sets. Run 
 
 ## Scope
 
-This is an original Turbo workspace. The design variables and hand-maintained catalogs are not synced automatically. Remaining work includes live Code Connect, duplicate verification, Chromatic baselines, additional accessibility checks, CMS providers, redistributable documentation, Changesets and the project generator. npm scope and distribution licenses remain undecided.
+This is an original Turbo workspace. The design variables and hand-maintained catalogs are not synced automatically. Remaining work includes live Code Connect, duplicate verification, Chromatic baselines, additional accessibility checks, CMS providers, redistributable documentation, Changesets and public CLI distribution. npm scope and distribution licenses remain undecided.

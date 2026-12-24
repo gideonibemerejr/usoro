@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "text-field",
+  "exportName": "TextField",
+  "designOnly": [
+    "Hover",
+    "Focus"
+  ],
+  "requiredCapabilities": [
+    "enum-map"
+  ],
+  "booleanProps": [
+    "isDisabled"
+  ],
+  "sourceVersion": "0.0.5",
+  "importPath": "@gideonjr/ui/text-field",
+  "props": {
+    "isDisabled": [
+      "true",
+      "false"
+    ]
+  },
+  "tokens": [
+    "--gj-color-error",
+    "--gj-color-outline"
+  ],
+  "mappings": {
+    "State": {
+      "prop": "isDisabled",
+      "values": {
+        "Default": "false",
+        "Disabled": "true"
+      }
+    }
+  },
+  "guidance": "Supply label. Invalid needs an explicit error string from validation. Ask for the message if missing. Keep the current value."
+}

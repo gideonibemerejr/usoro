@@ -31,9 +31,15 @@ This builds both packages, checks TypeScript, generates Markdown and JSON in doc
 | Variant = Primary | Request review | appearance="brand" | variant="primary" |
 | Focus = Visible | Design only | Design only | Design only |
 
+## Find a component contract
+
+Edit one JSON file per starter component under [contracts/components](contracts/components). Run `pnpm contracts` to rebuild the [manifest](contracts/manifest.json), [schema](contracts/component.schema.json) and [combined bundle](contracts/contracts.json). Use the manifest for discovery or the bundle for a single request. The existing and custom Button adapters stay in examples/catalog.mjs so their shared Button id cannot shadow the starter.
+
+Run `pnpm reference` to refresh the comparison docs and `pnpm registry` to update installable items. The registry payload at r/contracts.json installs the tooling. Teams supply their own reviewed component records.
+
 ## Adopt only the contract
 
-With the [registry configured](docs/registry.md), run `npx shadcn@4.24.1 add @usoro/contracts`. This copies the validator, resolver, fictional Button example and [adaptation guide](docs/contracts.md) into your lib directory. Only Zod is added. Your existing components and agent instructions stay untouched.
+With the [registry configured](docs/registry.md), run `npx shadcn@4.24.1 add @usoro/contracts`. This copies the validator, resolver, index generator, fictional Button example and [adaptation guide](docs/contracts.md) into your lib directory. Only Zod is added. Your existing components and agent instructions stay untouched.
 
 Without shadcn, build packages/contracts and use its component subpath with Zod. No React, Figma or CMS dependency. Copy one example record and declare the actual package version, import, supported values, guidance and mappings. Use resolve for each design choice. A review result must go to the maintainer before generating code. Never turn visual emphasis into form submission. The current records are hand-authored. Checking their accuracy against installed code remains a maintainer responsibility.
 

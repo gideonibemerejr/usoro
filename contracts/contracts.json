@@ -1,0 +1,139 @@
+{
+  "button": {
+    "schemaVersion": "1.0.0",
+    "requiredCapabilities": [
+      "enum-map"
+    ],
+    "id": "button",
+    "sourceVersion": "0.0.5",
+    "importPath": "@gideonjr/ui/button",
+    "exportName": "Button",
+    "props": {
+      "variant": [
+        "primary",
+        "secondary"
+      ],
+      "size": [
+        "sm",
+        "md"
+      ],
+      "type": [
+        "button",
+        "reset",
+        "submit"
+      ]
+    },
+    "tokens": [
+      "--gj-color-action",
+      "--gj-color-on-action",
+      "--gj-color-surface"
+    ],
+    "guidance": "Use a verb as the label. Reserve primary for the main action. Set type=\"submit\" only for form submission. Defaults are primary, md and button.",
+    "designOnly": [
+      "Hover",
+      "Focus"
+    ],
+    "mappings": {
+      "Variant": {
+        "prop": "variant",
+        "values": {
+          "Primary": "primary",
+          "Secondary": "secondary"
+        }
+      },
+      "Size": {
+        "prop": "size",
+        "values": {
+          "Small": "sm",
+          "Medium": "md"
+        }
+      }
+    }
+  },
+  "checkbox": {
+    "schemaVersion": "1.0.0",
+    "requiredCapabilities": [
+      "enum-map"
+    ],
+    "id": "checkbox",
+    "sourceVersion": "0.0.5",
+    "importPath": "@gideonjr/ui/checkbox",
+    "exportName": "Checkbox",
+    "booleanProps": [
+      "isSelected",
+      "isDisabled"
+    ],
+    "props": {
+      "isSelected": [
+        "true",
+        "false"
+      ],
+      "isDisabled": [
+        "true",
+        "false"
+      ]
+    },
+    "tokens": [
+      "--gj-color-action",
+      "--gj-color-outline"
+    ],
+    "guidance": "Pass a visible string as children. Use boolean props. Pair isSelected with onChange for controlled state.",
+    "designOnly": [
+      "Hover",
+      "Focus"
+    ],
+    "mappings": {
+      "Selected": {
+        "prop": "isSelected",
+        "values": {
+          "True": "true",
+          "False": "false"
+        }
+      },
+      "Disabled": {
+        "prop": "isDisabled",
+        "values": {
+          "True": "true",
+          "False": "false"
+        }
+      }
+    }
+  },
+  "text-field": {
+    "schemaVersion": "1.0.0",
+    "requiredCapabilities": [
+      "enum-map"
+    ],
+    "id": "text-field",
+    "sourceVersion": "0.0.5",
+    "importPath": "@gideonjr/ui/text-field",
+    "exportName": "TextField",
+    "booleanProps": [
+      "isDisabled"
+    ],
+    "props": {
+      "isDisabled": [
+        "true",
+        "false"
+      ]
+    },
+    "tokens": [
+      "--gj-color-error",
+      "--gj-color-outline"
+    ],
+    "guidance": "Supply label. Invalid needs an explicit error string from validation. Ask for the message if missing. Keep the current value.",
+    "designOnly": [
+      "Hover",
+      "Focus"
+    ],
+    "mappings": {
+      "State": {
+        "prop": "isDisabled",
+        "values": {
+          "Default": "false",
+          "Disabled": "true"
+        }
+      }
+    }
+  }
+}

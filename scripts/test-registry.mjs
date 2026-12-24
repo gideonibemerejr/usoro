@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import {
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -120,6 +121,19 @@ try {
   `,
   );
   await run(process.execPath, "contract-test.mjs");
+  mkdirSync(join(cwd, "contracts/components"), { recursive: true });
+  const sample = JSON.parse(
+    readFileSync(join(cwd, "lib/usoro/button.example.json"), "utf8"),
+  );
+  write(
+    "contracts/components/button.json",
+    JSON.stringify({ ...sample, importPath: "./Button" }),
+  );
+  await run(process.execPath, "lib/usoro/generate.mjs");
+  const bundle = JSON.parse(
+    readFileSync(join(cwd, "contracts/contracts.json"), "utf8"),
+  );
+  assert.equal(bundle.button.importPath, "./Button");
   await run(bin("tsc"), "--noEmit");
   await add("@usoro/button");
   assert.ok(!existsSync(join(cwd, ui + "checkbox")));

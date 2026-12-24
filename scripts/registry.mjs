@@ -57,6 +57,11 @@ items.push({
       type: "registry:file",
     },
     {
+      path: "packages/contracts/src/generate.mjs",
+      target: "@lib/usoro/generate.mjs",
+      type: "registry:file",
+    },
+    {
       path: "docs/contracts.md",
       target: "@lib/usoro/contracts.md",
       type: "registry:file",

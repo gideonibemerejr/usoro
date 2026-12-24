@@ -10,3 +10,13 @@ The Button in button.example.json is fictional. Never import @example/controls i
 4. In the example, Variant = Primary maps to appearance="brand". A team with a native-only Button should remove this mapping and leave the choice for review.
 
 Link this guide and your reviewed records from your project's agent instructions. Installation does not automatically configure an agent.
+
+## Publish a local index
+
+From the project root, save the adapted record as `contracts/components/button.json`. Use a unique kebab-case filename matching the id for each component. Keep examples outside that directory. Run the installed generator on Node 24, adjusting the lib path for your alias.
+
+```sh
+node lib/usoro/generate.mjs
+```
+
+The generator validates all records before writing any output. Commit the generated schema, manifest and bundle alongside your source records. Point agents to `contracts/manifest.json` and resolve each path relative to the manifest. Consumers that prefer one request can load `contracts/contracts.json`, keyed by component id. Regenerate after changing or removing a record.

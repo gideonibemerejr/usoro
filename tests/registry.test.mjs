@@ -28,6 +28,7 @@ test("contracts install without UI dependencies or component files", () => {
     [
       "@lib/usoro/component.ts",
       "@lib/usoro/button.example.json",
+      "@lib/usoro/generate.mjs",
       "@lib/usoro/contracts.md",
     ],
   );

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "checkbox",
+  "exportName": "Checkbox",
+  "designOnly": [
+    "Hover",
+    "Focus"
+  ],
+  "requiredCapabilities": [
+    "enum-map"
+  ],
+  "booleanProps": [
+    "isSelected",
+    "isDisabled"
+  ],
+  "sourceVersion": "0.0.5",
+  "importPath": "@gideonjr/ui/checkbox",
+  "props": {
+    "isSelected": [
+      "true",
+      "false"
+    ],
+    "isDisabled": [
+      "true",
+      "false"
+    ]
+  },
+  "tokens": [
+    "--gj-color-action",
+    "--gj-color-outline"
+  ],
+  "mappings": {
+    "Selected": {
+      "prop": "isSelected",
+      "values": {
+        "True": "true",
+        "False": "false"
+      }
+    },
+    "Disabled": {
+      "prop": "isDisabled",
+      "values": {
+        "True": "true",
+        "False": "false"
+      }
+    }
+  },
+  "guidance": "Pass a visible string as children. Use boolean props. Pair isSelected with onChange for controlled state."
+}

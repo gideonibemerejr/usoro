@@ -42,7 +42,7 @@ With the same registry configuration, run this command on its own.
 npx shadcn@4.24.1 add @usoro/contracts
 ```
 
-The CLI uses the lib alias, normally `lib/usoro`. It installs Zod 4 and copies `component.ts`, `button.example.json` and `contracts.md`. No Usoro theme, React Aria, or UI components are required. The shadcn project configuration is only needed for this installation method.
+The CLI uses the lib alias, normally `lib/usoro`. It installs Zod 4 and copies `component.ts`, `button.example.json`, `generate.mjs` and `contracts.md`. No Usoro theme, React Aria, or UI components are required. The shadcn project configuration is only needed for this installation method.
 
 Follow [the adaptation guide](contracts.md) before using the sample. Your team owns the reviewed record. Rerun validation when your component API changes.
 

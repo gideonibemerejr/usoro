@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "button",
+  "exportName": "Button",
+  "designOnly": [
+    "Hover",
+    "Focus"
+  ],
+  "requiredCapabilities": [
+    "enum-map"
+  ],
+  "sourceVersion": "0.0.5",
+  "importPath": "@gideonjr/ui/button",
+  "props": {
+    "variant": [
+      "primary",
+      "secondary"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ],
+    "type": [
+      "button",
+      "reset",
+      "submit"
+    ]
+  },
+  "tokens": [
+    "--gj-color-action",
+    "--gj-color-on-action",
+    "--gj-color-surface"
+  ],
+  "mappings": {
+    "Variant": {
+      "prop": "variant",
+      "values": {
+        "Primary": "primary",
+        "Secondary": "secondary"
+      }
+    },
+    "Size": {
+      "prop": "size",
+      "values": {
+        "Small": "sm",
+        "Medium": "md"
+      }
+    }
+  },
+  "guidance": "Use a verb as the label. Reserve primary for the main action. Set type=\"submit\" only for form submission. Defaults are primary, md and button."
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "schema": "./component.schema.json",
+  "components": [
+    {
+      "id": "button",
+      "sourceVersion": "0.0.5",
+      "schemaVersion": "1.0.0",
+      "exportName": "Button",
+      "importPath": "@gideonjr/ui/button",
+      "path": "./components/button.json"
+    },
+    {
+      "id": "checkbox",
+      "sourceVersion": "0.0.5",
+      "schemaVersion": "1.0.0",
+      "exportName": "Checkbox",
+      "importPath": "@gideonjr/ui/checkbox",
+      "path": "./components/checkbox.json"
+    },
+    {
+      "id": "text-field",
+      "sourceVersion": "0.0.5",
+      "schemaVersion": "1.0.0",
+      "exportName": "TextField",
+      "importPath": "@gideonjr/ui/text-field",
+      "path": "./components/text-field.json"
+    }
+  ]
+}

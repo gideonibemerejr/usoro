@@ -15,3 +15,21 @@ test("checked-in registry matches component source and dependencies", () => {
     }
   }
 });
+
+test("contracts install without UI dependencies or component files", () => {
+  const entry = registry().get("r/contracts.json");
+  assert.deepEqual(entry.registryDependencies, []);
+  assert.deepEqual(
+    entry.dependencies.map((pkg) => pkg.split("@")[0]),
+    ["zod"],
+  );
+  assert.deepEqual(
+    entry.files.map((file) => file.target),
+    [
+      "@lib/usoro/component.ts",
+      "@lib/usoro/button.example.json",
+      "@lib/usoro/generate.mjs",
+      "@lib/usoro/contracts.md",
+    ],
+  );
+});

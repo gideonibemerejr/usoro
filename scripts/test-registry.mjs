@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import {
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -21,7 +22,7 @@ const run = async (cmd, ...args) => {
 };
 const bin = (name) => join(cwd, "node_modules/.bin", name);
 const server = createServer((req, res) => {
-  if (!/^\/(button|core|checkbox|text-field)\.json$/.test(req.url)) {
+  if (!/^\/(contracts|button|core|checkbox|text-field)\.json$/.test(req.url)) {
     return res.writeHead(404).end();
   }
   res.setHeader("Content-Type", "application/json");
@@ -90,6 +91,50 @@ try {
     await run(bin("tailwindcss"), "-i", ui + "theme.css", "-o", "out.css");
     return readFileSync(join(cwd, "out.css"), "utf8");
   };
+  const existing =
+    'export function Button(props: { appearance: "brand" | "quiet" }) { return props.appearance; }';
+  write("Button.ts", existing);
+  const manifest = () =>
+    JSON.parse(readFileSync(join(cwd, "package.json"), "utf8")).dependencies;
+  const before = manifest();
+  await add("@usoro/contracts");
+  const added = Object.keys(manifest()).filter((pkg) => !(pkg in before));
+  assert.deepEqual(added, ["zod"]);
+  assert.equal(readFileSync(join(cwd, "Button.ts"), "utf8"), existing);
+  assert.ok(!existsSync(join(cwd, ui)));
+  assert.ok(existsSync(join(cwd, "lib/usoro/contracts.md")));
+  write(
+    "contract-test.mjs",
+    `
+    import assert from "node:assert/strict";
+    import { reference, resolve } from "./lib/usoro/component.ts";
+    import sample from "./lib/usoro/button.example.json" with {type:"json"};
+    import { Button } from "./Button.ts";
+    const record = {...sample, importPath: "./Button"};
+    const result = resolve(record, "Variant", "Primary");
+    assert.equal(result.status, "mapped");
+    assert.equal(Button({[result.prop]: result.value}), "brand");
+    assert.equal(resolve(record, "Focus", "Visible").status, "design-only");
+    assert.equal(resolve(record, "Variant", "Danger").status, "review");
+    assert.ok(reference(record).markdown.includes('appearance="brand"'));
+    assert.throws(() => reference({...record, props: {appearance: ["quiet"]}}));
+  `,
+  );
+  await run(process.execPath, "contract-test.mjs");
+  mkdirSync(join(cwd, "contracts/components"), { recursive: true });
+  const sample = JSON.parse(
+    readFileSync(join(cwd, "lib/usoro/button.example.json"), "utf8"),
+  );
+  write(
+    "contracts/components/button.json",
+    JSON.stringify({ ...sample, importPath: "./Button" }),
+  );
+  await run(process.execPath, "lib/usoro/generate.mjs");
+  const bundle = JSON.parse(
+    readFileSync(join(cwd, "contracts/contracts.json"), "utf8"),
+  );
+  assert.equal(bundle.button.importPath, "./Button");
+  await run(bin("tsc"), "--noEmit");
   await add("@usoro/button");
   assert.ok(!existsSync(join(cwd, ui + "checkbox")));
   assert.ok(!existsSync(join(cwd, ui + "text-field")));

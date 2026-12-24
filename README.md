@@ -33,7 +33,9 @@ This builds both packages, checks TypeScript, generates Markdown and JSON in doc
 
 ## Adopt only the contract
 
-Build packages/contracts and use its component subpath with Zod. No React, Figma or CMS dependency. Copy one example record and declare the actual package version, import, supported values, guidance and mappings. Use resolve for each design choice. A review result must go to the maintainer before generating code. Never turn visual emphasis into form submission. The current records are hand-authored. Checking their accuracy against installed code remains a maintainer responsibility.
+With the [registry configured](docs/registry.md), run `npx shadcn@4.24.1 add @usoro/contracts`. This copies the validator, resolver, fictional Button example and [adaptation guide](docs/contracts.md) into your lib directory. Only Zod is added. Your existing components and agent instructions stay untouched.
+
+Without shadcn, build packages/contracts and use its component subpath with Zod. No React, Figma or CMS dependency. Copy one example record and declare the actual package version, import, supported values, guidance and mappings. Use resolve for each design choice. A review result must go to the maintainer before generating code. Never turn visual emphasis into form submission. The current records are hand-authored. Checking their accuracy against installed code remains a maintainer responsibility.
 
 ## Use the starter in a workspace React 19 app
 

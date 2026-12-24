@@ -84,6 +84,32 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "contracts",
+      "type": "registry:lib",
+      "dependencies": [
+        "zod@^4"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/contracts/src/component.ts",
+          "target": "@lib/usoro/component.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "docs/generated/custom.json",
+          "target": "@lib/usoro/button.example.json",
+          "type": "registry:file"
+        },
+        {
+          "path": "docs/contracts.md",
+          "target": "@lib/usoro/contracts.md",
+          "type": "registry:file"
+        }
+      ]
     }
   ]
 }

@@ -38,6 +38,32 @@ for (const name of ["button", "checkbox", "text-field"]) {
   item(name, "registry:ui", packages, paths);
 }
 
+const contracts = JSON.parse(read("packages/contracts/package.json"));
+items.push({
+  $schema: "https://ui.shadcn.com/schema/registry-item.json",
+  name: "contracts",
+  type: "registry:lib",
+  dependencies: ["zod@" + contracts.dependencies.zod],
+  registryDependencies: [],
+  files: [
+    {
+      path: "packages/contracts/src/component.ts",
+      target: "@lib/usoro/component.ts",
+      type: "registry:lib",
+    },
+    {
+      path: "docs/generated/custom.json",
+      target: "@lib/usoro/button.example.json",
+      type: "registry:file",
+    },
+    {
+      path: "docs/contracts.md",
+      target: "@lib/usoro/contracts.md",
+      type: "registry:file",
+    },
+  ],
+});
+
 export function registry() {
   const files = new Map();
   files.set("registry.json", {

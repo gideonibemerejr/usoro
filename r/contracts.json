@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "contracts",
+  "type": "registry:lib",
+  "dependencies": [
+    "zod@^4"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/contracts/src/component.ts",
+      "target": "@lib/usoro/component.ts",
+      "type": "registry:lib",
+      "content": "import { z } from \"zod\";\nconst text = z.string().min(1);\nexport const component = z.looseObject({\n  schemaVersion: z.string().regex(/^1\\.\\d+\\.\\d+$/),\n  requiredCapabilities: z.array(z.literal(\"enum-map\")).default([]),\n  id: text,\n  sourceVersion: text,\n  importPath: text,\n  exportName: text,\n  booleanProps: z.array(text).optional(),\n  props: z.record(text, z.array(text).min(1)),\n  tokens: z.array(text),\n  guidance: text,\n  designOnly: z.array(text),\n  mappings: z.record(\n    text,\n    z.object({ prop: text, values: z.record(text, text) }),\n  ),\n});\nexport type Component = z.input<typeof component>;\nexport function resolve(input: Component, property: string, value: string) {\n  const c = component.parse(input);\n  const m = Object.hasOwn(c.mappings, property)\n    ? c.mappings[property]\n    : undefined;\n  if (!m && c.designOnly.includes(property))\n    return { status: \"design-only\" as const };\n  if (\n    m &&\n    Object.hasOwn(m.values, value) &&\n    Object.hasOwn(c.props, m.prop) &&\n    c.props[m.prop].includes(m.values[value])\n  )\n    return { status: \"mapped\" as const, prop: m.prop, value: m.values[value] };\n  return {\n    status: \"review\" as const,\n    component: c.id,\n    version: c.sourceVersion,\n    property,\n    value,\n    reason: \"No supported mapping. Ask the component maintainer.\",\n  };\n}\nexport function reference(input: Component) {\n  const c = component.parse(input);\n  const rows = Object.entries(c.mappings).flatMap(([property, m]) =>\n    Object.keys(m.values).map((value) => {\n      const result = resolve(c, property, value);\n      if (result.status !== \"mapped\") throw new Error(JSON.stringify(result));\n      return (\n        \"- \" +\n        property +\n        \" = \" +\n        value +\n        \" → \" +\n        result.prop +\n        \"=\" +\n        (c.booleanProps?.includes(result.prop)\n          ? \"{\" + result.value + \"}\"\n          : JSON.stringify(result.value))\n      );\n    }),\n  );\n  return {\n    agent: c,\n    markdown: [\n      \"# \" + c.exportName + \" · \" + c.sourceVersion,\n      c.guidance,\n      \"`import { \" + c.exportName + ' } from \"' + c.importPath + '\"`',\n      rows.join(\"\\n\"),\n      \"Design only · \" + c.designOnly.join(\", \"),\n      \"Tokens · \" + c.tokens.join(\", \"),\n    ]\n      .filter(Boolean)\n      .join(\"\\n\\n\"),\n  };\n}\nexport const schema = z.toJSONSchema(component);\n"
+    },
+    {
+      "path": "docs/generated/custom.json",
+      "target": "@lib/usoro/button.example.json",
+      "type": "registry:file",
+      "content": "{\n  \"schemaVersion\": \"1.0.0\",\n  \"requiredCapabilities\": [\n    \"enum-map\"\n  ],\n  \"id\": \"button\",\n  \"sourceVersion\": \"2.1.0\",\n  \"importPath\": \"@example/controls\",\n  \"exportName\": \"Button\",\n  \"props\": {\n    \"appearance\": [\n      \"brand\",\n      \"quiet\"\n    ]\n  },\n  \"tokens\": [\n    \"--brand\"\n  ],\n  \"guidance\": \"Reserve brand for the main action.\",\n  \"designOnly\": [\n    \"Hover\",\n    \"Focus\"\n  ],\n  \"mappings\": {\n    \"Variant\": {\n      \"prop\": \"appearance\",\n      \"values\": {\n        \"Primary\": \"brand\",\n        \"Secondary\": \"quiet\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "docs/contracts.md",
+      "target": "@lib/usoro/contracts.md",
+      "type": "registry:file",
+      "content": "# Adapt your existing components\n\nThe Button in button.example.json is fictional. Never import @example/controls in production. Copy the example to button.json and fill in the installed package version, import path, export name, allowed prop values, tokens and design choices from your own library. Keep one reviewed JSON record per component.\n\n## Instructions for maintainers and agents\n\n1. Read the reviewed JSON for this component. Check sourceVersion against the installed library. If the version differs, the record is missing, or validation fails, ask the maintainer for review.\n2. Use reference(record) from component.ts to validate all mappings and obtain matching Markdown and agent JSON. Check the declared props against your actual code. Validation alone cannot verify your library.\n3. Call resolve(record, property, value) for each choice. Apply only mapped results. Skip design-only states like Focus. For review results, stop and ask the maintainer about that choice. Never infer submit behavior from visual emphasis.\n4. In the example, Variant = Primary maps to appearance=\"brand\". A team with a native-only Button should remove this mapping and leave the choice for review.\n\nLink this guide and your reviewed records from your project's agent instructions. Installation does not automatically configure an agent.\n"
+    }
+  ]
+}

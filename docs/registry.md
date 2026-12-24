@@ -34,8 +34,20 @@ export function Save() {
 
 Keep the theme as a separate CSS entry so its `gj:` prefix stays local to that compilation. It omits Preflight. Add an `@source` path in that stylesheet for any extra prefixed utilities used outside the supplied files. Review changes before overwriting edited copies during updates.
 
+## Bring your own design system
+
+With the same registry configuration, run this command on its own.
+
+```sh
+npx shadcn@4.24.1 add @usoro/contracts
+```
+
+The CLI uses the lib alias, normally `lib/usoro`. It installs Zod 4 and copies `component.ts`, `button.example.json` and `contracts.md`. No Usoro theme, React Aria, or UI components are required. The shadcn project configuration is only needed for this installation method.
+
+Follow [the adaptation guide](contracts.md) before using the sample. Your team owns the reviewed record. Rerun validation when your component API changes.
+
 ## Maintain the registry
 
-Run `pnpm registry` after editing UI sources or dependencies. Commit registry.json and r/*.json together. The regular tests check for stale output. The CLI reads the generated item files directly.
+After editing the catalog, run `pnpm build` and `pnpm reference`. Run `pnpm registry` after changing any registry source, guide or dependency. Commit registry.json and r/*.json together. The regular tests check for stale output. The CLI reads the generated item files directly.
 
-Run `pnpm test:registry` on macOS or Linux with npm and network access. It serves the local items on loopback, installs Button in a temporary project, adds Checkbox and TextField, and checks TypeScript and Tailwind after each install. The fixture is removed on exit.
+Run `pnpm test:registry` on macOS or Linux with npm and network access. It serves the local items on loopback, checks the contract against an existing Button in a temporary project, installs Usoro Button, adds Checkbox and TextField, and checks TypeScript and Tailwind after each install. The fixture is removed on exit.

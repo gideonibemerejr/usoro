@@ -1,0 +1,16 @@
+import { readFileSync, writeFileSync } from "node:fs";
+
+const page = new URL("../figma/handoff.html", import.meta.url);
+const records = new URL("../contracts/contracts.json", import.meta.url);
+
+export function populate(html, catalog) {
+  const slot = /(<script id="records" type="application\/json">)[\s\S]*?(<\/script>)/;
+  if (!slot.test(html)) throw new Error("Missing handoff data slot");
+  const data = JSON.stringify(catalog).replaceAll("<", "\\u003c");
+  return html.replace(slot, (_, start, end) => start + data + end);
+}
+
+if (import.meta.main) {
+  const data = JSON.parse(readFileSync(records, "utf8"));
+  writeFileSync(page, populate(readFileSync(page, "utf8"), data));
+}

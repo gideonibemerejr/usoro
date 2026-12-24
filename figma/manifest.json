@@ -1,9 +1,21 @@
 {
-  "name": "Usoro Button Starter",
+  "name": "Usoro Starter",
   "id": "1634771872509821401",
   "api": "1.0.0",
   "main": "code.js",
   "editorType": ["figma"],
   "documentAccess": "dynamic-page",
-  "networkAccess": { "allowedDomains": ["none"] }
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  },
+  "menu": [
+    {
+      "name": "Add transaction sets here",
+      "command": "transactions"
+    },
+    {
+      "name": "Create Button on a new page",
+      "command": "button"
+    }
+  ]
 }

@@ -23,3 +23,13 @@ Download [handoff.html](./handoff.html) using GitHub's Download raw file control
 After changing starter contracts, regenerate the bundle and run `node scripts/handoff.mjs` from the repository or a generated workspace with both contracts and Figma. Review any custom text bindings or validation rules before sharing. The Figma-only workspace carries a fixed snapshot.
 
 If you need local Code Connect parsing, install the workspace dependencies and run the documented figma:parse script. Replace original URLs and imports before publishing. A successful parse does not verify a duplicate, a published library or live Dev Mode snippets.
+
+## Add Dialog, Select and Combobox locally
+
+1. In Figma Desktop, open a duplicate of the starter on the page with Button, Checkbox and TextField.
+2. In Plugins → Development → Import plugin from manifest, choose [manifest.json](./manifest.json). Keep [code.js](./code.js) beside it.
+3. Run **Usoro Starter → Add transaction sets here**. The other menu command creates a separate Button page. The transaction command adds missing sets to the right of existing content. It skips exact set names on this page and reuses matching colors in a local Usoro collection.
+4. Insert an instance of each new set. Switch Medium to Small. Edit Title on Dialog and Label on both fields. Verify the text survives switching variants. Outside dismiss maps to isDismissable on Dialog. Disabled maps to isDisabled on both fields.
+5. Compare the results against handoff.html. Check keyboard behavior and search recovery in Storybook. Option values and dialog contents are examples. The plugin does not publish or bind Code Connect.
+
+Run the command again on the same page to check that it skips all three sets. If you see a partial result, undo the plugin action before retrying. Existing sets are never repaired or overwritten.

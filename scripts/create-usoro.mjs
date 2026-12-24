@@ -154,6 +154,12 @@ export function scaffold(
       );
     }
     if (has("figma")) {
+      copy("figma/START.md", "figma/handoff.html");
+      if (has("contracts")) {
+        copy("scripts/handoff.mjs");
+        pkg.scripts.contracts += " && node scripts/handoff.mjs";
+      }
+      guide.splice(2, 0, "Start with [the free Figma guide](figma/START.md). Open figma/handoff.html directly. No install needed for manual handoff.");
       const figma = JSON.parse(source("figma.config.json"));
       figma.codeConnect.parser = "react";
       write("figma.config.json", json(figma));
@@ -176,7 +182,7 @@ export function scaffold(
       );
     }
     if (Object.keys(pkg.devDependencies).length || pkg.dependencies)
-      guide.splice(3, 0, "Run npm install before using package scripts.");
+      guide.splice(has("figma") ? 4 : 3, 0, "Run npm install only for the package scripts you need.");
     write("package.json", json(pkg));
     write("README.md", guide.join("\n\n") + "\n");
     write(

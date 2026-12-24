@@ -1,0 +1,32 @@
+name: Usoro checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      STORYBOOK_DISABLE_TELEMETRY: "1"
+      TURBO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm figma:parse
+      - name: Check tracked references
+        run: git diff --exit-code -- docs/generated
+      - run: pnpm build:storybook
+      - name: Exercise the profile workflow
+        run: CHROME_PATH="$(command -v google-chrome)" pnpm test:browser

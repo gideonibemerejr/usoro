@@ -1,0 +1,95 @@
+import assert from "node:assert/strict";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import test from "node:test";
+import { scaffold } from "../scripts/create-usoro.mjs";
+import { render } from "../scripts/serve-docs.mjs";
+
+function temp(t) {
+  const dir = mkdtempSync(join(tmpdir(), "create-usoro-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+const read = (dir, path) => JSON.parse(readFileSync(join(dir, path), "utf8"));
+
+test("all layer combinations preserve independence and workspace identity", (t) => {
+  const root = temp(t);
+  for (let mask = 1; mask < 16; mask++) {
+    const layers = ["ui", "contracts", "figma", "docs"].filter(
+      (_, i) => mask & (1 << i),
+    );
+    const name = "studio-" + mask;
+    const dir = scaffold(name, layers, root);
+    const pkg = read(dir, "package.json");
+    assert.equal(pkg.name, name);
+    assert.deepEqual(read(dir, "usoro.json").layers, layers);
+    for (const [layer, path, script] of [
+      ["ui", "packages/ui/src/button/button.tsx", "storybook"],
+      ["contracts", "packages/contracts/src/component.ts", "contracts"],
+      ["figma", "figma/button.figma.ts", "figma:parse"],
+      ["docs", "scripts/serve-docs.mjs", "docs"],
+    ]) {
+      assert.equal(existsSync(join(dir, path)), layers.includes(layer));
+      assert.equal(Boolean(pkg.scripts[script]), layers.includes(layer));
+    }
+    assert.equal(Boolean(pkg.devDependencies.react), layers.includes("ui"));
+    assert.equal(
+      Boolean(pkg.devDependencies["@figma/code-connect"]),
+      layers.includes("figma"),
+    );
+    assert.equal(Boolean(pkg.dependencies?.zod), layers.includes("contracts"));
+    if (layers.includes("docs")) {
+      const html = render(name, read(dir, "contracts/contracts.json"));
+      for (const label of ["Button", "TextField", "Checkbox"])
+        assert.ok(html.includes(label));
+    }
+  }
+});
+
+test("protect existing files and reject invalid names and flags", (t) => {
+  const dir = temp(t);
+  const created = scaffold("existing", undefined, dir);
+  writeFileSync(join(created, "README.md"), "user edit");
+  assert.throws(() => scaffold("existing", undefined, dir), /already exists/);
+  assert.equal(readFileSync(join(created, "README.md"), "utf8"), "user edit");
+  if (process.platform !== "win32") {
+    symlinkSync(created, join(dir, "linked"));
+    assert.throws(() => scaffold("linked", undefined, dir), /already exists/);
+  }
+  for (const name of ["..", "a/b", "-bad", "", undefined])
+    assert.throws(() => scaffold(name, undefined, dir));
+  for (const layers of [[], ["ui", "ui"], ["cms"]])
+    assert.throws(() => scaffold("invalid", layers, dir));
+});
+
+test("a failed copy leaves no partial workspace and permits retry", (t) => {
+  const root = temp(t);
+  assert.throws(
+    () =>
+      scaffold("retry", ["ui"], root, (path) => {
+        if (path === "packages/ui/tsconfig.json")
+          throw new Error("interrupted");
+        return readFileSync(path, "utf8");
+      }),
+    /interrupted/,
+  );
+  assert.deepEqual(readdirSync(root), []);
+  scaffold("retry", ["ui"], root);
+});
+
+test("escape team-supplied guidance and names in the docs", () => {
+  const record = readFileSync("contracts/components/button.json", "utf8");
+  const html = render("<script>", [
+    { ...JSON.parse(record), guidance: "<img onerror=alert(1)>" },
+  ]);
+  assert.ok(!html.includes("<script>") && html.includes("&lt;img"));
+});

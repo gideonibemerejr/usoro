@@ -48,5 +48,6 @@
         "False": "false"
       }
     }
-  }
+  },
+  "textBindings": {"Label": "children"}
 }

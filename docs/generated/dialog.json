@@ -20,6 +20,9 @@
       "false"
     ]
   },
+  "textBindings": {
+    "Title": "title"
+  },
   "tokens": [
     "--gj-color-surface",
     "--gj-color-ink",

@@ -6,10 +6,25 @@ The Button in button.example.json is fictional. Never import @example/controls i
 
 1. Read the reviewed JSON for this component. Check sourceVersion against the installed library. If the version differs, the record is missing, or validation fails, ask the maintainer for review.
 2. Use reference(record) from component.ts to validate all mappings and obtain matching Markdown and agent JSON. Check the declared props against your actual code. Validation alone cannot verify your library.
-3. Call resolve(record, property, value) for each choice. Apply only mapped results. Skip design-only states like Focus. For review results, stop and ask the maintainer about that choice. Never infer submit behavior from visual emphasis.
+3. Call resolve(record, property, value) for each choice. Apply mapped enum results. For text-binding results pass the supplied text to the explicit prop as text. Skip design-only states like Focus. For review results, stop and ask the maintainer about that choice. Never infer submit behavior from visual emphasis.
 4. In the example, Variant = Primary maps to appearance="brand". A team with a native-only Button should remove this mapping and leave the choice for review.
 
 Link this guide and your reviewed records from your project's agent instructions. Installation does not automatically configure an agent.
+
+## Document choices that require judgment
+
+Use `textBindings` only for verified free-text inputs. An absent binding leaves a label unresolved. Use `reviewChoices` for known requests that need a human decision. For example, a Button that exposes a native type and accepts a label through children can declare the following fields.
+
+```json
+{
+  "textBindings": { "Label": "children" },
+  "reviewChoices": [
+    { "property": "Variant", "value": "Primary", "reason": "Ask how to express emphasis. Never infer submit." }
+  ]
+}
+```
+
+A choice cannot be both mapped and marked for review. The reference generator rejects that conflict. Human-readable outputs and the agent record retain the reason. Readers that only understand enum mappings should leave new text and unsupported choices for review. Consumers with exhaustive status switches should handle `text-binding` before adopting this reader.
 
 ## Publish a local index
 

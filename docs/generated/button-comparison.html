@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Usoro · Three Button APIs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#202023;font:16px/1.5 system-ui,sans-serif}
+main{width:min(940px,90%);margin:4vh auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid #b7b7b3}
+strong{font-size:25px;letter-spacing:-1px}
+small,h2{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.2px}
+h1{font-size:clamp(38px,6vw,72px);letter-spacing:-.055em;line-height:1.08;margin:40px 0 12px}
+p{max-width:62ch;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:2fr 3fr;gap:12px;margin:32px 0}
+section{background:white;padding:clamp(20px,3vw,36px);border-radius:12px;min-width:0}
+h2{color:#6242ce;margin:0 0 24px}
+label{display:block;font-size:14px;font-weight:600;margin-top:18px}
+select{display:block;width:100%;padding:12px;font:inherit;border:1px solid #b1b0bc;border-radius:6px;background:white;color:inherit;margin-top:5px}
+select:focus-visible{outline:3px solid #7852db;outline-offset:3px}
+section+section{background:#211e2e;color:#fafaff}
+section+section h2{color:#c7b2ff}
+pre{font:15px/1.8 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:20px 0 32px}
+#result{color:#beefd5;font-weight:600}
+#result.review{color:#ffca8e}
+#guide{font-size:15px;color:#ddd9ee}
+footer{border:0;border-top:1px solid #b7b7b3;font-size:14px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+<header><strong>Usoro</strong><small>01 / Local handoff</small></header>
+<h1>One choice, three APIs</h1>
+<p>Switch libraries to see how each handles Primary. Two examples use fictional APIs. The third uses Usoro’s Button.</p>
+<div class="grid">
+<section>
+<h2>Design choice</h2>
+<label>Library<select id="component"></select></label>
+<label>Property<select id="property"></select></label>
+<label>Value<select id="value"></select></label>
+</section>
+<section aria-live="polite">
+<h2 id="version">React</h2>
+<div id="result"></div>
+<pre id="code"></pre>
+<p id="guide"></p>
+</section>
+</div>
+<footer>Compare each property separately. If the names differ, ask the component maintainer before translating.</footer>
+</main>
+<script id="records" type="application/json">[{"exportName":"Button","importPath":"@example/controls","sourceVersion":"2.1.0","guidance":"Reserve brand for the main action.","choices":[{"property":"Variant","value":"Primary","status":"Mapped","detail":"appearance=\"brand\""},{"property":"Variant","value":"Secondary","status":"Mapped","detail":"appearance=\"quiet\""},{"property":"Hover","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."},{"property":"Focus","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."}]},{"exportName":"Button","importPath":"@acme/ui/button","sourceVersion":"0.0.0","guidance":"Use a visible action label. This package exposes native behavior only. Ask before adding visual variants.","choices":[{"property":"Variant","value":"Primary","status":"Review required","detail":"This Button only exposes native type. Ask the maintainer how to express emphasis. Never infer submit."},{"property":"Hover","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."},{"property":"Focus","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."}]},{"exportName":"Button","importPath":"@gideonjr/ui/button","sourceVersion":"0.0.7","guidance":"Use a verb as the label. Reserve primary for the main action. Set type=\"submit\" only for form submission. Defaults are primary, md and button.","choices":[{"property":"Variant","value":"Primary","status":"Mapped","detail":"variant=\"primary\""},{"property":"Variant","value":"Secondary","status":"Mapped","detail":"variant=\"secondary\""},{"property":"Size","value":"Small","status":"Mapped","detail":"size=\"sm\""},{"property":"Size","value":"Medium","status":"Mapped","detail":"size=\"md\""},{"property":"Label","status":"Text binding","detail":"Pass the visible text to children."},{"property":"Hover","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."},{"property":"Focus","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."}]}]</script>
+<script>
+const get = id => document.getElementById(id);
+const catalog = JSON.parse(get("records").textContent);
+const component = get("component"), property = get("property"), value = get("value");
+const record = () => catalog[component.selectedIndex];
+const matching = () => record().choices.filter(row => row.property === property.value);
+function fill(menu, names) {
+  const options = names.map(name => new Option(name, name));
+  options.push(new Option(names.includes("Other") ? "Unlisted choice" : "Other", ""));
+  menu.replaceChildren(...options);
+}
+function properties() {
+  fill(property, [...new Set(record().choices.map(row => row.property))]);
+  values();
+}
+function values() {
+  const options = matching().filter(row => row.value !== undefined);
+  value.disabled = !options.length;
+  if (value.disabled) value.replaceChildren(new Option("Any", ""));
+  else fill(value, options.map(row => row.value));
+  render();
+}
+function render() {
+  const c = record();
+  const row = matching().find(item => item.value === undefined || item.value === value.value);
+  const status = row?.status ?? "Review required";
+  const detail = row?.detail ?? "No supported mapping. Ask the component maintainer.";
+  get("version").textContent = "React / " + c.exportName + " " + c.sourceVersion;
+  get("result").textContent = (c.figmaStatus === "proposed" ? "Proposed · " : "") + status;
+  get("result").classList.toggle("review", status === "Review required");
+  get("code").textContent = "import { " + c.exportName + " } from " + JSON.stringify(c.importPath) + "\n\n" + detail;
+  get("guide").textContent = c.guidance;
+}
+for (const c of catalog) {
+  const duplicate = catalog.some(other => other !== c && other.exportName === c.exportName);
+  component.add(new Option(c.exportName + (duplicate ? " · " + c.importPath : "")));
+}
+component.onchange = properties;
+property.onchange = values;
+value.onchange = render;
+properties();
+</script>
+</html>

@@ -7,6 +7,10 @@ Supply label. Invalid needs an explicit error string from validation. Ask for th
 - State = Default → isDisabled={false}
 - State = Disabled → isDisabled={true}
 
+- State = Invalid → Review required. Ask for the form’s validation message before setting error. Preserve the input value.
+
+- Label → text in label
+
 Design only · Hover, Focus
 
 Tokens · --gj-color-action, --gj-color-surface, --gj-color-ink, --gj-color-muted, --gj-color-outline, --gj-color-error

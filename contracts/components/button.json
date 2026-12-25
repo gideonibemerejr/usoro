@@ -47,5 +47,6 @@
       }
     }
   },
-  "guidance": "Use a verb as the label. Reserve primary for the main action. Set type=\"submit\" only for form submission. Defaults are primary, md and button."
+  "guidance": "Use a verb as the label. Reserve primary for the main action. Set type=\"submit\" only for form submission. Defaults are primary, md and button.",
+  "textBindings": {"Label": "children"}
 }

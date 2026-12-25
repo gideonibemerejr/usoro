@@ -50,7 +50,11 @@ test("all layer combinations preserve independence and workspace identity", (t) 
       assert.equal(Boolean(pkg.scripts[script]), layers.includes(layer));
     }
     assert.equal(existsSync(join(dir, "figma/handoff.html")), layers.includes("figma"));
-    assert.equal(existsSync(join(dir, "scripts/handoff.mjs")), layers.includes("figma") && layers.includes("contracts"));
+    const adopt = layers.includes("contracts") && layers.includes("docs");
+    assert.equal(existsSync(join(dir, "scripts/handoff.mjs")), adopt || (layers.includes("figma") && layers.includes("contracts")));
+    assert.equal(existsSync(join(dir,"scripts/adopt.mjs")), adopt);
+    assert.equal(Boolean(pkg.scripts.adopt),adopt);
+    assert.equal(existsSync(join(dir,"scripts/local-handoff.html")), adopt && !layers.includes("figma"));
     assert.equal(Boolean(pkg.devDependencies.react), layers.includes("ui"));
     assert.equal(
       Boolean(pkg.devDependencies["@figma/code-connect"]),
@@ -109,5 +113,5 @@ test("offline handoff matches the catalog and escapes script terminators", () =>
   const records = read(".", "contracts/contracts.json");
   assert.equal(populate(html, records), html, "Run node scripts/handoff.mjs");
   const hostile = "</script><script>alert(1)</script>";
-  assert.ok(!populate(html, { guidance: hostile }).includes(hostile));
+  assert.ok(!populate(html, { button: { ...records.button, guidance: hostile } }).includes(hostile));
 });

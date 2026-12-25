@@ -16,6 +16,16 @@
       "false"
     ]
   },
+  "textBindings": {
+    "Label": "label"
+  },
+  "reviewChoices": [
+    {
+      "property": "State",
+      "value": "Invalid",
+      "reason": "Ask for the form’s validation message before setting error. Preserve the input value."
+    }
+  ],
   "tokens": [
     "--gj-color-action",
     "--gj-color-surface",

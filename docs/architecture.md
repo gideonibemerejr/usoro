@@ -9,3 +9,7 @@
 ## 0.0.3 · Product identity
 
 Usoro is the name of the project. The public npm scope is undecided. Display names, design token prefixes and public imports are separate decisions. Keep the Gideon Jr. documentation theme local to Storybook. The Figma starter and UI package retain the default blue theme.
+
+## Decision records
+
+- [ADR 0001 · Who decides what a Button prop can be called?](decisions/0001-contract-vocabulary.md) — Why the shared schema accepts strings and each component record lists its own allowed values.

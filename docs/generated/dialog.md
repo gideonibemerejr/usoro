@@ -9,6 +9,8 @@ Use a React Aria compatible trigger, a visible title and children. Pair isOpen w
 - Outside dismiss = True → isDismissable={true}
 - Outside dismiss = False → isDismissable={false}
 
+- Title → text in title
+
 Design only · Hover, Focus
 
 Tokens · --gj-color-surface, --gj-color-ink, --gj-color-muted, --gj-color-action

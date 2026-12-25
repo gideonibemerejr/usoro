@@ -9,6 +9,8 @@ Pass a visible string as children. Use boolean props. Pair isSelected with onCha
 - Disabled = True → isDisabled={true}
 - Disabled = False → isDisabled={false}
 
+- Label → text in children
+
 Design only · Hover, Focus
 
 Tokens · --gj-color-action, --gj-color-on-action, --gj-color-surface, --gj-color-ink, --gj-color-outline

@@ -13,6 +13,13 @@ export const existing = {
   props: { type: ["button", "reset", "submit"] },
   tokens: [],
   mappings: {},
+  reviewChoices: [
+    {
+      property: "Variant",
+      value: "Primary",
+      reason: "This Button only exposes native type. Ask the maintainer how to express emphasis. Never infer submit.",
+    },
+  ],
   guidance:
     "Use a visible action label. This package exposes native behavior only. Ask before adding visual variants.",
 };

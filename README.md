@@ -141,3 +141,7 @@ export function Filters() {
 Use stable, unique IDs and pass `value` and `onChange` for controlled selection. Set `isDisabled` on an unavailable item. Combobox filters locally by default. For remote data, pass `filterMode="external"`, `inputValue` and `onInputChange`. Keep the query separate from the selected ID. When controlling both, update the displayed label on selection.
 
 The [async story](stories/combobox.stories.tsx) uses `useOptionSearch(query, load)` with a stable loader accepting a query and AbortSignal. The hook ignores superseded results and returns items, status and retry. The example simulates latency and failure locally. The [Select](contracts/components/select.json) and [Combobox](contracts/components/combobox.json) design mappings are proposals pending Figma verification.
+
+## Review Usoro
+
+Use [the six-critic review guide](docs/review.md) for a whole-project audit or pre-PR review. Run `pnpm review:all` to plan a full audit and `pnpm review:checks` for local verification. Optional visual uploads are disabled by default.

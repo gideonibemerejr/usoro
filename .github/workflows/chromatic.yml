@@ -1,0 +1,34 @@
+name: Optional visual review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  snapshots:
+    # Explicit opt-in. No upload from pull_request or pull_request_target.
+    if: vars.USORO_CHROMATIC == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      STORYBOOK_DISABLE_TELEMETRY: "1"
+      TURBO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:storybook
+      - uses: chromaui/action@b89b03bdfe16d94ac5117dde8d322d02d278d9ff # v19
+        with:
+          storybookBuildDir: storybook-static
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          exitZeroOnChanges: false

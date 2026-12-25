@@ -14,7 +14,7 @@ export const component = z.looseObject({
   designOnly: z.array(text),
   mappings: z.record(
     text,
-    z.object({ prop: text, values: z.record(text, text) }),
+    z.looseObject({ prop: text, values: z.record(text, text) }),
   ),
 });
 export type Component = z.input<typeof component>;

@@ -99,7 +99,7 @@
           "prop",
           "values"
         ],
-        "additionalProperties": false
+        "additionalProperties": {}
       }
     }
   },

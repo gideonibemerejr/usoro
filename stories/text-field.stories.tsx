@@ -1,4 +1,3 @@
-import React from "react";
 import { TextField } from "@gideonjr/ui/text-field";
 export default { title: "Components/TextField", component: TextField };
 export const Default = {

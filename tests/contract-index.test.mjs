@@ -48,3 +48,16 @@ test("discovery includes new records and rejects conflicting ids or unsupported 
   write({ ...starter, id: "action" });
   assert.deepEqual(Object.keys(buildIndex(root)["contracts.json"]), ["action"]);
 });
+
+test("an adopter's optional mapping metadata survives regeneration", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "usoro-extensions-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dir = join(root, "components");
+  mkdirSync(dir);
+  const record = structuredClone(starter);
+  record.schemaVersion = "1.1.0";
+  record.mappings.Variant.review = { system: "existing", revision: 3 };
+  writeFileSync(join(dir, "button.json"), JSON.stringify(record));
+  const output = buildIndex(root)["contracts.json"];
+  assert.deepEqual(output.button, record);
+});

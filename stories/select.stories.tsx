@@ -1,4 +1,3 @@
-import React from "react";
 import { Select } from "@gideonjr/ui/select";
 export default { title: "Components/Select", component: Select };
 const items = [

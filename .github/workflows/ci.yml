@@ -23,10 +23,13 @@ jobs:
           node-version: 24
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
       - run: pnpm test
       - run: pnpm figma:parse
       - name: Check tracked references
         run: git diff --exit-code -- docs/generated
       - run: pnpm build:storybook
-      - name: Exercise the profile workflow
+      - name: Exercise keyboard and recovery flows
         run: CHROME_PATH="$(command -v google-chrome)" pnpm test:browser
+      - name: Check Storybook accessibility
+        run: CHROME_PATH="$(command -v google-chrome)" pnpm test:a11y

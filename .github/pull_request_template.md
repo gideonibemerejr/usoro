@@ -11,3 +11,7 @@
 - [ ] Describe compatibility, migration and rollback for any change to an existing team's setup.
 
 What remains open before this requirement can be marked complete?
+
+## Review coverage
+
+Follow the [review guide](https://github.com/gideonibemerejr/usoro/blob/main/docs/review.md). Record the target and head, lenses actually reviewed, findings and checks still outstanding. Distinguish rendered visual evidence from interaction tests.

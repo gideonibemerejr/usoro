@@ -1,4 +1,3 @@
-import React from "react";
 import { Button } from "@gideonjr/ui/button";
 export default { title: "Components/Button", component: Button };
 export const Primary = { args: { children: "Save changes" } };

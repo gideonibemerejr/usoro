@@ -34,6 +34,12 @@ Copy the example to a separate JSON file and enter your actual import, export, i
 
 In the monorepo after installing dependencies, the equivalent is `pnpm adopt docs/generated/custom.json button-preview`.
 
+## Edit guidance locally
+
+Run `pnpm docs:edit` from this checkout, or `npm run docs:edit` in a generated docs workspace. Open the private link printed in your terminal. Preview a change, publish it locally, then compare the refreshed docs with `/agent.json`. Both readers use the same revision.
+
+To use the existing Button from the adoption example, run `npm run docs:edit -- --record button-preview/agent.json` inside `team-guide`. See [the editorial guide](docs/editorial.md) for restoration, local storage and the CMS interface.
+
 ## Create a workspace
 
 Use Node 24 from a checkout of this repository. The local preview creates a new directory under your current working directory. It never installs dependencies automatically. No npm publication or hosted credentials are required.
@@ -137,7 +143,7 @@ The three figma/*.figma.ts templates reference the original component sets. Run 
 
 ## Scope
 
-This is an original Turbo workspace. The design variables and hand-maintained catalogs are not synced automatically. Remaining work includes live Code Connect, duplicate verification, Chromatic baselines, additional accessibility checks, CMS providers, redistributable documentation, Changesets and public CLI distribution. npm scope and distribution licenses remain undecided.
+This is an original Turbo workspace. The design variables and hand-maintained catalogs are not synced automatically. Remaining work includes live Code Connect, duplicate verification, Chromatic baselines, additional accessibility checks, a hosted CMS adapter, redistributable documentation, Changesets and public CLI distribution. npm scope and distribution licenses remain undecided.
 
 ## Filter the transaction queue
 

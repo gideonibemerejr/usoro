@@ -81,7 +81,7 @@ export function scaffold(
     ];
     write(
       ".gitignore",
-      "node_modules/\ndist/\nstorybook-static/\ncode-connect.json\n.env*\n",
+      "node_modules/\n.usoro/\ndist/\nstorybook-static/\ncode-connect.json\n.env*\n",
     );
     if (has("ui")) {
       copy(
@@ -175,7 +175,14 @@ export function scaffold(
     }
     if (has("docs") || (has("contracts") && has("figma"))) copy("scripts/choices.mjs");
     if (has("docs")) {
-      copy("scripts/serve-docs.mjs");
+      copy(
+        "scripts/serve-docs.mjs",
+        "scripts/guidance.mjs",
+        "scripts/editor-api.mjs",
+        "scripts/editor.html",
+        "scripts/editor.mjs",
+        "docs/editorial.md",
+      );
       if (has("contracts")) {
         copy("scripts/adopt.mjs");
         if (!has("figma")) {
@@ -187,6 +194,8 @@ export function scaffold(
       }
       if (!has("contracts")) copy("contracts/contracts.json");
       pkg.scripts.docs = "node scripts/serve-docs.mjs";
+      pkg.scripts["docs:edit"] = "node scripts/serve-docs.mjs --edit";
+      guide.push("For local writing, run npm run docs:edit and open the private terminal link. [Preview, publish and restore guidance](docs/editorial.md).");
       guide.push(
         "Run npm run docs for a local reference at http://127.0.0.1:4173. " +
           (has("contracts")

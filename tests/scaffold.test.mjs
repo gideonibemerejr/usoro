@@ -45,6 +45,11 @@ test("all layer combinations preserve independence and workspace identity", (t) 
       ["contracts", "packages/contracts/src/component.ts", "contracts"],
       ["figma", "figma/button.figma.ts", "figma:parse"],
       ["docs", "scripts/serve-docs.mjs", "docs"],
+      ["docs", "scripts/editor-api.mjs", "docs:edit"],
+      ["docs", "scripts/editor.html", "docs:edit"],
+      ["docs", "scripts/editor.mjs", "docs:edit"],
+      ["docs", "scripts/guidance.mjs", "docs:edit"],
+      ["docs", "docs/editorial.md", "docs:edit"],
     ]) {
       assert.equal(existsSync(join(dir, path)), layers.includes(layer));
       assert.equal(Boolean(pkg.scripts[script]), layers.includes(layer));

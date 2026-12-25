@@ -13,3 +13,4 @@ out/
 # Keep the separately licensed docs app and local archives out of this checkout.
 /apps/docs/
 *.zip
+.usoro/

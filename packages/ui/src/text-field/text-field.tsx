@@ -26,7 +26,7 @@ export function TextField({
       isInvalid={error ? true : undefined}
       data-slot="text-field"
       className={classes(
-        "gj:flex gj:flex-col gj:gap-1.5 gj:text-ink gj:data-disabled:opacity-50",
+        "gj:flex gj:flex-col gj:gap-1.5 gj:text-ink",
         className,
       )}
     >
@@ -38,7 +38,7 @@ export function TextField({
       </Label>
       <Input
         data-slot="text-field-input"
-        className="gj:box-border gj:min-h-11 gj:w-full gj:rounded-lg gj:border gj:border-solid gj:border-outline gj:bg-surface gj:px-3 gj:text-base gj:text-ink gj:focus-visible:outline-2 gj:focus-visible:outline-offset-4 gj:focus-visible:outline-action gj:aria-invalid:border-error"
+        className="gj:box-border gj:min-h-11 gj:w-full gj:rounded-lg gj:border gj:border-solid gj:border-outline gj:bg-surface gj:px-3 gj:text-base gj:text-ink gj:focus-visible:outline-2 gj:focus-visible:outline-offset-4 gj:focus-visible:outline-action gj:aria-invalid:border-error gj:disabled:cursor-not-allowed gj:disabled:bg-ink/5 gj:disabled:text-muted"
       />
       {description && !error && (
         <Text

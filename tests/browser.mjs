@@ -1,3 +1,4 @@
+import { staticStories } from "./static-stories.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({
@@ -7,22 +8,9 @@ const browser = await chromium.launch({
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 640 } });
   page.setDefaultTimeout(4500);
-  await page.route("**/*", async (route) => {
-    const url = new URL(route.request().url());
-    if (url.hostname !== "localhost") return route.abort();
-    const f = "storybook-static" + url.pathname;
-    try {
-      await route.fulfill({ path: f });
-    } catch {
-      await route.fulfill({ status: 404, body: "" });
-    }
-  });
-  page.on("pageerror", (e) => console.error(e.message));
-  const visit = async (id) => {
-    await page.goto(
-      "http://localhost" + "/iframe.html?viewMode=story&id=" + id,
-    );
-  };
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const visit = await staticStories(page);
   await visit("patterns-profile--save-and-retry");
   const input = page.getByRole("textbox", { name: "Display name" }),
     check = page.getByRole("checkbox"),
@@ -212,6 +200,7 @@ try {
   console.log(
     "Passed Select, Combobox, stale search, retry and queue filters.",
   );
+  assert.deepEqual(errors, []);
 } finally {
   await browser.close();
 }

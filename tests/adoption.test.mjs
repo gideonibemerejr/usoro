@@ -4,14 +4,25 @@ import { mkdtempSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { resolve, reference } from "@gideonjr/contracts/component";
-import { custom, existing, starter, textField } from "../examples/catalog.mjs";
+import {
+  custom,
+  defaultButton,
+  existing,
+  starter,
+  textField,
+} from "../examples/catalog.mjs";
 import { adopt } from "../scripts/adopt.mjs";
-import { choicesFor } from "../scripts/choices.mjs";
+import { choicesFor, importFor } from "../scripts/choices.mjs";
 
 const catalog = JSON.parse(readFileSync("contracts/contracts.json", "utf8"));
 
 test("every displayed choice agrees with the public resolver", () => {
-  for (const record of [...Object.values(catalog), custom, existing]) {
+  for (const record of [
+    ...Object.values(catalog),
+    custom,
+    existing,
+    defaultButton,
+  ]) {
     const { agent, markdown } = reference(record);
     for (const row of choicesFor(agent)) {
       const result = resolve(agent, row.property, row.value ?? "Visible");
@@ -40,6 +51,46 @@ test("every displayed choice agrees with the public resolver", () => {
   assert.equal(resolve(custom, "Label", "Save").status, "review");
   assert.equal(resolve(starter, "Label", "Save").prop, "children");
   assert.equal(resolve(textField, "State", "Invalid").status, "review");
+});
+
+test("adoption keeps the import form and mapping in every reference", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "imports-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const [record, expected] of [
+    [custom, 'import { Button } from "@example/controls"'],
+    [
+      { ...custom, importKind: "named" },
+      'import { Button } from "@example/controls"',
+    ],
+    [defaultButton, 'import Button from "@/ui/action"'],
+  ]) {
+    const out = join(root, record.importKind ?? "legacy");
+    adopt(record, out);
+    const read = (name) => readFileSync(join(out, name), "utf8");
+    const agent = JSON.parse(read("agent.json"));
+    assert.deepEqual(agent, record);
+    assert.equal(reference(agent).importStatement, expected);
+    assert.equal(importFor(agent), expected);
+    assert.ok(read("reference.md").includes("`" + expected + "`"));
+    assert.ok(read("index.html").includes(expected.replaceAll('"', "&quot;")));
+    assert.ok(read("handoff.html").includes(JSON.stringify(expected)));
+  }
+  assert.equal(resolve(defaultButton, "Variant", "Primary").value, "default");
+  assert.equal(resolve(defaultButton, "Size", "Medium").value, "default");
+  assert.equal(resolve(defaultButton, "Variant", "Success").status, "review");
+  assert.equal(resolve(defaultButton, "Variant", "Mystery").status, "review");
+});
+
+test("incomplete or unsupported import instructions cannot produce a misleading snippet", () => {
+  for (const record of [
+    { ...custom, importKind: "default" },
+    { ...defaultButton, importKind: "named" },
+    { ...defaultButton, importKind: undefined },
+    { ...custom, importKind: "namespace" },
+  ]) {
+    assert.throws(() => reference(record));
+    assert.throws(() => importFor(record));
+  }
 });
 
 test("contradictory choices and unsafe boolean literals cannot reach the reference", () => {

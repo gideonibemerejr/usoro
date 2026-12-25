@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { choicesFor } from "./choices.mjs";
+import { choicesFor, importFor } from "./choices.mjs";
 
 const page = new URL("../figma/handoff.html", import.meta.url);
 const records = new URL("../contracts/contracts.json", import.meta.url);
@@ -10,6 +10,7 @@ export function populate(html, catalog) {
   if (!slot.test(html)) throw new Error("Missing handoff data slot");
   const views = Object.values(catalog).map((c) => ({
     exportName: c.exportName,
+    importStatement: importFor(c),
     importPath: c.importPath,
     sourceVersion: c.sourceVersion,
     guidance: c.guidance,

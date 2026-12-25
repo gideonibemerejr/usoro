@@ -11,6 +11,24 @@ The Button in button.example.json is fictional. Never import @example/controls i
 
 Link this guide and your reviewed records from your project's agent instructions. Installation does not automatically configure an agent.
 
+## Verify an existing Button
+
+A module can export a named style recipe and a default component. Check the actual component export first. The name of the recipe tells you nothing about how to import the Button.
+
+| Component source | Contract | Generated import |
+| --- | --- | --- |
+| `export function Button` | Omit `importKind` or use `"named"` | `import { Button } from "@/ui/action"` |
+| `export default Action` | Set `importKind` to `"default"` and include `"default-import"` in `requiredCapabilities` | `import Button from "@/ui/action"` |
+
+For a default export, `exportName` is the local name to use in JSX. The capability makes older contract readers reject the record before they can produce the wrong import. Supply both fields together. A named record needs neither. Use `reference(record).importStatement` when composing a snippet. An index entry points to the full record, where callers must check required capabilities before generating code.
+
+1. In a generated contracts and docs workspace, start from `docs/button.default.json`. For a registry-only install, edit a copy of `button.example.json`. Record the source version, the exact path including case, the local name, and only the options supported by your component.
+2. Map each design choice explicitly. In the default example, Primary maps to `variant="default"` and Medium maps to `size="default"`. These are project decisions. CVA does not prescribe them.
+3. Generate a fresh preview. Compare the import, props and version across the page, offline handoff, Markdown and agent record. Verify that Success asks for review. Leave native form behavior independent.
+4. Paste the reviewed import and JSX into a scratch file **inside the consuming app**. Run its TypeScript check so the actual alias and props resolve. Render the Button and try its disabled and keyboard states. If the import or a prop fails, correct the record and regenerate. Keep the team's source intact.
+
+When an app changes its export style, update the source version and review the corresponding guidance. A default export requires a compatible reader. Keep the last known compatible contract and reader together for rollback.
+
 ## Document choices that require judgment
 
 Use `textBindings` only for verified free-text inputs. An absent binding leaves a label unresolved. Use `reviewChoices` for known requests that need a human decision. For example, a Button that exposes a native type and accepts a label through children can declare the following fields.

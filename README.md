@@ -15,6 +15,8 @@ Edit [the shared theme](packages/ui/src/theme.css) and run `pnpm theme`. Storybo
 
 [Check the MVP criteria](docs/acceptance.md) · [Test the package previews](docs/distribution.md) · [Use a different CMS](docs/editorial.md#use-sanity-studio)
 
+[MVP tracker](https://github.com/gideonibemerejr/usoro/issues/22) · [Milestones through 1.0](https://github.com/gideonibemerejr/usoro/milestones)
+
 See [Component authoring](docs/authoring.md) for typed variants, state callbacks and styling hooks.
 
 ## Bring one existing component
@@ -31,6 +33,16 @@ npm run adopt -- docs/button.example.json button-preview
 ```
 
 Open `button-preview/index.html` for the human reference or `button-preview/handoff.html` to try a choice offline. The same directory contains `reference.md` and `agent.json`. Only Zod is required. The generator does not inspect an installed component or contact Figma.
+
+If your Button is a **default export**, try `npm run adopt -- docs/button.default.json default-preview` in the same workspace. In this [CVA example](docs/generated/defaultButton.json), the design choices Primary and Medium become the following JSX.
+
+```tsx
+import Button from "@/ui/action"
+
+<Button variant="default" size="default">Save</Button>
+```
+
+The app owns the component and the alias. These choices depend on the team's mappings. [Check the import against your app](docs/contracts.md#verify-an-existing-button) before trusting generated snippets.
 
 Copy the example to a separate JSON file and enter your actual import, export, installed version, tokens, guidance and choices. Run the command with this record and a new destination. Adoption validates the input and refuses to overwrite an existing directory. It does not replace the six starter records. See the [contract guide](docs/contracts.md) to integrate reviewed records into a catalog.
 

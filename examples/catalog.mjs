@@ -38,6 +38,28 @@ export const custom = {
   guidance: "Reserve brand for the main action.",
 };
 
+// A local, independently versioned component. The named export in its module
+// is the style recipe. The component itself is the default export.
+export const defaultButton = {
+  ...base,
+  schemaVersion: "1.1.0",
+  requiredCapabilities: ["enum-map", "default-import"],
+  sourceVersion: "0.4.0",
+  importPath: "@/ui/action",
+  importKind: "default",
+  props: { variant: ["default", "outline"], size: ["default", "sm"] },
+  textBindings: { Label: "children" },
+  tokens: [],
+  mappings: {
+    Variant: { prop: "variant", values: { Primary: "default", Outline: "outline" } },
+    Size: { prop: "size", values: { Medium: "default", Small: "sm" } },
+  },
+  reviewChoices: [
+    { property: "Variant", value: "Success", reason: "Ask the maintainer how to express success." },
+  ],
+  guidance: "Use the default variant for the main action. Choose form behavior separately.",
+};
+
 // Keep the original comparison names and reference URLs stable.
 export { default as dialog } from "../contracts/components/dialog.json" with { type: "json" };
 export { default as starter } from "../contracts/components/button.json" with { type: "json" };

@@ -1,0 +1,9 @@
+import figma from "figma";
+const size = figma.properties.enum("Size", { Small: "sm", Medium: "md" });
+const flag = figma.properties.boolean("Disabled");
+const text = JSON.stringify(figma.properties.string("Label"));
+export default {
+  id: "Combobox",
+  imports: ['import { Combobox } from "@gideonjr/ui/combobox"'],
+  example: figma.code`<Combobox label={${text}} items={items} size="${size}" isDisabled={${flag}} />`,
+};

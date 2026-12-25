@@ -1,0 +1,41 @@
+name: Workspace quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  workspace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      STORYBOOK_DISABLE_TELEMETRY: "1"
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Identify affected files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || '--all' }}
+        run: node scripts/review-plan.mjs "$BASE" > "$RUNNER_TEMP/review.json"
+      - run: if test -f package-lock.json; then npm ci; else npm install --no-audit --no-fund; fi
+      - run: npm run verify
+      - run: git diff --exit-code -- contracts figma
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-scope
+          path: ${{ runner.temp }}/review.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: story-images
+          path: artifacts/visual
+          if-no-files-found: ignore
+          retention-days: 14

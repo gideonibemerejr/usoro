@@ -1,10 +1,10 @@
 // Repo-specific evidence, separate from Git and agent discovery.
 const shared =
-  /^(?:package\.json|pnpm-.*yaml|turbo\.json|tsconfig\.json|eslint\.config\.mjs|scripts\/(?:create-usoro|registry)\.mjs|\.github\/workflows\/)/;
+  /^(?:package\.json|pnpm-.*yaml|turbo\.json|tsconfig\.json|eslint\.config\.mjs|scripts\/(?:create-usoro|registry|release|protect-main|verify-release|check-consumer|theme)\.mjs|\.github\/workflows\/)/;
 const ui =
-  /^(?:packages\/ui\/|stories\/|\.storybook\/|r\/|registry\.json|tests\/(?:a11y|browser|static-stories)\.mjs)/;
+  /^(?:packages\/ui\/|stories\/|\.storybook\/|r\/|registry\.json|tests\/(?:a11y|browser|static-stories|interactions|visual)\.mjs)/;
 const design =
-  /^(?:figma[/.]|contracts\/|packages\/contracts\/|scripts\/handoff\.|examples\/)/;
+  /^(?:figma[/.]|contracts\/|packages\/contracts\/|scripts\/(?:handoff|theme|rebind)\.|examples\/)/;
 
 export const profile = {
   always: ["intent", "correctness", "security", "conventions"],

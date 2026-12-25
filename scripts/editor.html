@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Usoro · Guidance editor</title>
 <style>
+/* tokens */
 * { box-sizing:border-box }
-:root { --ink:#24212b; --muted:#686371; --rule:#dedbe4; --accent:#6525a6; --lilac:#f1e9fc }
+:root { --ink:var(--gj-color-ink); --muted:var(--gj-color-muted); --rule:#dedbe4; --accent:var(--gj-color-action); --lilac:color-mix(in srgb,var(--accent) 9%,white) }
 body { margin:0; color:var(--ink); background:#f8f7fa; font:16px/1.5 system-ui,sans-serif }
 main,header { max-width:1170px; padding:0 clamp(16px,4vw,54px); margin:auto }
 header,nav,.bar,.actions,.meta { display:flex; align-items:center; gap:16px; flex-wrap:wrap }
@@ -34,7 +35,7 @@ textarea { resize:vertical; line-height:1.4 }
 textarea::placeholder { color:#726e7e }
 button { font-size:15px; font-weight:630; cursor:pointer; padding:12px 20px; border-color:var(--accent); color:var(--accent) }
 button:hover { background:var(--lilac) }
-#publish { background:var(--accent); color:white }
+#publish { background:var(--accent); color:var(--gj-color-on-action) }
 #publish:disabled,button:disabled { cursor:default; color:#655f6d; border-color:var(--rule); background:#e8e5ed }
 :focus-visible { outline:3px solid #8b4ccb; outline-offset:3px }
 .actions { gap:10px; margin-top:6px }
@@ -44,7 +45,7 @@ article { padding:clamp(18px,3vw,36px); border:1px solid var(--rule); border-rad
 .meta { border-bottom:1px solid var(--rule); padding-bottom:18px; color:var(--muted); font-size:13px }
 #state { padding:4px 10px; border-radius:6px; font-weight:650; background:var(--lilac); color:var(--accent) }
 #state.draft { background:#fff0cf; color:#714506 }
-code { font-size:.88em; color:#592790; background:#f5f1fb; padding:3px 5px; border-radius:4px }
+code { font-size:.88em; color:var(--accent); background:#f5f1fb; padding:3px 5px; border-radius:4px }
 #copy { margin-top:18px }
 ul { margin:0; padding-left:21px }
 table { border-collapse:collapse; table-layout:fixed; width:100%; font-size:.92rem }

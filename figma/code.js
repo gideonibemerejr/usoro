@@ -1,24 +1,40 @@
-async function build() {
+// Generated from the theme and contracts by scripts/theme.mjs.
+// prettier-ignore
+const palette = {"action":"#263db0","on-action":"#ffffff","ink":"#15182b","surface":"#ffffff","outline":"#737d96","muted":"#515971","error":"#a23223"};
+// prettier-ignore
+const expectedSets = [{"name":"Button","axes":{"Variant":["Primary","Secondary"],"Size":["Small","Medium"]},"text":["Label"]},{"name":"Checkbox","axes":{"Selected":["True","False"],"Disabled":["True","False"]},"text":["Label"]},{"name":"Combobox","axes":{"Size":["Small","Medium"],"Disabled":["True","False"]},"text":["Label"]},{"name":"Dialog","axes":{"Size":["Small","Medium"],"Outside dismiss":["True","False"]},"text":["Title"]},{"name":"Select","axes":{"Size":["Small","Medium"],"Disabled":["True","False"]},"text":["Label"]},{"name":"TextField","axes":{"State":["Default","Disabled","Invalid"]},"text":["Label"]}];
+async function build(target) {
   const fontName = { family: "Inter", style: "Semi Bold" };
   await figma.loadFontAsync(fontName);
   const paint = (r, g, b) => ({
     type: "SOLID",
     color: { r: r / 255, g: g / 255, b: b / 255 },
   });
-  const action = paint(38, 61, 176),
-    white = paint(255, 255, 255);
-  const page = figma.createPage();
-  page.name = "Components · 0.0.3";
-  await figma.setCurrentPageAsync(page);
-  const collection = figma.variables.createVariableCollection("Usoro · 0.0.3");
+  const hex = (key) =>
+    paint(
+      ...palette[key]
+        .slice(1)
+        .match(/../g)
+        .map((pair) => parseInt(pair, 16)),
+    );
+  const action = hex("action");
+  const page = target ? target.page : figma.createPage();
+  if (!target) {
+    page.name = "Components · 0.0.3";
+    await figma.setCurrentPageAsync(page);
+  }
+  const collection = target
+    ? null
+    : figma.variables.createVariableCollection("Usoro");
   function token(name, paint) {
+    if (target) return target.color(name);
     const v = figma.variables.createVariable(name, collection, "COLOR");
     v.setValueForMode(collection.defaultModeId, paint.color);
     return figma.variables.setBoundVariableForPaint(paint, "color", v);
   }
   const brand = token("action", action),
-    surface = token("surface", white),
-    inverse = token("on-action", white);
+    surface = token("surface", hex("surface")),
+    inverse = token("on-action", hex("on-action"));
   const nodes = [];
   for (const variant of ["Primary", "Secondary"]) {
     for (const size of ["Medium", "Small"]) {
@@ -56,21 +72,30 @@ async function build() {
     c.x = i % 2 ? 240 : 32;
     c.y = i < 2 ? 32 : 112;
   });
+  const key = set.addComponentProperty("Label", "TEXT", "Save changes");
+  for (const child of nodes)
+    child.children[0].componentPropertyReferences = { characters: key };
   set.description =
     "Use Primary for the main action. Medium maps to md and Small to sm. Form submission is a separate behavior.";
+  if (target) return set;
   figma.viewport.scrollAndZoomIntoView([set]);
   figma.closePlugin("Button created on a new page");
 }
 
 // Add only missing sets to the active page. Preserve existing local work.
-async function transactionSets() {
+async function transactionSets(all) {
   const page = figma.currentPage;
   const existing = page.findAllWithCriteria({ types: ["COMPONENT_SET"] });
-  const names = ["Dialog", "Select", "Combobox"].filter(
-    (name) => !existing.some((s) => s.name === name),
-  );
+  const wanted = all
+    ? ["Button", "Checkbox", "TextField", "Dialog", "Select", "Combobox"]
+    : ["Dialog", "Select", "Combobox"];
+  const names = wanted.filter((name) => !existing.some((s) => s.name === name));
   if (!names.length)
-    return figma.closePlugin("All three sets already exist here.");
+    return figma.closePlugin(
+      all
+        ? "All six sets already exist here."
+        : "All three sets already exist here.",
+    );
   for (const style of ["Regular", "Semi Bold"])
     await figma.loadFontAsync({ family: "Inter", style });
   const left =
@@ -80,7 +105,8 @@ async function transactionSets() {
   const collection =
     collections.find((c) => /^Usoro( ·|$)/.test(c.name)) ||
     figma.variables.createVariableCollection("Usoro");
-  function color(name, hex) {
+  function color(name) {
+    const hex = parseInt(palette[name].slice(1), 16);
     let variable = vars.find(
       (v) => v.variableCollectionId === collection.id && v.name === name,
     );
@@ -92,6 +118,7 @@ async function transactionSets() {
     if (!variable) {
       variable = figma.variables.createVariable(name, collection, "COLOR");
       variable.setValueForMode(collection.defaultModeId, rgb);
+      vars.push(variable);
     }
     return figma.variables.setBoundVariableForPaint(
       { type: "SOLID", color: rgb },
@@ -99,10 +126,10 @@ async function transactionSets() {
       variable,
     );
   }
-  const ink = color("ink", 0x15182b),
-    muted = color("muted", 0x515971),
-    outline = color("outline", 0x737d96),
-    surface = color("surface", 0xffffff);
+  const ink = color("ink"),
+    muted = color("muted"),
+    outline = color("outline"),
+    surface = color("surface");
   function stack(node, width, gap) {
     node.resize(width, 60);
     node.layoutMode = "VERTICAL";
@@ -128,6 +155,114 @@ async function transactionSets() {
   const built = [];
   let top = 0;
   for (const name of names) {
+    if (name === "Button") {
+      const button = await build({ page, color });
+      button.x = left;
+      button.y = top;
+      top += button.height + 96;
+      built.push(button);
+      continue;
+    }
+    if (name === "Checkbox" || name === "TextField") {
+      const field = name === "TextField";
+      const label = field ? "Display name" : "Notify me";
+      const variants = [];
+      const labels = [];
+      const specs = field
+        ? ["State=Default", "State=Disabled", "State=Invalid"]
+        : [
+            "Selected=False, Disabled=False",
+            "Selected=True, Disabled=False",
+            "Selected=False, Disabled=True",
+            "Selected=True, Disabled=True",
+          ];
+      for (const spec of specs) {
+        const c = figma.createComponent();
+        c.name = spec;
+        const disabled =
+          spec.includes("Disabled=True") || spec === "State=Disabled";
+        const invalid = spec === "State=Invalid";
+        if (field) {
+          stack(c, 320, 6);
+          labels.push(text(c, "Label", label, 14, ink, true));
+          const control = figma.createFrame();
+          c.appendChild(control);
+          control.name = "Input";
+          control.layoutMode = "HORIZONTAL";
+          control.resize(320, 44);
+          control.primaryAxisSizingMode = control.counterAxisSizingMode =
+            "FIXED";
+          control.counterAxisAlignItems = "CENTER";
+          control.cornerRadius = 8;
+          control.paddingLeft = control.paddingRight = 12;
+          control.fills = [
+            disabled ? Object.assign({}, ink, { opacity: 0.05 }) : surface,
+          ];
+          control.strokes = [invalid ? color("error") : outline];
+          control.strokeAlign = "INSIDE";
+          text(
+            control,
+            "Value",
+            invalid ? "G" : "Gideon",
+            16,
+            disabled ? muted : ink,
+          );
+          if (invalid)
+            text(
+              c,
+              "Validation",
+              "Enter at least two characters.",
+              14,
+              color("error"),
+            );
+        } else {
+          const selected = spec.includes("Selected=True");
+          c.resize(220, 36);
+          c.layoutMode = "HORIZONTAL";
+          c.primaryAxisSizingMode = "AUTO";
+          c.counterAxisSizingMode = "FIXED";
+          c.counterAxisAlignItems = "CENTER";
+          c.itemSpacing = 10;
+          c.opacity = disabled ? 0.5 : 1;
+          c.fills = [];
+          const box = figma.createFrame();
+          c.appendChild(box);
+          box.name = "Indicator";
+          box.layoutMode = "HORIZONTAL";
+          box.resize(20, 20);
+          box.primaryAxisSizingMode = box.counterAxisSizingMode = "FIXED";
+          box.primaryAxisAlignItems = box.counterAxisAlignItems = "CENTER";
+          box.fills = [selected ? color("action") : surface];
+          box.cornerRadius = 4;
+          if (selected) text(box, "Check", "✓", 14, color("on-action"), true);
+          else {
+            box.strokes = [outline];
+            box.strokeAlign = "INSIDE";
+          }
+          labels.push(text(c, "Label", label, 16, ink));
+        }
+        variants.push(c);
+      }
+      const set = figma.combineAsVariants(variants, page);
+      set.name = name;
+      set.resize(736, field ? 292 : 184);
+      set.x = left;
+      set.y = top;
+      const prop = set.addComponentProperty("Label", "TEXT", label);
+      labels.forEach((t) => {
+        t.componentPropertyReferences = { characters: prop };
+      });
+      variants.forEach((c, i) => {
+        c.x = i % 2 ? 384 : 32;
+        c.y = 32 + (i < 2 ? 0 : field ? 122 : 84);
+      });
+      set.description = field
+        ? "Ask for validation copy when invalid."
+        : "Supply a change handler when controlling the selected state.";
+      top += set.height + 96;
+      built.push(set);
+      continue;
+    }
     const dialog = name === "Dialog";
     const axis = dialog ? "Outside dismiss" : "Disabled";
     const binding = dialog ? "Title" : "Label";
@@ -240,6 +375,107 @@ async function transactionSets() {
   return figma.closePlugin("Added " + names.join(", "));
 }
 
-(figma.command === "transactions" ? transactionSets() : build()).catch((e) =>
-  figma.closePlugin(String(e)),
-);
+async function audit() {
+  const sets = figma.currentPage.findAllWithCriteria({
+    types: ["COMPONENT_SET"],
+  });
+  const missing = [];
+  const nodes = {};
+  for (const spec of expectedSets) {
+    const matches = sets.filter((s) => s.name === spec.name && !s.remote);
+    if (matches.length !== 1) {
+      missing.push(spec.name + " needs exactly one local set");
+      continue;
+    }
+    const set = matches[0];
+    nodes[spec.name] = set.id;
+    const variants = set.children.filter((c) => c.type === "COMPONENT");
+    let combos = [{}];
+    for (const [axis, choices] of Object.entries(spec.axes)) {
+      const next = [];
+      for (const row of combos)
+        for (const choice of choices)
+          next.push(Object.assign({}, row, { [axis]: choice }));
+      combos = next;
+    }
+    if (variants.length !== combos.length)
+      missing.push(spec.name + " check variant count");
+    for (const row of combos) {
+      const hits = variants.filter((c) =>
+        Object.keys(row).every(
+          (k) => c.variantProperties && c.variantProperties[k] === row[k],
+        ),
+      );
+      if (hits.length !== 1)
+        missing.push(spec.name + " check " + JSON.stringify(row));
+    }
+    for (const name of spec.text) {
+      const prop = Object.keys(set.componentPropertyDefinitions).find(
+        (k) =>
+          k.split("#")[0] === name &&
+          set.componentPropertyDefinitions[k].type === "TEXT",
+      );
+      if (
+        !prop ||
+        variants.some(
+          (c) =>
+            !c
+              .findAllWithCriteria({ types: ["TEXT"] })
+              .some(
+                (t) =>
+                  t.componentPropertyReferences &&
+                  t.componentPropertyReferences.characters === prop,
+              ),
+        )
+      )
+        missing.push(spec.name + " check " + name + " binding");
+    }
+  }
+  const report = JSON.stringify({ nodes, missing }, null, 2)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;");
+  figma.showUI(
+    '<main style="font:14px system-ui;padding:12px"><b>Local component audit</b><p>Copy this report. Verify overrides, appearance and instance ownership on the duplicate.</p><textarea aria-label="Audit report" readonly style="width:100%;height:315px">' +
+      report +
+      "</textarea></main>",
+    { width: 450, height: 460 },
+  );
+}
+
+async function applyColors() {
+  const collections = (
+    await figma.variables.getLocalVariableCollectionsAsync()
+  ).filter((c) => /^Usoro( ·|$)/.test(c.name));
+  if (collections.length !== 1)
+    throw new Error("Choose a duplicate with a single Usoro collection.");
+  const collection = collections[0];
+  const vars = await figma.variables.getLocalVariablesAsync("COLOR");
+  const changes = vars.filter(
+    (v) =>
+      v.variableCollectionId === collection.id &&
+      Object.prototype.hasOwnProperty.call(palette, v.name),
+  );
+  if (!changes.length)
+    throw new Error("No matching Usoro colors on this copy.");
+  for (const v of changes) {
+    const n = parseInt(palette[v.name].slice(1), 16);
+    v.setValueForMode(collection.defaultModeId, {
+      r: (n >> 16) / 255,
+      g: ((n >> 8) & 255) / 255,
+      b: (n & 255) / 255,
+    });
+  }
+  figma.closePlugin(
+    "Updated default colors · " + changes.map((v) => v.name).join(", "),
+  );
+}
+
+async function run() {
+  if (figma.command === "audit") return audit();
+  if (figma.command === "palette") return applyColors();
+  if (figma.command === "starter") return transactionSets(true);
+  if (figma.command === "transactions") return transactionSets();
+  if (figma.command === "button") return build();
+  throw new Error("Choose an Usoro command.");
+}
+run().catch((e) => figma.closePlugin(String(e)));

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "component": "Button",
+  "sourceVersion": "0.0.7",
+  "node": "12:35",
+  "variant": {
+    "property": "Emphasis",
+    "primary": "Brand",
+    "secondary": "Quiet"
+  },
+  "size": {
+    "property": "Scale",
+    "md": "Normal",
+    "sm": "Compact"
+  },
+  "label": "Caption"
+}

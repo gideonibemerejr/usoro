@@ -13,6 +13,8 @@ export default defineConfig(
     "**/.turbo/**",
     "storybook-static/**",
     "apps/docs/**",
+    ".usoro/**",
+    "artifacts/**",
   ]),
   {
     files: ["**/*.{js,mjs,ts,tsx}"],
@@ -34,7 +36,14 @@ export default defineConfig(
   },
   { files: ["**/*.mjs"], languageOptions: { globals: globals.nodeBuiltin } },
   {
-    files: ["tests/browser.mjs", "tests/a11y.mjs", "scripts/editor.mjs"],
+    files: [
+      "tests/browser.mjs",
+      "tests/interactions.mjs",
+      "tests/visual.mjs",
+      "scripts/check-consumer.mjs",
+      "tests/a11y.mjs",
+      "scripts/editor.mjs",
+    ],
     languageOptions: { globals: globals.browser },
   },
   {

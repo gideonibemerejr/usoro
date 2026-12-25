@@ -11,7 +11,9 @@
 
 Usoro is the product name. The workspace uses `@gideonjr/ui` and `@gideonjr/contracts`. These imports work inside this repository. No public npm release is required.
 
-The violet theme lives in `.storybook/usoro.css`. Remove that import to compare the blue default used in Figma. Theme changes do not affect a consuming team's defaults.
+Edit [the shared theme](packages/ui/src/theme.css) and run `pnpm theme`. Storybook, the library and docs use the same semantic colors. Apply the regenerated palette to a Figma copy with the local plugin.
+
+[Check the MVP criteria](docs/acceptance.md) · [Test the package previews](docs/distribution.md) · [Use a different CMS](docs/editorial.md#use-sanity-studio)
 
 See [Component authoring](docs/authoring.md) for typed variants, state callbacks and styling hooks.
 
@@ -63,9 +65,10 @@ node scripts/create-usoro.mjs atlas --layers contracts
 node scripts/create-usoro.mjs palette --layers ui,docs
 node scripts/create-usoro.mjs bindings --layers figma
 node scripts/create-usoro.mjs reference --layers docs
+node scripts/create-usoro.mjs team-checks --layers quality
 ```
 
-Choose any combination of ui, contracts, figma and docs. The generated README lists the available commands. The Figma layer includes local templates and a link to the original starter. Duplicate the file manually and rebind the URLs before publishing. Docs without contracts use a snapshot. The contracts layer includes example records that need your own API details.
+Choose any combination of ui, contracts, figma, docs and quality. Quality adds an independent GitHub workflow, review planner, lint rules and tests for selected layers. Run `npm run verify` after install. The generated README lists the available commands. The Figma layer includes local templates and a link to the original starter. Duplicate the file manually and rebind the URLs before publishing. Docs without contracts use a snapshot. The contracts layer includes example records that need your own API details.
 
 Use a fresh lowercase name. Existing directories, files and symlinks are refused. A failed copy leaves the destination available for retry. If a process is forcibly killed, inspect any hidden staging directory before removing it. If npm install is interrupted, rerun it inside the generated directory. Keep your edits there.
 

@@ -1,3 +1,5 @@
+import { themeCSS } from "./theme.mjs";
+import { configuredSanity } from "./sanity.mjs";
 import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -75,14 +77,15 @@ export function render(name, records, live = false) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(name)} · Components</title>
 <style>
-body{margin:auto;max-width:52rem;padding:clamp(1rem,5vw,4rem);font:1.05rem/1.6 system-ui;color:#15182b;background:#fafafc;overflow-wrap:anywhere}
+${themeCSS()}
+body{margin:auto;max-width:52rem;padding:clamp(1rem,5vw,4rem);font:1.05rem/1.6 system-ui;color:var(--gj-color-ink);background:var(--gj-color-surface);overflow-wrap:anywhere}
 h1,h2{line-height:1.1;letter-spacing:-.04em}h1{font-size:clamp(2rem,7vw,4rem);margin:.3em 0}h2{font-size:2rem}
-a,small{color:#4932aa}nav{display:flex;gap:1rem;flex-wrap:wrap}section{border-top:1px solid #cacbd4;padding:1rem 0;margin-top:2rem}
-code{font-size:.92em;background:#eeecfb;padding:.2em .4em}dt{font-weight:600}dd{margin:0 0 .7em}
+a,small{color:var(--gj-color-action)}nav{display:flex;gap:1rem;flex-wrap:wrap}section{border-top:1px solid var(--gj-color-outline);padding:1rem 0;margin-top:2rem}
+code{font-size:.92em;background:color-mix(in srgb,var(--gj-color-action) 9%,var(--gj-color-surface));padding:.2em .4em}dt{font-weight:600}dd{margin:0 0 .7em}
 table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:1rem}
-th,td{text-align:left;vertical-align:top;padding:.8rem .3rem;border-bottom:1px solid #d9dce5}
-th:first-child{width:39%}th[scope]{font-weight:500}thead{color:#515971}
-td strong{display:block;color:#4932aa}.note{color:#515971;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:.8rem .3rem;border-bottom:1px solid var(--gj-color-outline)}
+th:first-child{width:39%}th[scope]{font-weight:500}thead{color:var(--gj-color-muted)}
+td strong{display:block;color:var(--gj-color-action)}.note{color:var(--gj-color-muted);font-size:.9rem}
 </style><main><small>COMPONENT REFERENCE</small><h1>${escape(name)}</h1>
 <nav>${components.map((c) => `<a href="#${escape(c.id)}">${escape(c.exportName)}</a>`).join("")}</nav>
 ${components
@@ -152,12 +155,15 @@ export function docsServer({ name, readRecords, provider, editorKey }) {
 if (import.meta.main) {
   const { values } = parseArgs({
     options: {
+      sanity: { type: "boolean" },
       edit: { type: "boolean" },
       record: { type: "string" },
     },
   });
   const read = (path) => JSON.parse(readFileSync(path, "utf8"));
   const name = read("package.json").name;
+  if (values.edit && values.sanity)
+    throw new Error("Use Sanity Studio to edit hosted guidance.");
   const editorKey = values.edit ? randomUUID() : undefined;
   // Single-component mode takes the reviewed agent.json produced by adopt.
   function readRecords() {
@@ -177,7 +183,9 @@ if (import.meta.main) {
     name,
     readRecords,
     editorKey,
-    provider: localProvider(resolve(".usoro/guidance")),
+    provider: values.sanity
+      ? configuredSanity()
+      : localProvider(resolve(".usoro/guidance")),
   });
   server.listen(Number(process.env.PORT ?? 4173), "127.0.0.1", () => {
     const root = "http://127.0.0.1:" + server.address().port;

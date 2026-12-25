@@ -1,6 +1,6 @@
 # Usoro release inventory
 
-Baseline [3817285](https://github.com/gideonibemerejr/usoro/commit/381728573e8fe15e6f2eebde10da1805adb268e9) · Foundation in progress · Target MVP 0.1.0
+[Preview acceptance and evidence](acceptance.md) · [Distribution and controls](distribution.md) · Target MVP 0.1.0
 
 The repository preview is 0.0.7. UI source is 0.0.7, the contracts workspace package is 0.0.3, and the starter records use schema 1.0.0. These numbers describe different artifacts. The workspace packages are private. No npm release or verified Figma duplicate is implied.
 
@@ -27,7 +27,7 @@ The enum adapter does not translate arbitrary label text. Label is a separate st
 
 ### Tokens
 
-The [theme](../packages/ui/src/theme.css) defines action, on-action, surface, ink, muted, outline and error. The generated CSS uses the `--gj-color-` prefix. Button uses action, on-action and surface. Checkbox also uses ink and outline. TextField uses action, surface, ink, muted, outline and error. Dialog uses ink, surface, muted and action. The token coverage test compares these records with static theme utilities in the starter components. Compare the compiled styles, the violet Storybook overrides and the Figma modes before closing R3.
+The [theme](../packages/ui/src/theme.css) defines action, on-action, surface, ink, muted, outline and error. The generated CSS uses the `--gj-color-` prefix. Button uses action, on-action and surface. Checkbox also uses ink and outline. TextField uses action, surface, ink, muted, outline and error. Dialog uses ink, surface, muted and action. The token coverage test compares these records with static theme utilities in the starter components. Compare the compiled styles, Storybook, docs and the Figma modes before closing R3.
 
 ## Minimum inputs and evidence
 

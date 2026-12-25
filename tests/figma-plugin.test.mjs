@@ -72,8 +72,15 @@ test("transaction plugin matches every contract choice and skips existing sets",
   assert.equal(await run(), "All three sets already exist here.");
   assert.equal(sets.length, 3);
   assert.equal(vars.length, 4);
+  figma.command = "starter";
+  assert.equal(await run(), "Added Button, Checkbox, TextField");
+  assert.equal(await run(), "All six sets already exist here.");
+  assert.equal(vars.length, 7);
+  assert.equal(sets.length, 6);
   for (const set of sets) {
-    const contract = contracts[set.name.toLowerCase()];
+    const contract = Object.values(contracts).find(
+      (c) => c.exportName === set.name,
+    );
     const expected = Object.entries(contract.mappings).reduce(
       (names, [key, map]) =>
         names.flatMap((prefix) =>
@@ -83,6 +90,8 @@ test("transaction plugin matches every contract choice and skips existing sets",
         ),
       [""],
     );
+    for (const { property, value } of contract.reviewChoices ?? [])
+      expected.push(property + "=" + value);
     assert.deepEqual(
       Array.from(set.children, (c) => c.name).sort(),
       expected.sort(),

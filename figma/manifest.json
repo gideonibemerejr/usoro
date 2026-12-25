@@ -3,12 +3,20 @@
   "id": "1634771872509821401",
   "api": "1.0.0",
   "main": "code.js",
-  "editorType": ["figma"],
+  "editorType": [
+    "figma"
+  ],
   "documentAccess": "dynamic-page",
   "networkAccess": {
-    "allowedDomains": ["none"]
+    "allowedDomains": [
+      "none"
+    ]
   },
   "menu": [
+    {
+      "name": "Add missing starter sets here",
+      "command": "starter"
+    },
     {
       "name": "Add transaction sets here",
       "command": "transactions"
@@ -16,6 +24,14 @@
     {
       "name": "Create Button on a new page",
       "command": "button"
+    },
+    {
+      "name": "Audit local sets on this page",
+      "command": "audit"
+    },
+    {
+      "name": "Apply palette to default Usoro colors",
+      "command": "palette"
     }
   ]
 }

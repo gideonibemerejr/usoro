@@ -1,3 +1,4 @@
+import { themeCSS } from "./theme.mjs";
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { Conflict, digest, fields, identity } from "./guidance.mjs";
@@ -35,7 +36,11 @@ export function editor({ editorKey, readRecords, provider, renderPreview }) {
           "Content-Type":
             (js ? "text/javascript" : "text/html") + "; charset=utf-8",
         })
-        .end(readFileSync(file));
+        .end(
+          js
+            ? readFileSync(file)
+            : readFileSync(file, "utf8").replace("/* tokens */", themeCSS()),
+        );
     }
     if (
       req.method !== "POST" ||

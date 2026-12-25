@@ -1,0 +1,9 @@
+import figma from "figma";
+const size = figma.properties.enum("Size", { Small: "sm", Medium: "md" });
+const flag = figma.properties.boolean("Outside dismiss");
+const text = JSON.stringify(figma.properties.string("Title"));
+export default {
+  id: "Dialog",
+  imports: ['import { Dialog } from "@gideonjr/ui/dialog"'],
+  example: figma.code`<Dialog trigger={trigger} title={${text}} size="${size}" isDismissable={${flag}}>{children}</Dialog>`,
+};

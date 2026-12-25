@@ -53,4 +53,21 @@ The public boundary in [guidance.mjs](../scripts/guidance.mjs) is `await provide
 
 Pass the adapter as `provider` to `docsServer` in [serve-docs.mjs](../scripts/serve-docs.mjs) with editing disabled. Query a published-only source with an exact identity match. Return a positive integer revision, plain text and up to 20 entries per list. The server projects purpose into `guidance` and includes the revision and lists under `editorial`. API fields from the provider are ignored. Providers must keep credentials, draft text and internal notes out of published fields.
 
-The included editor uses the local provider’s history and publish operations. A hosted CMS can use its own editing tools. A live Sanity integration remains separate work.
+The included editor uses the local provider’s history and publish operations. A hosted CMS can use its own editing tools.
+
+## Use Sanity Studio
+
+Register the default export from [usoroGuidance.ts](../sanity/usoroGuidance.ts) in your Studio's schema types. Install Sanity only in that Studio. Keep one guidance document per component ID, source version, import path and export name. Use the same spelling as your contract. Supply a positive revision and increment it on every publication, including restores. Keep examples, cautions and links public-safe.
+
+Run the reader with your project and dataset. Set SANITY_READ_TOKEN in the server environment only if the dataset requires a reader token. The local editor remains independent.
+
+```sh
+SANITY_PROJECT_ID=myproject SANITY_DATASET=production npm run docs:sanity
+```
+
+1. Preview changes in Studio. Save a draft and verify that both public readers still show the last published wording.
+2. Publish and refresh the docs and /agent.json. Compare their revision and purpose. Change the guidance and publish another revision.
+3. Restore the first wording through Studio history. Increment the revision before publishing again.
+4. A missing match uses the contract copy. Ambiguous or unreachable data displays a notice and preserves contract facts. To switch back, stop the server and run npm run docs.
+
+The hosted reader requests only published documents and has no mutation endpoint. Another CMS can implement readPublished using the same four identity fields. Credentials, roles and history remain with the provider.

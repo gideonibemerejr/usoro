@@ -24,8 +24,8 @@ const read = (dir, path) => JSON.parse(readFileSync(join(dir, path), "utf8"));
 
 test("all layer combinations preserve independence and workspace identity", (t) => {
   const root = temp(t);
-  for (let mask = 1; mask < 16; mask++) {
-    const layers = ["ui", "contracts", "figma", "docs"].filter(
+  for (let mask = 1; mask < 32; mask++) {
+    const layers = ["ui", "contracts", "figma", "docs", "quality"].filter(
       (_, i) => mask & (1 << i),
     );
     const name = "studio-" + mask;
@@ -33,10 +33,18 @@ test("all layer combinations preserve independence and workspace identity", (t) 
     const pkg = read(dir, "package.json");
     const bindings = read(dir, "usoro.json").figmaBindings;
     assert.equal(bindings.includes("dialog"), false);
-    assert.equal(existsSync(join(dir,"contracts/components/dialog.json")),layers.includes("contracts"));
+    assert.equal(
+      existsSync(join(dir, "contracts/components/dialog.json")),
+      layers.includes("contracts"),
+    );
     assert.equal(pkg.name, name);
     assert.deepEqual(read(dir, "usoro.json").layers, layers);
     for (const [layer, path, script] of [
+      ["quality", "AGENTS.md", "verify"],
+      ["quality", ".github/workflows/quality.yml", "verify"],
+      ["quality", "tests/workspace.test.mjs", "verify"],
+      ["quality", "eslint.config.mjs", "lint"],
+      ["quality", "scripts/review-plan.mjs", "review:plan"],
       ["ui", "packages/ui/src/select/select.tsx", "storybook"],
       ["ui", "packages/ui/src/combobox/combobox.tsx", "storybook"],
       ["ui", "packages/ui/src/lib/options.tsx", "storybook"],
@@ -54,12 +62,21 @@ test("all layer combinations preserve independence and workspace identity", (t) 
       assert.equal(existsSync(join(dir, path)), layers.includes(layer));
       assert.equal(Boolean(pkg.scripts[script]), layers.includes(layer));
     }
-    assert.equal(existsSync(join(dir, "figma/handoff.html")), layers.includes("figma"));
+    assert.equal(
+      existsSync(join(dir, "figma/handoff.html")),
+      layers.includes("figma"),
+    );
     const adopt = layers.includes("contracts") && layers.includes("docs");
-    assert.equal(existsSync(join(dir, "scripts/handoff.mjs")), adopt || (layers.includes("figma") && layers.includes("contracts")));
-    assert.equal(existsSync(join(dir,"scripts/adopt.mjs")), adopt);
-    assert.equal(Boolean(pkg.scripts.adopt),adopt);
-    assert.equal(existsSync(join(dir,"scripts/local-handoff.html")), adopt && !layers.includes("figma"));
+    assert.equal(
+      existsSync(join(dir, "scripts/handoff.mjs")),
+      adopt || (layers.includes("figma") && layers.includes("contracts")),
+    );
+    assert.equal(existsSync(join(dir, "scripts/adopt.mjs")), adopt);
+    assert.equal(Boolean(pkg.scripts.adopt), adopt);
+    assert.equal(
+      existsSync(join(dir, "scripts/local-handoff.html")),
+      adopt && !layers.includes("figma"),
+    );
     assert.equal(Boolean(pkg.devDependencies.react), layers.includes("ui"));
     assert.equal(
       Boolean(pkg.devDependencies["@figma/code-connect"]),
@@ -68,7 +85,14 @@ test("all layer combinations preserve independence and workspace identity", (t) 
     assert.equal(Boolean(pkg.dependencies?.zod), layers.includes("contracts"));
     if (layers.includes("docs")) {
       const html = render(name, read(dir, "contracts/contracts.json"));
-      for (const label of ["Button", "TextField", "Checkbox", "Dialog", "Select", "Combobox"])
+      for (const label of [
+        "Button",
+        "TextField",
+        "Checkbox",
+        "Dialog",
+        "Select",
+        "Combobox",
+      ])
         assert.ok(html.includes(label));
     }
   }
@@ -118,5 +142,9 @@ test("offline handoff matches the catalog and escapes script terminators", () =>
   const records = read(".", "contracts/contracts.json");
   assert.equal(populate(html, records), html, "Run node scripts/handoff.mjs");
   const hostile = "</script><script>alert(1)</script>";
-  assert.ok(!populate(html, { button: { ...records.button, guidance: hostile } }).includes(hostile));
+  assert.ok(
+    !populate(html, {
+      button: { ...records.button, guidance: hostile },
+    }).includes(hostile),
+  );
 });

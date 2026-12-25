@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {
+  existsSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
@@ -12,11 +13,17 @@ import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { populate } from "./handoff.mjs";
 
-const layers = ["ui", "contracts", "figma", "docs"];
+const layers = ["ui", "contracts", "figma", "docs", "quality"];
 const usage =
-  "node scripts/create-usoro.mjs NAME [--layers ui,contracts,figma,docs]";
+  "node scripts/create-usoro.mjs NAME [--layers ui,contracts,figma,docs,quality]";
+const bundle = new URL("../templates.json", import.meta.url);
+const templates = existsSync(bundle)
+  ? JSON.parse(readFileSync(bundle, "utf8"))
+  : undefined;
 const read = (path) =>
-  readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  templates
+    ? templates[path]
+    : readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const json = (value) => JSON.stringify(value, null, 2) + "\n";
 
 export function scaffold(
@@ -72,8 +79,13 @@ export function scaffold(
         pkg.devDependencies[key] = root.devDependencies[key];
       });
     const has = (layer) => selected.includes(layer);
-    const figmaIds = ["button", "checkbox", "text-field"];
-    const ids = [...figmaIds, "dialog", "select", "combobox"];
+    const components = JSON.parse(source("contracts/manifest.json")).components;
+    const ids = components.map((c) => c.id);
+    const figmaIds = ids.filter(
+      (id) =>
+        JSON.parse(source("contracts/components/" + id + ".json"))
+          .figmaStatus !== "proposed",
+    );
     const guide = [
       "# " + name,
       "Layers: " + selected.join(", "),
@@ -81,7 +93,7 @@ export function scaffold(
     ];
     write(
       ".gitignore",
-      "node_modules/\n.usoro/\ndist/\nstorybook-static/\ncode-connect.json\n.env*\n",
+      "node_modules/\nartifacts/\n.usoro/\ndist/\nstorybook-static/\ncode-connect.json\n.env*\n",
     );
     if (has("ui")) {
       copy(
@@ -156,13 +168,32 @@ export function scaffold(
         "Edit contracts/components records to match your own imports and versions. Run npm run contracts to validate and regenerate. The starter records reference @gideonjr/ui.",
       );
     }
+    if (has("docs") || has("ui") || has("figma")) {
+      copy("scripts/theme.mjs");
+      if (!has("ui"))
+        write("scripts/theme.css", source("packages/ui/src/theme.css"));
+      pkg.scripts.theme = root.scripts.theme;
+    }
     if (has("figma")) {
-      copy("figma/START.md", "figma/handoff.html", "figma/manifest.json", "figma/code.js");
+      copy("scripts/rebind.mjs", "figma/existing-button.example.json");
+      for (const id of ids.filter((id) => !figmaIds.includes(id)))
+        copy("figma/" + id + ".template");
+      pkg.scripts["figma:check-copy"] = root.scripts["figma:check-copy"];
+      copy(
+        "figma/START.md",
+        "figma/handoff.html",
+        "figma/manifest.json",
+        "figma/code.js",
+      );
       if (has("contracts")) {
         copy("scripts/handoff.mjs");
         pkg.scripts.contracts += " && node scripts/handoff.mjs";
       }
-      guide.splice(2, 0, "Start with [the free Figma guide](figma/START.md). Open figma/handoff.html directly. No install needed for manual handoff.");
+      guide.splice(
+        2,
+        0,
+        "Start with [the free Figma guide](figma/START.md). Open figma/handoff.html directly. No install needed for manual handoff.",
+      );
       const figma = JSON.parse(source("figma.config.json"));
       figma.codeConnect.parser = "react";
       write("figma.config.json", json(figma));
@@ -170,14 +201,17 @@ export function scaffold(
       dev("@figma/code-connect");
       pkg.scripts["figma:parse"] = root.scripts["figma:parse"];
       guide.push(
-        "Duplicate the [Figma starter](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=3-95). Replace every original set URL and adapt imports in figma/*.figma.ts. Run npm run figma:parse locally. Never publish against the originals. Parsing cannot verify Dev Mode.",
+        "Duplicate the [Figma starter](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=3-95). Use the local audit and scripts/rebind.mjs to map the six sets. Review imports and run npm run figma:check-copy. Never publish against the originals. Parsing cannot verify Dev Mode.",
       );
     }
-    if (has("docs") || (has("contracts") && has("figma"))) copy("scripts/choices.mjs");
+    if (has("docs") || (has("contracts") && has("figma")))
+      copy("scripts/choices.mjs");
     if (has("docs")) {
       copy(
         "scripts/serve-docs.mjs",
         "scripts/guidance.mjs",
+        "scripts/sanity.mjs",
+        "sanity/usoroGuidance.ts",
         "scripts/editor-api.mjs",
         "scripts/editor.html",
         "scripts/editor.mjs",
@@ -187,15 +221,23 @@ export function scaffold(
         copy("scripts/adopt.mjs");
         if (!has("figma")) {
           copy("scripts/handoff.mjs");
-          write("scripts/local-handoff.html", populate(source("figma/handoff.html"), {}));
+          write(
+            "scripts/local-handoff.html",
+            populate(source("figma/handoff.html"), {}),
+          );
         }
         pkg.scripts.adopt = "node scripts/adopt.mjs";
-        guide.push("For an existing system run npm run adopt -- docs/button.example.json preview. Open preview/index.html or preview/handoff.html. Replace the example with a reviewed record and choose a fresh output directory.");
+        guide.push(
+          "For an existing system run npm run adopt -- docs/button.example.json preview. Open preview/index.html or preview/handoff.html. Replace the example with a reviewed record and choose a fresh output directory.",
+        );
       }
       if (!has("contracts")) copy("contracts/contracts.json");
+      pkg.scripts["docs:sanity"] = root.scripts["docs:sanity"];
       pkg.scripts.docs = "node scripts/serve-docs.mjs";
       pkg.scripts["docs:edit"] = "node scripts/serve-docs.mjs --edit";
-      guide.push("For local writing, run npm run docs:edit and open the private terminal link. [Preview, publish and restore guidance](docs/editorial.md).");
+      guide.push(
+        "For local writing, run npm run docs:edit and open the private terminal link. [Preview, publish and restore guidance](docs/editorial.md).",
+      );
       guide.push(
         "Run npm run docs for a local reference at http://127.0.0.1:4173. " +
           (has("contracts")
@@ -203,8 +245,81 @@ export function scaffold(
             : "The docs use a standalone contracts/contracts.json snapshot."),
       );
     }
+    if (has("quality")) {
+      copy(
+        "scripts/review-plan.mjs",
+        "scripts/usoro.review.mjs",
+        "tests/review-plan.test.mjs",
+        "eslint.config.mjs",
+      );
+      for (const [out, file] of Object.entries({
+        ".github/workflows/quality.yml": "ci.yml",
+        "AGENTS.md": "AGENTS.md",
+        "tests/workspace.test.mjs": "workspace.test.mjs",
+        "docs/release-inventory.md": "release.md",
+      }))
+        write(out, source("quality/" + file));
+      dev(
+        "@eslint/js",
+        "eslint",
+        "eslint-plugin-react-hooks",
+        "eslint-plugin-storybook",
+        "globals",
+        "typescript-eslint",
+        "typescript",
+      );
+      if (has("ui") && has("contracts")) {
+        write(
+          "tests/api-parity.test.mjs",
+          source("tests/api-parity.test.mjs").replace(
+            "@gideonjr/contracts/component",
+            "../packages/contracts/src/component.ts",
+          ),
+        );
+        copy("tests/token-coverage.test.mjs");
+      }
+      if (has("ui")) {
+        dev("playwright-core", "axe-core");
+        copy(
+          "tests/static-stories.mjs",
+          "tests/visual.mjs",
+          "tests/interactions.mjs",
+        );
+        pkg.scripts["test:browser"] = "node tests/interactions.mjs";
+        pkg.scripts["test:visual"] = root.scripts["test:visual"];
+      }
+      if (has("figma") && has("contracts"))
+        copy("tests/figma-plugin.test.mjs", "tests/bindings.test.mjs");
+      Object.assign(pkg.scripts, {
+        lint: root.scripts.lint,
+        "review:all": root.scripts["review:all"],
+        "review:plan": root.scripts["review:plan"],
+        test: "node --test tests/*.test.mjs",
+      });
+      pkg.scripts.verify = [
+        "lint",
+        "check",
+        "contracts",
+        "theme",
+        "test",
+        "figma:parse",
+        "build:storybook",
+        "test:browser",
+        "test:visual",
+      ]
+        .filter((k) => pkg.scripts[k])
+        .map((k) => "npm run " + k)
+        .join(" && ");
+      guide.push(
+        "Run npm run verify for the selected layers. Read AGENTS.md and docs/release-inventory.md before your first PR.",
+      );
+    }
     if (Object.keys(pkg.devDependencies).length || pkg.dependencies)
-      guide.splice(has("figma") ? 4 : 3, 0, "Run npm install only for the package scripts you need.");
+      guide.splice(
+        has("figma") ? 4 : 3,
+        0,
+        "Run npm install only for the package scripts you need.",
+      );
     write("package.json", json(pkg));
     write("README.md", guide.join("\n\n") + "\n");
     write(
@@ -212,9 +327,14 @@ export function scaffold(
       json({
         name,
         layers: selected,
-        components: selected.length === 1 && has("figma") ? figmaIds : ids,
+        components: selected.some((layer) => layer !== "quality") ? ids : [],
         figmaBindings: has("figma") ? figmaIds : [],
-        uiSourceVersion: JSON.parse(source("packages/ui/package.json")).version,
+        uiSourceVersion: has("ui")
+          ? JSON.parse(source("packages/ui/package.json")).version
+          : null,
+        contractsVersion: has("contracts")
+          ? JSON.parse(source("packages/contracts/package.json")).version
+          : null,
       }),
     );
     check();

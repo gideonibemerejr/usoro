@@ -1,6 +1,6 @@
-/* Documentation theme only. The installed UI package keeps its own defaults. */
-:root {
-  --gj-color-action: #7e37be;
-  --gj-color-ink: #292d32;
+/* Component examples inherit the installed theme. Only decorate the canvas. */
+body {
+  background-color: var(--gj-color-surface);
+  color: var(--gj-color-ink);
+  font-family: system-ui, sans-serif;
 }
-body { background-color: #f2f2f2; font-family: system-ui, sans-serif; }

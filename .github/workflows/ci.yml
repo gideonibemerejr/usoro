@@ -3,33 +3,144 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+env:
+  STORYBOOK_DISABLE_TELEMETRY: "1"
+  TURBO_TELEMETRY_DISABLED: "1"
+  CHROME_PATH: /usr/bin/google-chrome
 
 jobs:
   parity:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      STORYBOOK_DISABLE_TELEMETRY: "1"
-      TURBO_TELEMETRY_DISABLED: "1"
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - name: Record the review scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || '--all' }}
+        run: node scripts/review-plan.mjs "$BASE" > "$RUNNER_TEMP/review.json"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm figma:parse
+      - name: Regenerate and check for drift
+        run: |
+          pnpm generate
+          git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard)"
+      - run: pnpm run preview
+      - run: pnpm build:storybook
+      - run: pnpm test:browser
+      - run: pnpm test:a11y
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-scope
+          path: ${{ runner.temp }}/review.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-and-traces
+          path: |
+            artifacts/docs
+            artifacts/failures
+          retention-days: 14
+
+  consumers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm test
-      - run: pnpm figma:parse
-      - name: Check tracked references
-        run: git diff --exit-code -- docs/generated
+      - run: pnpm build
+      - run: pnpm release:pack
+      - name: Install actual packages and verify generated workspaces
+        run: pnpm test:consumer
+      - name: Install shadcn items in a separate project
+        run: pnpm test:registry
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-preview
+          path: artifacts/packages
+          if-no-files-found: error
+          retention-days: 14
+
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
       - run: pnpm build:storybook
-      - name: Exercise keyboard and recovery flows
-        run: CHROME_PATH="$(command -v google-chrome)" pnpm test:browser
-      - name: Check Storybook accessibility
-        run: CHROME_PATH="$(command -v google-chrome)" pnpm test:a11y
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: before
+          persist-credentials: false
+      - name: Capture the PR base with the same Chrome and fonts
+        if: github.event_name == 'pull_request'
+        run: |
+          mv before "$RUNNER_TEMP/before"
+          (cd "$RUNNER_TEMP/before" && pnpm install --frozen-lockfile && pnpm build:storybook)
+          STORY_ROOT="$RUNNER_TEMP/before" VISUAL_OUTPUT=artifacts/before pnpm test:visual
+          echo "VISUAL_BASE=artifacts/before/hashes.json" >> "$GITHUB_ENV"
+      - run: pnpm test:visual
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: story-images
+          path: |
+            artifacts/before
+            artifacts/visual
+          if-no-files-found: error
+          retention-days: 14
+
+  sanity:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Compare the public acceptance fixture to local output
+        run: pnpm test:sanity
+        env:
+          USORO_LIVE_SANITY: "1"
+          SANITY_PROJECT_ID: thecnyy2
+          SANITY_DATASET: acceptance

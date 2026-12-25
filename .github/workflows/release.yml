@@ -1,0 +1,64 @@
+name: Prepare npm distribution
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: Publish reviewed packages from main
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency: npm-distribution
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CHROME_PATH: /usr/bin/google-chrome
+      STORYBOOK_DISABLE_TELEMETRY: "1"
+      TURBO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm review:checks
+      - run: pnpm generate && git diff --exit-code
+      - run: pnpm test:visual
+      - run: pnpm release:pack
+      - run: pnpm test:consumer
+      - run: pnpm test:registry
+      - run: for pkg in artifacts/packages/*.tgz; do npm publish "$pkg" --dry-run --access public --ignore-scripts; done
+      - name: Check distribution approval
+        if: inputs.publish
+        run: node scripts/verify-release.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-packages
+          path: artifacts/packages
+          if-no-files-found: error
+  publish:
+    needs: pack
+    if: inputs.publish && vars.USORO_PUBLISH == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: reviewed-packages
+          path: packages
+      - run: for pkg in packages/*.tgz; do npm publish "$pkg" --access public --provenance --ignore-scripts; done

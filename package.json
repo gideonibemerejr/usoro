@@ -24,7 +24,17 @@
     "review:plan": "node scripts/review-plan.mjs",
     "review:all": "node scripts/review-plan.mjs --all",
     "test:a11y": "node tests/a11y.mjs",
-    "review:checks": "pnpm lint && pnpm test && pnpm figma:parse && pnpm build:storybook && pnpm test:browser && pnpm test:a11y"
+    "review:checks": "pnpm lint && pnpm test && pnpm figma:parse && pnpm build:storybook && pnpm test:browser && pnpm test:a11y",
+    "theme": "node scripts/theme.mjs",
+    "figma:check-copy": "figma connect parse --dir .usoro/bindings --skip-update-check --exit-on-unreadable-files -o .usoro/verified.json",
+    "docs:sanity": "node scripts/serve-docs.mjs --sanity",
+    "test:consumer": "node scripts/check-consumer.mjs",
+    "test:visual": "node tests/visual.mjs",
+    "release:pack": "node scripts/release.mjs",
+    "preview": "node scripts/preview.mjs",
+    "generate": "pnpm contracts && node scripts/handoff.mjs && pnpm theme && pnpm registry && pnpm reference",
+    "test:sanity": "node --test tests/sanity.test.mjs",
+    "protect:main": "node scripts/protect-main.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

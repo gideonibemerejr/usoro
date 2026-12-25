@@ -11,7 +11,7 @@ Use Node 24, the pinned pnpm version and `pnpm install --frozen-lockfile`. Work 
 
 The first two commands prepare a JSON plan. Give the plan to a reviewer following [the procedure](../.agents/skills/pre-pr-review/SKILL.md). For example, ask your coding agent to run the six-critic audit of HEAD and report evidence against R1–R8. The planner uses Git, makes no model calls and never certifies a change. CI runs repeatable checks. Human judgment remains necessary for intent, accessibility, visual review and design fidelity.
 
-Set CHROME_PATH to the local Chrome or Chromium executable if different from /usr/bin/chromium. After checks, inspect `git status --short` for generated drift. For contract and registry changes also run `pnpm contracts`, `node scripts/handoff.mjs` and `pnpm registry`. For design or theme changes compare the installed default and preview theme.
+Set CHROME_PATH to the local Chrome or Chromium executable if different from /usr/bin/chromium. After checks, inspect `git status --short` for generated drift. For contract and registry changes also run `pnpm contracts`, `node scripts/handoff.mjs` and `pnpm registry`. For design or theme changes compare the installed default, generated palette and preview. See [the required checks and visual comparison](distribution.md).
 
 ## Standards
 

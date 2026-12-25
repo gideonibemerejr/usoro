@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usoro · Guidance editor</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#24212b; --muted:#686371; --rule:#dedbe4; --accent:#6525a6; --lilac:#f1e9fc }
+body { margin:0; color:var(--ink); background:#f8f7fa; font:16px/1.5 system-ui,sans-serif }
+main,header { max-width:1170px; padding:0 clamp(16px,4vw,54px); margin:auto }
+header,nav,.bar,.actions,.meta { display:flex; align-items:center; gap:16px; flex-wrap:wrap }
+header,.bar,.meta { justify-content:space-between }
+header { min-height:76px; border-bottom:1px solid var(--rule); padding-block:16px }
+.logo { font-size:26px; letter-spacing:-1.5px; font-weight:750 }
+.logo span { color:var(--accent) }
+a { color:var(--accent); text-underline-offset:4px }
+nav a { font-size:14px; font-weight:550 }
+h1,h2,h3,p { margin:0 }
+h1,h2 { line-height:1.13; letter-spacing:-.045em }
+h1 { font-size:clamp(32px,4vw,42px) }
+h2 { font-size:32px; margin:18px 0 10px }
+h3 { font-size:16px; margin:23px 0 6px }
+.bar { margin:32px 0 24px }
+.bar p { margin-top:6px; color:var(--muted); font-size:14px }
+.grid { display:grid; grid-template-columns:minmax(0,10fr) minmax(0,11fr); gap:clamp(24px,5vw,68px); align-items:start; margin-bottom:44px }
+fieldset { padding:0; margin:0; border:0; min-width:0 }
+label { display:block; font-weight:620; font-size:14px }
+label span { font-size:13px; font-weight:400; color:var(--muted); margin-left:5px }
+select,textarea,button { border:1px solid #b7b2be; border-radius:8px; background:white; color:var(--ink); padding:10px 13px; font:inherit }
+select,textarea { width:100%; font-size:16px; font-weight:400; margin:6px 0 15px; display:block }
+.bar select { min-width:200px; margin-bottom:0 }
+textarea { resize:vertical; line-height:1.4 }
+textarea::placeholder { color:#726e7e }
+button { font-size:15px; font-weight:630; cursor:pointer; padding:12px 20px; border-color:var(--accent); color:var(--accent) }
+button:hover { background:var(--lilac) }
+#publish { background:var(--accent); color:white }
+#publish:disabled,button:disabled { cursor:default; color:#655f6d; border-color:var(--rule); background:#e8e5ed }
+:focus-visible { outline:3px solid #8b4ccb; outline-offset:3px }
+.actions { gap:10px; margin-top:6px }
+#message { margin:12px 0; font-size:14px; color:#534665 }
+#message.error { color:#9f2339 }
+article { padding:clamp(18px,3vw,36px); border:1px solid var(--rule); border-radius:16px; background:white; overflow-wrap:anywhere; box-shadow:0 4px 16px #21143305 }
+.meta { border-bottom:1px solid var(--rule); padding-bottom:18px; color:var(--muted); font-size:13px }
+#state { padding:4px 10px; border-radius:6px; font-weight:650; background:var(--lilac); color:var(--accent) }
+#state.draft { background:#fff0cf; color:#714506 }
+code { font-size:.88em; color:#592790; background:#f5f1fb; padding:3px 5px; border-radius:4px }
+#copy { margin-top:18px }
+ul { margin:0; padding-left:21px }
+table { border-collapse:collapse; table-layout:fixed; width:100%; font-size:.92rem }
+th,td { text-align:left; font-weight:450; vertical-align:top; border-bottom:1px solid var(--rule); padding:9px 4px }
+thead th,.note { color:var(--muted); font-size:13px }
+td strong { display:block }
+.note { margin-top:15px }
+@media(max-width:780px) { .grid { grid-template-columns:1fr } .bar label { width:100% } }
+</style>
+<script type="module" src="/editor.mjs"></script>
+</head>
+<body>
+<header><div class="logo">usoro<span>.</span></div><nav><a href="/" target="_blank" rel="noopener">View docs</a><a href="/agent.json" target="_blank" rel="noopener">Agent JSON</a></nav></header>
+<main>
+<div class="bar">
+  <div><h1>Usage guidance</h1><p>Publish to local docs and the agent reference. Component code stays unchanged.</p></div>
+  <label>Component<select id="component" disabled></select></label>
+</div>
+<div class="grid">
+  <form autocomplete="off">
+    <fieldset disabled>
+      <label>Start from<select id="revision"></select></label>
+      <label>When to use it<textarea name="purpose" required rows="3" maxlength="4000"></textarea></label>
+      <label>Examples <span>One per line</span><textarea name="examples" rows="2" placeholder="Show a common use case"></textarea></label>
+      <label>Cautions <span>One per line</span><textarea name="cautions" rows="2" placeholder="Explain when to choose another component"></textarea></label>
+      <label>Related links <span>One HTTPS URL per line</span><textarea name="links" rows="1" placeholder="https://"></textarea></label>
+      <div class="actions">
+        <button type="submit">Preview</button>
+        <button type="button" id="publish" disabled>Publish locally</button>
+      </div>
+    </fieldset>
+    <p role="status" id="message">Opening your local workspace…</p>
+  </form>
+  <article aria-label="Guidance preview" tabindex="-1">
+    <div class="meta"><span id="state">Reference</span><span id="version"></span></div>
+    <h2></h2><code id="source"></code>
+    <div id="copy"></div>
+  </article>
+</div>
+</main>
+</body></html>

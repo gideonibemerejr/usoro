@@ -34,7 +34,7 @@ export default defineConfig(
   },
   { files: ["**/*.mjs"], languageOptions: { globals: globals.nodeBuiltin } },
   {
-    files: ["tests/browser.mjs", "tests/a11y.mjs"],
+    files: ["tests/browser.mjs", "tests/a11y.mjs", "scripts/editor.mjs"],
     languageOptions: { globals: globals.browser },
   },
   {

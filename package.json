@@ -10,6 +10,8 @@
     "check": "turbo run check && tsc --noEmit",
     "registry": "node scripts/registry.mjs",
     "test:registry": "node scripts/test-registry.mjs",
+    "docs": "node scripts/serve-docs.mjs",
+    "docs:edit": "node scripts/serve-docs.mjs --edit",
     "adopt": "node scripts/adopt.mjs",
     "contracts": "node packages/contracts/src/generate.mjs",
     "reference": "node examples/generate.mjs",

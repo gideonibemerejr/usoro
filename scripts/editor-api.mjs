@@ -2,6 +2,7 @@ import { themeCSS } from "./theme.mjs";
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { Conflict, digest, fields, identity } from "./guidance.mjs";
+import { importFor } from "./choices.mjs";
 
 async function body(req) {
   let size = 0;
@@ -77,6 +78,7 @@ export function editor({ editorKey, readRecords, provider, renderPreview }) {
           id,
           base,
           key,
+          importStatement: importFor(record),
           components: Object.entries(records).map(([value, item]) => [
             value,
             item.exportName,

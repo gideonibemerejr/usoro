@@ -35,7 +35,7 @@ pnpm test:registry
 1. **Fresh system.** Use the installed generator, run npm install and npm run verify, start npm run docs and compare with the duplicate. Install hosted integrations only when needed.
 2. **Figma only.** Use the [free guide](../figma/START.md) without npm. Change the theme, insert an instance, edit a text override and switch variants. Confirm Go to main component stays in the copy. Try a supported choice and an unknown one offline.
 3. **Existing Figma.** Install the UI independently. Use the [single Button mapping](../figma/existing-button.example.json) with the team's actual names. Compare parsed output with local properties. Label ambiguous values for review.
-4. **Existing UI.** Use the contracts-only registry item or generate contracts and docs. Preserve the import path and compare the result with the installed export. The registry test exercises a separate TypeScript Button without Usoro UI.
+4. **Existing UI.** Use the contracts-only registry item or generate contracts and docs. [Verify an existing Button](contracts.md#verify-an-existing-button) with the consuming app's TypeScript configuration. Before installing Usoro UI, the registry test exercises a named TypeScript export and compiles all four mapped combinations for a default-exported CVA component. Record the real app's version, tested cases and unresolved choices separately.
 5. **Existing CMS.** Keep the same records and swap the reader. Follow [editorial verification](editorial.md). The live test reads a public, fictional fixture. It never writes CMS content.
 
 ```sh

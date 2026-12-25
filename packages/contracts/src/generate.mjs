@@ -29,12 +29,21 @@ export function buildIndex(root) {
       version: 1,
       schema: "./component.schema.json",
       components: records.map(
-        ({ id, sourceVersion, schemaVersion, exportName, importPath }) => ({
+        ({
           id,
           sourceVersion,
           schemaVersion,
           exportName,
           importPath,
+          importKind,
+          requiredCapabilities,
+        }) => ({
+          id,
+          sourceVersion,
+          schemaVersion,
+          exportName,
+          importPath,
+          ...(importKind && { importKind, requiredCapabilities }),
           path: "./components/" + id + ".json",
         }),
       ),

@@ -83,6 +83,7 @@ try {
     "shadcn@4.24.1",
     "react@19",
     "react-dom@19",
+    "class-variance-authority@0.7.1",
     "@types/react@19",
     "@types/react-dom@19",
     "tailwindcss@4",
@@ -98,6 +99,27 @@ try {
   const existing =
     'export function Button(props: { appearance: "brand" | "quiet" }) { return props.appearance; }';
   write("Button.ts", existing);
+  // The app already owns this module. Only its recipe is a named export.
+  const action = `
+    import { cva, type VariantProps } from "class-variance-authority";
+    import type { ReactNode } from "react";
+    export const recipe = cva("action", {
+      variants: {
+        variant: { default: "solid", outline: "border" },
+        size: { default: "normal", sm: "small" },
+      },
+    });
+    type Props = VariantProps<typeof recipe> & { children: ReactNode };
+    export default function Action({children, ...props}: Props) {
+      return <button type="button" className={recipe(props)}>{children}</button>;
+    }
+  `;
+  mkdirSync(join(cwd, "ui"));
+  write("ui/action.tsx", action);
+  write(
+    "action.json",
+    readFileSync("docs/generated/defaultButton.json", "utf8"),
+  );
   const manifest = () =>
     JSON.parse(readFileSync(join(cwd, "package.json"), "utf8")).dependencies;
   const before = manifest();
@@ -105,6 +127,7 @@ try {
   const added = Object.keys(manifest()).filter((pkg) => !(pkg in before));
   assert.deepEqual(added, ["zod"]);
   assert.equal(readFileSync(join(cwd, "Button.ts"), "utf8"), existing);
+  assert.equal(readFileSync(join(cwd, "ui/action.tsx"), "utf8"), action);
   assert.ok(!existsSync(join(cwd, ui)));
   assert.ok(existsSync(join(cwd, "lib/usoro/contracts.md")));
   write(
@@ -114,6 +137,8 @@ try {
     import { reference, resolve } from "./lib/usoro/component.ts";
     import sample from "./lib/usoro/button.example.json" with {type:"json"};
     import { Button } from "./Button.ts";
+    import { writeFileSync } from "node:fs";
+    import action from "./action.json" with {type:"json"};
     const record = {...sample, importPath: "./Button"};
     const result = resolve(record, "Variant", "Primary");
     assert.equal(result.status, "mapped");
@@ -122,6 +147,20 @@ try {
     assert.equal(resolve(record, "Variant", "Danger").status, "review");
     assert.ok(reference(record).markdown.includes('appearance="brand"'));
     assert.throws(() => reference({...record, props: {appearance: ["quiet"]}}));
+    const {importStatement, agent} = reference(action);
+    assert.equal(resolve(agent, "Variant", "Success").status, "review");
+    const cases = [];
+    for (const variant of ["Primary", "Outline"]) {
+      for (const size of ["Medium", "Small"]) {
+        const props = [["Variant", variant], ["Size", size]].map(([key, value]) => {
+          const mapped = resolve(agent, key, value);
+          assert.equal(mapped.status, "mapped");
+          return mapped.prop + "=" + JSON.stringify(mapped.value);
+        });
+        cases.push("<Button " + props.join(" ") + ">Save</Button>;");
+      }
+    }
+    writeFileSync("action-check.tsx", [importStatement + ";", ...cases].join("\\n"));
   `,
   );
   await run(process.execPath, "contract-test.mjs");
@@ -153,7 +192,13 @@ try {
   );
   assert.ok((await check()).includes("gj\\:bg-action"));
   await add("@usoro/checkbox", "@usoro/text-field", "@usoro/dialog");
-  for (const name of ["checkbox", "text-field", "dialog", "select", "combobox"]) {
+  for (const name of [
+    "checkbox",
+    "text-field",
+    "dialog",
+    "select",
+    "combobox",
+  ]) {
     assert.ok(existsSync(join(cwd, ui + name + "/" + name + ".tsx")));
   }
   const css = await check();

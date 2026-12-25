@@ -16,18 +16,39 @@ const content = {
   links: ["https://example.com/buttons"],
 };
 const record = { ...key, ...content, revision: 3, _source: "published-button" };
-function mock(result) {
+function mock(result, kind = "named") {
   return sanityProvider({
     projectId: "testing",
     dataset: "example",
     request: async (url) => {
       assert.equal(url.searchParams.get("perspective"), "published");
+      assert.equal(JSON.parse(url.searchParams.get("$importKind")), kind);
       for (const [k, v] of Object.entries(key))
         assert.equal(JSON.parse(url.searchParams.get("$" + k)), v);
       return { ok: !!result, json: async () => ({ result }) };
     },
   });
 }
+test("the same module can have different guidance for named and default exports", async () => {
+  const button = {
+    ...custom,
+    importKind: "default",
+    requiredCapabilities: ["enum-map", "default-import"],
+  };
+  const published = { ...record, importKind: "default" };
+  assert.equal(
+    (await withGuidance(button, mock([published], "default"))).guidance,
+    content.purpose,
+  );
+  assert.equal(
+    (await withGuidance(button, mock([record], "default"))).editorial.status,
+    "unavailable",
+  );
+  assert.equal(
+    (await withGuidance(custom, mock([published]))).editorial.status,
+    "unavailable",
+  );
+});
 test("incompatible, ambiguous, draft and unavailable Sanity data cannot replace the contract", async () => {
   assert.throws(() =>
     sanityProvider({ projectId: "foo.invalid/", dataset: "test" }),

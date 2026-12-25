@@ -11,7 +11,10 @@
       "type": "array",
       "items": {
         "type": "string",
-        "const": "enum-map"
+        "enum": [
+          "enum-map",
+          "default-import"
+        ]
       }
     },
     "id": {
@@ -29,6 +32,13 @@
     "exportName": {
       "type": "string",
       "minLength": 1
+    },
+    "importKind": {
+      "type": "string",
+      "enum": [
+        "named",
+        "default"
+      ]
     },
     "booleanProps": {
       "type": "array",
@@ -153,5 +163,38 @@
     "designOnly",
     "mappings"
   ],
-  "additionalProperties": {}
+  "additionalProperties": {},
+  "if": {
+    "required": [
+      "importKind"
+    ],
+    "properties": {
+      "importKind": {
+        "const": "default"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "requiredCapabilities"
+    ],
+    "properties": {
+      "requiredCapabilities": {
+        "contains": {
+          "const": "default-import"
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "requiredCapabilities": {
+        "not": {
+          "contains": {
+            "const": "default-import"
+          }
+        }
+      }
+    }
+  }
 }

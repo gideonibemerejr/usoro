@@ -41,7 +41,7 @@ The [theme](../packages/ui/src/theme.css) defines action, on-action, surface, in
 
 ### Adapter compatibility
 
-Record the source version separately from the schema version. The component reader currently accepts 1.x.y records and the enum-map capability. Preserve unknown optional fields on the record. Reject unsupported major versions or required capabilities. Request review for unsupported choices. Check actual imports, values and version before generation. Version support for Figma rebinding and CMS providers remains undecided.
+Record the source version separately from the schema version. The component reader accepts 1.x.y records and the enum-map and default-import capabilities. [Check the export style](contracts.md#verify-an-existing-button) against the installed module. Preserve unknown optional fields on the record. Reject unsupported major versions or required capabilities. Request review for unsupported choices. Check actual imports, values and version before generation. Version support for Figma rebinding and CMS providers remains undecided.
 
 ## Release checks
 

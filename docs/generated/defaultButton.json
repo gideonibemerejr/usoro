@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.1.0",
+  "requiredCapabilities": [
+    "enum-map",
+    "default-import"
+  ],
+  "id": "button",
+  "sourceVersion": "0.4.0",
+  "importPath": "@/ui/action",
+  "exportName": "Button",
+  "importKind": "default",
+  "props": {
+    "variant": [
+      "default",
+      "outline"
+    ],
+    "size": [
+      "default",
+      "sm"
+    ]
+  },
+  "textBindings": {
+    "Label": "children"
+  },
+  "reviewChoices": [
+    {
+      "property": "Variant",
+      "value": "Success",
+      "reason": "Ask the maintainer how to express success."
+    }
+  ],
+  "tokens": [],
+  "guidance": "Use the default variant for the main action. Choose form behavior separately.",
+  "designOnly": [
+    "Hover",
+    "Focus"
+  ],
+  "mappings": {
+    "Variant": {
+      "prop": "variant",
+      "values": {
+        "Primary": "default",
+        "Outline": "outline"
+      }
+    },
+    "Size": {
+      "prop": "size",
+      "values": {
+        "Medium": "default",
+        "Small": "sm"
+      }
+    }
+  }
+}

@@ -10,7 +10,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { buildIndex } from "../packages/contracts/src/generate.mjs";
-import { starter, checkbox, textField } from "../examples/catalog.mjs";
+import {
+  starter,
+  checkbox,
+  textField,
+  defaultButton,
+} from "../examples/catalog.mjs";
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 
@@ -60,4 +65,13 @@ test("an adopter's optional mapping metadata survives regeneration", (t) => {
   writeFileSync(join(dir, "button.json"), JSON.stringify(record));
   const output = buildIndex(root)["contracts.json"];
   assert.deepEqual(output.button, record);
+  writeFileSync(join(dir, "button.json"), JSON.stringify(defaultButton));
+  const index = buildIndex(root);
+  const [item] = index["manifest.json"].components;
+  assert.equal(item.importKind, "default");
+  assert.deepEqual(
+    item.requiredCapabilities,
+    defaultButton.requiredCapabilities,
+  );
+  assert.deepEqual(index["contracts.json"].button, defaultButton);
 });

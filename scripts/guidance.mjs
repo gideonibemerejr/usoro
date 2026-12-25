@@ -13,11 +13,19 @@ export const digest = (value) =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
 // Different libraries can both ship a "button" at the same version.
-export const identity = ({ id, sourceVersion, importPath, exportName }) => ({
+export const identity = ({
   id,
   sourceVersion,
   importPath,
   exportName,
+  importKind,
+}) => ({
+  id,
+  sourceVersion,
+  importPath,
+  exportName,
+  // Preserve existing storage keys for named exports.
+  ...(importKind !== undefined && importKind !== "named" && { importKind }),
 });
 
 export function fields({ purpose, examples, cautions, links }) {

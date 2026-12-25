@@ -154,6 +154,10 @@ export function scaffold(
       for (const id of ids) copy("contracts/components/" + id + ".json");
       write("docs/button.example.json", source("docs/generated/custom.json"));
       write(
+        "docs/button.default.json",
+        source("docs/generated/defaultButton.json"),
+      );
+      write(
         "docs/contracts.md",
         source("docs/contracts.md").replace(
           "node lib/usoro/generate.mjs",
@@ -228,7 +232,7 @@ export function scaffold(
         }
         pkg.scripts.adopt = "node scripts/adopt.mjs";
         guide.push(
-          "For an existing system run npm run adopt -- docs/button.example.json preview. Open preview/index.html or preview/handoff.html. Replace the example with a reviewed record and choose a fresh output directory.",
+          "For an existing system run npm run adopt -- docs/button.example.json preview. Use docs/button.default.json for a default export. Open preview/index.html or preview/handoff.html. Replace the example with a reviewed record and choose a fresh output directory.",
         );
       }
       if (!has("contracts")) copy("contracts/contracts.json");

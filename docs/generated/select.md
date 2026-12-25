@@ -9,6 +9,8 @@ Pass a visible label and items with stable unique string or numeric IDs. Use val
 - Disabled = True → isDisabled={true}
 - Disabled = False → isDisabled={false}
 
+- Label → text in label
+
 Design only · Hover, Focus, Open
 
 Tokens · --gj-color-action, --gj-color-on-action, --gj-color-ink, --gj-color-surface, --gj-color-outline, --gj-color-muted

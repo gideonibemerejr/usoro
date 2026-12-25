@@ -10,6 +10,7 @@ import {
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { populate } from "./handoff.mjs";
 
 const layers = ["ui", "contracts", "figma", "docs"];
 const usage =
@@ -172,8 +173,18 @@ export function scaffold(
         "Duplicate the [Figma starter](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=3-95). Replace every original set URL and adapt imports in figma/*.figma.ts. Run npm run figma:parse locally. Never publish against the originals. Parsing cannot verify Dev Mode.",
       );
     }
+    if (has("docs") || (has("contracts") && has("figma"))) copy("scripts/choices.mjs");
     if (has("docs")) {
       copy("scripts/serve-docs.mjs");
+      if (has("contracts")) {
+        copy("scripts/adopt.mjs");
+        if (!has("figma")) {
+          copy("scripts/handoff.mjs");
+          write("scripts/local-handoff.html", populate(source("figma/handoff.html"), {}));
+        }
+        pkg.scripts.adopt = "node scripts/adopt.mjs";
+        guide.push("For an existing system run npm run adopt -- docs/button.example.json preview. Open preview/index.html or preview/handoff.html. Replace the example with a reviewed record and choose a fresh output directory.");
+      }
       if (!has("contracts")) copy("contracts/contracts.json");
       pkg.scripts.docs = "node scripts/serve-docs.mjs";
       guide.push(

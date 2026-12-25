@@ -1,12 +1,31 @@
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 
+import { choicesFor } from "./choices.mjs";
+
 const escape = (value) =>
   String(value)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+
+function designChoices(record) {
+  const rows = choicesFor(record);
+  if (!rows.length)
+    return "<p>No design choices are recorded. Ask the component maintainer.</p>";
+  return `<h3>Design choices</h3>
+    <table><thead><tr><th>In Figma</th><th>In code</th></tr></thead><tbody>
+    ${rows
+      .map(
+        ({ property, value, status, detail }) => `<tr>
+      <th scope="row">${escape(property)}${value === undefined ? "" : " = " + escape(value)}</th>
+      <td>${status === "Mapped" ? "<code>" + escape(detail) + "</code>" : "<strong>" + escape(status) + "</strong> " + escape(detail)}</td>
+    </tr>`,
+      )
+      .join("")}</tbody></table>
+    <p class="note">For an unlisted choice, ask the maintainer before adding a prop.</p>`;
+}
 
 export function render(name, records) {
   const components = Object.values(records);
@@ -18,6 +37,10 @@ body{margin:auto;max-width:52rem;padding:clamp(1rem,5vw,4rem);font:1.05rem/1.6 s
 h1,h2{line-height:1.1;letter-spacing:-.04em}h1{font-size:clamp(2rem,7vw,4rem);margin:.3em 0}h2{font-size:2rem}
 a,small{color:#4932aa}nav{display:flex;gap:1rem;flex-wrap:wrap}section{border-top:1px solid #cacbd4;padding:1rem 0;margin-top:2rem}
 code{font-size:.92em;background:#eeecfb;padding:.2em .4em}dt{font-weight:600}dd{margin:0 0 .7em}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:1rem}
+th,td{text-align:left;vertical-align:top;padding:.8rem .3rem;border-bottom:1px solid #d9dce5}
+th:first-child{width:39%}th[scope]{font-weight:500}thead{color:#515971}
+td strong{display:block;color:#4932aa}.note{color:#515971;font-size:.9rem}
 </style><main><small>COMPONENT REFERENCE</small><h1>${escape(name)}</h1>
 <nav>${components.map((c) => `<a href="#${escape(c.id)}">${escape(c.exportName)}</a>`).join("")}</nav>
 ${components
@@ -25,15 +48,18 @@ ${components
     (
       c,
     ) => `<section id="${escape(c.id)}"><small>v${escape(c.sourceVersion)}</small>
-<h2>${escape(c.exportName)}</h2><code>import { ${escape(c.exportName)} } from "${escape(c.importPath)}"</code>
-<p>${escape(c.guidance)}</p><dl>
+<h2>${escape(c.exportName)}</h2><code>import { ${escape(c.exportName)} } from ${escape(JSON.stringify(c.importPath))}</code>
+<p>${escape(c.guidance)}</p>
+${c.figmaStatus === "proposed" ? "<p>Proposed Figma mapping</p>" : ""}
+${designChoices(c)}
+<h3>Listed prop values</h3><dl>
 ${Object.entries(c.props)
   .map(
     ([prop, values]) =>
       `<dt>${escape(prop)}</dt><dd>${escape(values.join(" · "))}</dd>`,
   )
   .join("")}
-<dt>Design only</dt><dd>${escape(c.designOnly.join(", ") || "None")}</dd>
+
 <dt>Tokens</dt><dd>${escape(c.tokens.join(", ") || "None")}</dd></dl></section>`,
   )
   .join("")}</main></html>`;

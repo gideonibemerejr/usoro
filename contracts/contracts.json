@@ -23,6 +23,9 @@
         "submit"
       ]
     },
+    "textBindings": {
+      "Label": "children"
+    },
     "tokens": [
       "--gj-color-action",
       "--gj-color-on-action",
@@ -72,6 +75,9 @@
         "true",
         "false"
       ]
+    },
+    "textBindings": {
+      "Label": "children"
     },
     "tokens": [
       "--gj-color-action",
@@ -127,6 +133,9 @@
         "local",
         "external"
       ]
+    },
+    "textBindings": {
+      "Label": "label"
     },
     "tokens": [
       "--gj-color-action",
@@ -200,6 +209,9 @@
         "false"
       ]
     },
+    "textBindings": {
+      "Title": "title"
+    },
     "tokens": [
       "--gj-color-surface",
       "--gj-color-ink",
@@ -262,6 +274,9 @@
         "true",
         "false"
       ]
+    },
+    "textBindings": {
+      "Label": "label"
     },
     "tokens": [
       "--gj-color-action",
@@ -327,6 +342,16 @@
         "false"
       ]
     },
+    "textBindings": {
+      "Label": "label"
+    },
+    "reviewChoices": [
+      {
+        "property": "State",
+        "value": "Invalid",
+        "reason": "Ask for the form’s validation message before setting error. Preserve the input value."
+      }
+    ],
     "tokens": [
       "--gj-color-action",
       "--gj-color-surface",

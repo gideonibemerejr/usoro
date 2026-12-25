@@ -31,7 +31,7 @@ footer{border:0;border-top:1px solid #b7b7b3;font-size:14px}
 <main>
 <header><strong>Usoro</strong><small>01 / Local handoff</small></header>
 <h1>From Figma to props</h1>
-<p>Match a choice from your local component set. This reference uses the starter contracts and does not read or update your Figma file.</p>
+<p>Match a choice from your local component set. This offline guide uses the supplied contracts. It does not read or update your Figma file.</p>
 <div class="grid">
 <section>
 <h2>Design choice</h2>
@@ -48,56 +48,44 @@ footer{border:0;border-top:1px solid #b7b7b3;font-size:14px}
 </div>
 <footer>Compare each property separately. If the names differ, ask the component maintainer before translating.</footer>
 </main>
-<script id="records" type="application/json">{"button":{"schemaVersion":"1.0.0","requiredCapabilities":["enum-map"],"id":"button","sourceVersion":"0.0.7","importPath":"@gideonjr/ui/button","exportName":"Button","props":{"variant":["primary","secondary"],"size":["sm","md"],"type":["button","reset","submit"]},"tokens":["--gj-color-action","--gj-color-on-action","--gj-color-surface"],"guidance":"Use a verb as the label. Reserve primary for the main action. Set type=\"submit\" only for form submission. Defaults are primary, md and button.","designOnly":["Hover","Focus"],"mappings":{"Variant":{"prop":"variant","values":{"Primary":"primary","Secondary":"secondary"}},"Size":{"prop":"size","values":{"Small":"sm","Medium":"md"}}}},"checkbox":{"schemaVersion":"1.0.0","requiredCapabilities":["enum-map"],"id":"checkbox","sourceVersion":"0.0.7","importPath":"@gideonjr/ui/checkbox","exportName":"Checkbox","booleanProps":["isSelected","isDisabled"],"props":{"isSelected":["true","false"],"isDisabled":["true","false"]},"tokens":["--gj-color-action","--gj-color-on-action","--gj-color-surface","--gj-color-ink","--gj-color-outline"],"guidance":"Pass a visible string as children. Use boolean props. Pair isSelected with onChange for controlled state.","designOnly":["Hover","Focus"],"mappings":{"Selected":{"prop":"isSelected","values":{"True":"true","False":"false"}},"Disabled":{"prop":"isDisabled","values":{"True":"true","False":"false"}}}},"combobox":{"schemaVersion":"1.0.0","requiredCapabilities":["enum-map"],"id":"combobox","sourceVersion":"0.0.7","importPath":"@gideonjr/ui/combobox","exportName":"Combobox","booleanProps":["isDisabled"],"props":{"size":["sm","md"],"isDisabled":["true","false"],"filterMode":["local","external"]},"tokens":["--gj-color-action","--gj-color-on-action","--gj-color-ink","--gj-color-surface","--gj-color-outline","--gj-color-muted"],"guidance":"Pass a visible label and items with stable unique string or numeric IDs. Use value and onChange for controlled selection. Keep query text separate from selection. Use external filtering for server results and announce loading, errors and empty results. Figma choices are proposed.","designOnly":["Hover","Focus","Open"],"mappings":{"Size":{"prop":"size","values":{"Small":"sm","Medium":"md"}},"Disabled":{"prop":"isDisabled","values":{"True":"true","False":"false"}}},"collection":{"required":["label","items"],"itemFields":["id","label"],"controlled":["value","onChange"],"query":["inputValue","onInputChange"]},"figmaStatus":"proposed"},"dialog":{"schemaVersion":"1.0.0","requiredCapabilities":["enum-map"],"id":"dialog","sourceVersion":"0.0.7","importPath":"@gideonjr/ui/dialog","exportName":"Dialog","booleanProps":["isDismissable"],"props":{"size":["sm","md"],"isDismissable":["true","false"]},"tokens":["--gj-color-surface","--gj-color-ink","--gj-color-muted","--gj-color-action"],"guidance":"Use a React Aria compatible trigger, a visible title and children. Pair isOpen with onOpenChange for controlled use. Escape and Close dismiss. Outside dismissal defaults to false. Preserve edits after failure. Figma bindings are proposed.","designOnly":["Hover","Focus"],"mappings":{"Size":{"prop":"size","values":{"Small":"sm","Medium":"md"}},"Outside dismiss":{"prop":"isDismissable","values":{"True":"true","False":"false"}}},"composition":{"required":["trigger","title","children"],"controlled":["isOpen","onOpenChange"],"focus":"Contain Tab and Shift+Tab. Restore focus to the trigger on close."},"figmaStatus":"proposed"},"select":{"schemaVersion":"1.0.0","requiredCapabilities":["enum-map"],"id":"select","sourceVersion":"0.0.7","importPath":"@gideonjr/ui/select","exportName":"Select","booleanProps":["isDisabled"],"props":{"size":["sm","md"],"isDisabled":["true","false"]},"tokens":["--gj-color-action","--gj-color-on-action","--gj-color-ink","--gj-color-surface","--gj-color-outline","--gj-color-muted"],"guidance":"Pass a visible label and items with stable unique string or numeric IDs. Use value and onChange for controlled selection. Use for a finite list. Disable unavailable options with isDisabled. Use Combobox when users need search. Figma choices are proposed.","designOnly":["Hover","Focus","Open"],"mappings":{"Size":{"prop":"size","values":{"Small":"sm","Medium":"md"}},"Disabled":{"prop":"isDisabled","values":{"True":"true","False":"false"}}},"collection":{"required":["label","items"],"itemFields":["id","label"],"controlled":["value","onChange"]},"figmaStatus":"proposed"},"text-field":{"schemaVersion":"1.0.0","requiredCapabilities":["enum-map"],"id":"text-field","sourceVersion":"0.0.7","importPath":"@gideonjr/ui/text-field","exportName":"TextField","booleanProps":["isDisabled"],"props":{"isDisabled":["true","false"]},"tokens":["--gj-color-action","--gj-color-surface","--gj-color-ink","--gj-color-muted","--gj-color-outline","--gj-color-error"],"guidance":"Supply label. Invalid needs an explicit error string from validation. Ask for the message if missing. Keep the current value.","designOnly":["Hover","Focus"],"mappings":{"State":{"prop":"isDisabled","values":{"Default":"false","Disabled":"true"}}}}}</script>
+<script id="records" type="application/json">[{"exportName":"Button","importPath":"@gideonjr/ui/button","sourceVersion":"0.0.7","guidance":"Use a verb as the label. Reserve primary for the main action. Set type=\"submit\" only for form submission. Defaults are primary, md and button.","choices":[{"property":"Variant","value":"Primary","status":"Mapped","detail":"variant=\"primary\""},{"property":"Variant","value":"Secondary","status":"Mapped","detail":"variant=\"secondary\""},{"property":"Size","value":"Small","status":"Mapped","detail":"size=\"sm\""},{"property":"Size","value":"Medium","status":"Mapped","detail":"size=\"md\""},{"property":"Label","status":"Text binding","detail":"Pass the visible text to children."},{"property":"Hover","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."},{"property":"Focus","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."}]},{"exportName":"Checkbox","importPath":"@gideonjr/ui/checkbox","sourceVersion":"0.0.7","guidance":"Pass a visible string as children. Use boolean props. Pair isSelected with onChange for controlled state.","choices":[{"property":"Selected","value":"True","status":"Mapped","detail":"isSelected={true}"},{"property":"Selected","value":"False","status":"Mapped","detail":"isSelected={false}"},{"property":"Disabled","value":"True","status":"Mapped","detail":"isDisabled={true}"},{"property":"Disabled","value":"False","status":"Mapped","detail":"isDisabled={false}"},{"property":"Label","status":"Text binding","detail":"Pass the visible text to children."},{"property":"Hover","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."},{"property":"Focus","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."}]},{"exportName":"Combobox","importPath":"@gideonjr/ui/combobox","sourceVersion":"0.0.7","guidance":"Pass a visible label and items with stable unique string or numeric IDs. Use value and onChange for controlled selection. Keep query text separate from selection. Use external filtering for server results and announce loading, errors and empty results. Figma choices are proposed.","figmaStatus":"proposed","choices":[{"property":"Size","value":"Small","status":"Mapped","detail":"size=\"sm\""},{"property":"Size","value":"Medium","status":"Mapped","detail":"size=\"md\""},{"property":"Disabled","value":"True","status":"Mapped","detail":"isDisabled={true}"},{"property":"Disabled","value":"False","status":"Mapped","detail":"isDisabled={false}"},{"property":"Label","status":"Text binding","detail":"Pass the visible text to label."},{"property":"Hover","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."},{"property":"Focus","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."},{"property":"Open","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."}]},{"exportName":"Dialog","importPath":"@gideonjr/ui/dialog","sourceVersion":"0.0.7","guidance":"Use a React Aria compatible trigger, a visible title and children. Pair isOpen with onOpenChange for controlled use. Escape and Close dismiss. Outside dismissal defaults to false. Preserve edits after failure. Figma bindings are proposed.","figmaStatus":"proposed","choices":[{"property":"Size","value":"Small","status":"Mapped","detail":"size=\"sm\""},{"property":"Size","value":"Medium","status":"Mapped","detail":"size=\"md\""},{"property":"Outside dismiss","value":"True","status":"Mapped","detail":"isDismissable={true}"},{"property":"Outside dismiss","value":"False","status":"Mapped","detail":"isDismissable={false}"},{"property":"Title","status":"Text binding","detail":"Pass the visible text to title."},{"property":"Hover","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."},{"property":"Focus","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."}]},{"exportName":"Select","importPath":"@gideonjr/ui/select","sourceVersion":"0.0.7","guidance":"Pass a visible label and items with stable unique string or numeric IDs. Use value and onChange for controlled selection. Use for a finite list. Disable unavailable options with isDisabled. Use Combobox when users need search. Figma choices are proposed.","figmaStatus":"proposed","choices":[{"property":"Size","value":"Small","status":"Mapped","detail":"size=\"sm\""},{"property":"Size","value":"Medium","status":"Mapped","detail":"size=\"md\""},{"property":"Disabled","value":"True","status":"Mapped","detail":"isDisabled={true}"},{"property":"Disabled","value":"False","status":"Mapped","detail":"isDisabled={false}"},{"property":"Label","status":"Text binding","detail":"Pass the visible text to label."},{"property":"Hover","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."},{"property":"Focus","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."},{"property":"Open","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."}]},{"exportName":"TextField","importPath":"@gideonjr/ui/text-field","sourceVersion":"0.0.7","guidance":"Supply label. Invalid needs an explicit error string from validation. Ask for the message if missing. Keep the current value.","choices":[{"property":"State","value":"Default","status":"Mapped","detail":"isDisabled={false}"},{"property":"State","value":"Disabled","status":"Mapped","detail":"isDisabled={true}"},{"property":"State","value":"Invalid","status":"Review required","detail":"Ask for the form’s validation message before setting error. Preserve the input value."},{"property":"Label","status":"Text binding","detail":"Pass the visible text to label."},{"property":"Hover","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."},{"property":"Focus","status":"Design only","detail":"Check the interaction in the browser. No prop is needed."}]}]</script>
 <script>
 const get = id => document.getElementById(id);
 const catalog = JSON.parse(get("records").textContent);
 const component = get("component"), property = get("property"), value = get("value");
+const record = () => catalog[component.selectedIndex];
+const matching = () => record().choices.filter(row => row.property === property.value);
 function fill(menu, names) {
-  menu.replaceChildren(...names.map(name => new Option(name, name)));
+  const options = names.map(name => new Option(name, name));
+  options.push(new Option(names.includes("Other") ? "Unlisted choice" : "Other", ""));
+  menu.replaceChildren(...options);
 }
-function record() { return catalog[component.value]; }
 function properties() {
-  const c = record();
-  fill(property, [...Object.keys(c.mappings), ...(c.id === "dialog" ? ["Title"] : ["Label"]), ...c.designOnly, "Other"]);
+  fill(property, [...new Set(record().choices.map(row => row.property))]);
   values();
 }
 function values() {
-  const m = record().mappings[property.value];
-  const choices = m ? Object.keys(m.values) : [];
-  if (component.value === "text-field" && property.value === "State") choices.push("Invalid");
-  fill(value, m ? [...new Set([...choices,"Other"])] : ["Any"]);
-  value.disabled = !m;
+  const options = matching().filter(row => row.value !== undefined);
+  value.disabled = !options.length;
+  if (value.disabled) value.replaceChildren(new Option("Any", ""));
+  else fill(value, options.map(row => row.value));
   render();
 }
 function render() {
-  const c = record(), key = property.value;
-  const m = c.mappings[key];
-  const mapped = m && m.values[value.value];
-  let status = "Review required", detail = "No supported translation. Ask the maintainer.";
-  if (c.designOnly.includes(key)) {
-    status = "Design only";
-    detail = "Check the interaction in the browser. No prop is needed.";
-  } else if (key === "Title") {
-    status = "Text binding";
-    detail = 'title="Transaction details"';
-  } else if (key === "Label") {
-    status = "Text binding";
-    detail = ["select", "combobox", "text-field"].includes(c.id) ? 'label="Account name"' : "Use the visible label as children.";
-  } else if (mapped !== undefined && c.props[m.prop]?.includes(mapped)) {
-    status = "Mapped";
-    const literal = c.booleanProps?.includes(m.prop) ? "{" + mapped + "}" : JSON.stringify(mapped);
-    detail = m.prop + "=" + literal;
-  } else if (c.id === "text-field" && value.value === "Invalid") {
-    detail = "Ask for the form’s validation message before setting error. Preserve the input value.";
-  }
+  const c = record();
+  const row = matching().find(item => item.value === undefined || item.value === value.value);
+  const status = row?.status ?? "Review required";
+  const detail = row?.detail ?? "No supported mapping. Ask the component maintainer.";
   get("version").textContent = "React / " + c.exportName + " " + c.sourceVersion;
   get("result").textContent = (c.figmaStatus === "proposed" ? "Proposed · " : "") + status;
   get("result").classList.toggle("review", status === "Review required");
-  get("code").textContent = 'import { ' + c.exportName + ' } from "' + c.importPath + '"\n\n' + detail;
+  get("code").textContent = "import { " + c.exportName + " } from " + JSON.stringify(c.importPath) + "\n\n" + detail;
   get("guide").textContent = c.guidance;
 }
-for (const c of Object.values(catalog)) component.add(new Option(c.exportName,c.id));
+for (const c of catalog) {
+  const duplicate = catalog.some(other => other !== c && other.exportName === c.exportName);
+  component.add(new Option(c.exportName + (duplicate ? " · " + c.importPath : "")));
+}
 component.onchange = properties;
 property.onchange = values;
 value.onchange = render;

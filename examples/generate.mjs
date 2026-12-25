@@ -1,6 +1,7 @@
 import { reference, resolve, schema } from "@gideonjr/contracts/component";
 import * as catalog from "./catalog.mjs";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { populate } from "../scripts/handoff.mjs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 mkdirSync("docs/generated", { recursive: true });
 function write(name, value) {
   writeFileSync(
@@ -25,3 +26,17 @@ for (const [key, input] of Object.entries(catalog)) {
     ),
   );
 }
+
+const handoff = readFileSync("figma/handoff.html", "utf8").trimEnd();
+const { custom, existing, starter } = catalog;
+write(
+  "button-comparison.html",
+  populate(handoff, { custom, existing, starter })
+    .replace("Usoro · Local handoff", "Usoro · Three Button APIs")
+    .replace("From Figma to props", "One choice, three APIs")
+    .replace(
+      "Match a choice from your local component set. This offline guide uses the supplied contracts. It does not read or update your Figma file.",
+      "Switch libraries to see how each handles Primary. Two examples use fictional APIs. The third uses Usoro’s Button.",
+    )
+    .replace("Component<select", "Library<select"),
+);

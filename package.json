@@ -10,6 +10,7 @@
     "check": "turbo run check && tsc --noEmit",
     "registry": "node scripts/registry.mjs",
     "test:registry": "node scripts/test-registry.mjs",
+    "adopt": "node scripts/adopt.mjs",
     "contracts": "node packages/contracts/src/generate.mjs",
     "reference": "node examples/generate.mjs",
     "test": "pnpm build && pnpm check && pnpm reference && node --test tests/*.test.mjs",

@@ -20,6 +20,9 @@
       "false"
     ]
   },
+  "textBindings": {
+    "Label": "label"
+  },
   "tokens": [
     "--gj-color-action",
     "--gj-color-on-action",

@@ -52,6 +52,43 @@
         }
       }
     },
+    "textBindings": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "reviewChoices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "property",
+          "value",
+          "reason"
+        ],
+        "additionalProperties": {}
+      }
+    },
     "tokens": {
       "type": "array",
       "items": {

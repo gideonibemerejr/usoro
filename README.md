@@ -15,6 +15,25 @@ The violet theme lives in `.storybook/usoro.css`. Remove that import to compare 
 
 See [Component authoring](docs/authoring.md) for typed variants, state callbacks and styling hooks.
 
+## Bring one existing component
+
+[Download the offline comparison](docs/generated/button-comparison.html) and open it in a browser. Choose Primary in three libraries. One uses `appearance="brand"`, one cannot express emphasis, and Usoro uses `variant="primary"`. Native form behavior stays independent.
+
+To try a component from your own library, generate only contracts and docs from a Usoro checkout with Node 24.
+
+```sh
+node scripts/create-usoro.mjs team-guide --layers contracts,docs
+cd team-guide
+npm install
+npm run adopt -- docs/button.example.json button-preview
+```
+
+Open `button-preview/index.html` for the human reference or `button-preview/handoff.html` to try a choice offline. The same directory contains `reference.md` and `agent.json`. Only Zod is required. The generator does not inspect an installed component or contact Figma.
+
+Copy the example to a separate JSON file and enter your actual import, export, installed version, tokens, guidance and choices. Run the command with this record and a new destination. Adoption validates the input and refuses to overwrite an existing directory. It does not replace the six starter records. See the [contract guide](docs/contracts.md) to integrate reviewed records into a catalog.
+
+In the monorepo after installing dependencies, the equivalent is `pnpm adopt docs/generated/custom.json button-preview`.
+
 ## Create a workspace
 
 Use Node 24 from a checkout of this repository. The local preview creates a new directory under your current working directory. It never installs dependencies automatically. No npm publication or hosted credentials are required.

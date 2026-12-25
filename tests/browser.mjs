@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+import { populate } from "../scripts/handoff.mjs";
+import { render } from "../scripts/serve-docs.mjs";
+import { custom, existing, starter, textField } from "../examples/catalog.mjs";
 import { staticStories } from "./static-stories.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
@@ -50,9 +54,9 @@ try {
     assert.ok(await page.getByRole(role).isDisabled());
   }
   await visit("components-button--custom-classes");
-  const custom = page.locator('[data-slot="button"]');
+  const customButton = page.locator('[data-slot="button"]');
   assert.equal(
-    await custom.evaluate((el) => getComputedStyle(el).paddingLeft),
+    await customButton.evaluate((el) => getComputedStyle(el).paddingLeft),
     "12px",
   );
   await visit("components-checkbox--state-classes");
@@ -155,7 +159,8 @@ try {
   await account.press("ArrowDown");
   // Wait for the input to point to the highlighted option before committing.
   await page.waitForFunction(
-    (id) => document.activeElement?.getAttribute("aria-activedescendant") === id,
+    (id) =>
+      document.activeElement?.getAttribute("aria-activedescendant") === id,
     await payroll.getAttribute("id"),
   );
   await account.press("Enter");
@@ -200,6 +205,70 @@ try {
   console.log(
     "Passed Select, Combobox, stale search, retry and queue filters.",
   );
+  const local = await browser.newPage({
+    viewport: { width: 390, height: 790 },
+  });
+  local.setDefaultTimeout(4500);
+  local.on("pageerror", (error) => errors.push(error.message));
+  await local.route("**/*", (route) => route.abort());
+  const html = readFileSync("figma/handoff.html", "utf8");
+  await local.setContent(
+    populate(html, { custom, existing, starter, textField }),
+  );
+  const selection = local.locator("#component");
+  const design = local.locator("#property");
+  const choice = local.locator("#value");
+  const code = local.locator("#code");
+  const decision = local.locator("#result");
+  assert.match(await code.innerText(), /appearance="brand"/);
+  assert.deepEqual(await design.locator("option").allTextContents(), [
+    "Variant",
+    "Hover",
+    "Focus",
+    "Other",
+  ]);
+  await choice.selectOption("Secondary");
+  assert.match(await code.innerText(), /appearance="quiet"/);
+  await choice.selectOption({ label: "Other" });
+  assert.equal(await decision.innerText(), "Review required");
+  await design.selectOption("Focus");
+  assert.equal(await decision.innerText(), "Design only");
+  await selection.selectOption({ index: 1 });
+  assert.equal(await decision.innerText(), "Review required");
+  assert.ok(
+    (await code.innerText()).includes(existing.reviewChoices[0].reason),
+  );
+  await selection.selectOption({ index: 2 });
+  assert.match(await code.innerText(), /variant="primary"/);
+  await design.selectOption("Label");
+  assert.equal(await decision.innerText(), "Text binding");
+  await selection.selectOption({ index: 3 });
+  await choice.selectOption("Invalid");
+  assert.equal(await decision.innerText(), "Review required");
+  assert.ok(
+    (await code.innerText()).includes(textField.reviewChoices[0].reason),
+  );
+  assert.ok(
+    await local.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  for (const record of [custom, existing]) {
+    await local.setContent(render("Team", [record]));
+    const row = local.getByRole("row").filter({ hasText: "Variant = Primary" });
+    const expected =
+      record === custom
+        ? 'appearance="brand"'
+        : existing.reviewChoices[0].reason;
+    assert.ok((await row.innerText()).includes(expected));
+    assert.ok(
+      await local.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+  }
+  await local.close();
+  console.log("Passed existing-system docs and offline translation checks.");
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

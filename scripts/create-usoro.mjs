@@ -157,7 +157,7 @@ export function scaffold(
       );
     }
     if (has("figma")) {
-      copy("figma/START.md", "figma/handoff.html");
+      copy("figma/START.md", "figma/handoff.html", "figma/manifest.json", "figma/code.js");
       if (has("contracts")) {
         copy("scripts/handoff.mjs");
         pkg.scripts.contracts += " && node scripts/handoff.mjs";

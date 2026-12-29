@@ -6,10 +6,10 @@ Edit [the shared theme](../packages/ui/src/theme.css) and run `pnpm theme` to re
 
 ## Create a workspace
 
-Use Node 24 from a checkout of this repository. The local preview creates a new directory under your current working directory. It never installs dependencies automatically. No npm publication or hosted credentials are required.
+Use Node 24. The command creates a new directory under your current working directory. It never installs dependencies automatically. No hosted credentials are required.
 
 ```sh
-node scripts/create-usoro.mjs studio
+npx create-usoro@preview studio
 cd studio
 npm install
 npm run check
@@ -20,14 +20,14 @@ npm run storybook
 
 Start `npm run docs` in a second terminal in the generated directory. The local reference at http://127.0.0.1:4173 reads the contract bundle on refresh. It contains no licensed template assets.
 
-For an independent install, run one of these examples from the checkout.
+For an independent install, run one of these examples.
 
 ```sh
-node scripts/create-usoro.mjs atlas --layers contracts
-node scripts/create-usoro.mjs palette --layers ui,docs
-node scripts/create-usoro.mjs bindings --layers figma
-node scripts/create-usoro.mjs reference --layers docs
-node scripts/create-usoro.mjs team-checks --layers quality
+npx create-usoro@preview atlas --layers contracts
+npx create-usoro@preview palette --layers ui,docs
+npx create-usoro@preview bindings --layers figma
+npx create-usoro@preview reference --layers docs
+npx create-usoro@preview team-checks --layers quality
 ```
 
 Choose any combination of ui, contracts, figma, docs and quality. Quality adds an independent GitHub workflow, review planner, lint rules and tests for selected layers. Run `npm run verify` after install. The generated README lists the available commands. The Figma layer includes local templates and a link to the original starter. Duplicate the file manually and rebind the URLs before publishing. Docs without contracts use a snapshot. The contracts layer includes example records that need your own API details.
@@ -38,10 +38,10 @@ Use a fresh lowercase name. Existing directories, files and symlinks are refused
 
 [Download the offline comparison](generated/button-comparison.html) and open it in a browser. Choose Primary in three libraries. One uses `appearance="brand"`, one cannot express emphasis, and Usoro uses `variant="primary"`. Native form behavior stays independent.
 
-To try a component from your own library, generate only contracts and docs from a Usoro checkout with Node 24.
+To try a component from your own library, generate only contracts and docs with Node 24.
 
 ```sh
-node scripts/create-usoro.mjs team-guide --layers contracts,docs
+npx create-usoro@preview team-guide --layers contracts,docs
 cd team-guide
 npm install
 npm run adopt -- docs/button.example.json button-preview
@@ -98,7 +98,7 @@ export function Save() {
 }
 ```
 
-Use within a form. Override --usoro-color-action and --usoro-color-on-action together and check contrast. No packages have been published.
+Use within a form. Override --usoro-color-action and --usoro-color-on-action together and check contrast. In your own app, install `@usoro/ui@preview` first.
 
 ## Review a transaction
 

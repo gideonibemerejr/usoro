@@ -2,7 +2,7 @@
 
 [Preview acceptance and evidence](acceptance.md) · [Distribution and controls](distribution.md) · Target MVP 0.1.0
 
-The repository preview is 0.0.7. UI source is 0.0.7, the contracts workspace package is 0.0.3, and the starter records use schema 1.0.0. These numbers describe different artifacts. The workspace packages are private. No npm release or verified Figma duplicate is implied.
+The repository preview is 0.0.7. UI source is 0.0.7, the contracts workspace package is 0.0.3, and the starter records use schema 1.0.0. These numbers describe different artifacts. The workspace manifests stay private, and the packed versions are on npm under the `preview` tag. No verified Figma duplicate is implied.
 
 ## What each layer owns
 
@@ -58,4 +58,4 @@ Record the source version separately from the schema version. The component read
 
 Run `pnpm test`, `pnpm contracts`, `pnpm registry` and inspect generated diffs. Run `pnpm test:registry` for clean consumer installs, `pnpm figma:parse` for local parsing and `pnpm build:storybook` followed by `pnpm test:browser` for browser interactions. Record skipped checks and hosted prerequisites separately.
 
-Before public distribution, settle asset permissions and hosting. The `usoro` organization on npm owns the `@usoro` scope. The first publish claims `create-usoro`. Original code uses the [MIT License](../LICENSE). Keep separately licensed documentation templates outside the reusable starter. A public repository alone does not settle redistribution rights.
+Before public distribution, settle asset permissions and hosting. The `usoro` organization on npm owns the `@usoro` scope. Original code uses the [MIT License](../LICENSE). Keep separately licensed documentation templates outside the reusable starter. A public repository alone does not settle redistribution rights.

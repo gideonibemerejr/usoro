@@ -6,9 +6,9 @@ The release policy is [release.json](../release.json). Original code in this rep
 
 Build on Node 24 with a frozen install. Run `pnpm build`, `pnpm release:pack` and `pnpm test:consumer`. The output directory artifacts/packages contains UI, contracts, create-usoro and their integrity inventory. Packages use the `@usoro` scope. Source workspaces stay private. Review the exact package contents, including embedded templates, before any release.
 
-### Publish the first preview
+### Publish from a terminal
 
-npm can only trust a workflow for a package that already exists, so publish the first version from a terminal signed in to an owner of the `usoro` organization. Run this from a clean checkout of main:
+npm can only trust a workflow for a package that already exists, so the first previews were published from a terminal. To publish again, sign in as an owner of the `usoro` organization and run this from a clean checkout of main:
 
 ```sh
 pnpm install --frozen-lockfile
@@ -18,7 +18,7 @@ pnpm release:publish
 pnpm release:publish --confirm
 ```
 
-The fourth command is a rehearsal. The last one publishes UI, contracts and create-usoro in that order. It stops if the checkout differs from main. If a run is interrupted, run it again and it skips versions that are already up. After the first release, configure trusted publishing for each package and use the workflow below.
+The fourth command is a rehearsal. The last one publishes UI, contracts and create-usoro in that order. It stops if the checkout differs from main. If a run is interrupted, run it again and it skips versions that are already up. npm can take a few minutes to serve a new version. Test a clean install before announcing it. To automate releases, configure trusted publishing for each package and use the workflow below.
 
 ### Test a package before release
 

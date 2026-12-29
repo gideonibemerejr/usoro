@@ -68,10 +68,10 @@ Resolving a design choice against a record gives one of four answers:
 
 ## Quickstart
 
-You need Node 24 and a checkout of this repository. No accounts or npm release are required.
+You need Node 24. No accounts are required.
 
 ```sh
-node scripts/create-usoro.mjs team-guide --layers contracts,docs
+npx create-usoro@preview team-guide --layers contracts,docs
 cd team-guide
 npm install
 npm run adopt -- docs/button.example.json button-preview
@@ -113,7 +113,7 @@ These eight requirements define Usoro 1.0. Each one is a promise to the person u
 
 | | The promise | In the preview | Still ahead |
 | --- | --- | --- | --- |
-| **R1 Installation** | One command creates a named system with Storybook and docs, and never overwrites existing files | Works from a checkout and from packaged previews | Public npm install |
+| **R1 Installation** | One command creates a named system with Storybook and docs, and never overwrites existing files | Works from npm with `npx create-usoro@preview` | Recorded clean installs for every layer |
 | **R2 Design parity** | Every supported Figma choice becomes a valid prop, an explicit translation or a documented design-only state | Six local sets, checked against simulated files | Verification on a real duplicate and in Dev Mode |
 | **R3 Customization** | One theme change reaches the library, stories, docs and Figma | UI, docs and the plugin palette share tokens | Comparison against live Figma modes |
 | **R4 Quality** | Every component has a typed API, keyboard behavior, accessible naming and a visual baseline | Automated type, keyboard, axe and screenshot checks | Manual assistive technology checks |
@@ -126,7 +126,7 @@ These eight requirements define Usoro 1.0. Each one is a promise to the person u
 
 ## Roadmap
 
-- **0.1 · Adopt one part.** Publish the generator, components and contracts. Verify a real Figma duplicate, then run every starting point from a clean environment.
+- **0.1 · Adopt one part.** The generator, components and contracts are on npm as previews. Next, verify a real Figma duplicate, then run every starting point from a clean environment.
 - **0.5 · Survive change.** Test against more existing systems. Cover a second theme, a stale CMS revision, an unavailable provider and a deprecated option. Add an extension guide for contributors.
 - **1.0 · Make it dependable.** Freeze the public API, tokens and record schema. Publish compatibility commitments, migrations and rollback instructions, with evidence for all eight requirements.
 
@@ -193,6 +193,12 @@ Before opening a PR, run `pnpm review:checks` and follow the [review guide](docs
 
 ## Status and license
 
-Usoro is an open-source preview. Packages are not on npm yet. They will publish as `@usoro/ui`, `@usoro/contracts` and `create-usoro`.
+Usoro is an open-source preview. The packages are on npm under the `preview` tag, and their APIs can change between versions.
+
+| Package | Install |
+| --- | --- |
+| [`create-usoro`](https://www.npmjs.com/package/create-usoro) | `npx create-usoro@preview studio` |
+| [`@usoro/ui`](https://www.npmjs.com/package/@usoro/ui) | `npm install @usoro/ui@preview` |
+| [`@usoro/contracts`](https://www.npmjs.com/package/@usoro/contracts) | `npm install @usoro/contracts@preview` |
 
 The original code in this repository is available under the [MIT License](LICENSE). The hosted Figma starter file is not covered yet, and dependencies keep their own licenses.

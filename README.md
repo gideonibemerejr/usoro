@@ -181,4 +181,6 @@ Before opening a PR, run `pnpm review:checks` and follow the [review guide](docs
 
 ## Status and license
 
-Usoro is a public preview. Packages are not on npm yet, and the `@gideonjr` scope is provisional. No open-source license has been granted yet. MIT is [proposed for the original code](docs/distribution.md#preview-only).
+Usoro is an open-source preview. Packages are not on npm yet, and the `@gideonjr` scope is provisional.
+
+The original code in this repository is available under the [MIT License](LICENSE). The hosted Figma starter file is not covered yet, and dependencies keep their own licenses.

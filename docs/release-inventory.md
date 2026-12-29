@@ -58,4 +58,4 @@ Record the source version separately from the schema version. The component read
 
 Run `pnpm test`, `pnpm contracts`, `pnpm registry` and inspect generated diffs. Run `pnpm test:registry` for clean consumer installs, `pnpm figma:parse` for local parsing and `pnpm build:storybook` followed by `pnpm test:browser` for browser interactions. Record skipped checks and hosted prerequisites separately.
 
-Before public distribution, settle npm names, licensing, asset permissions and hosting. Keep separately licensed documentation templates outside the reusable starter. A public repository alone does not settle redistribution rights.
+Before public distribution, settle npm names, asset permissions and hosting. Original code uses the [MIT License](../LICENSE). Keep separately licensed documentation templates outside the reusable starter. A public repository alone does not settle redistribution rights.

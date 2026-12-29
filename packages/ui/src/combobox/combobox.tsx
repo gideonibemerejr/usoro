@@ -61,23 +61,23 @@ export function Combobox({
       data-slot="combobox"
       data-size={size}
       className={classes(
-        "gj:grid gj:min-w-0 gj:gap-1.5 gj:text-ink gj:data-disabled:opacity-50",
+        "usoro:grid usoro:min-w-0 usoro:gap-1.5 usoro:text-ink usoro:data-disabled:opacity-50",
         className,
       )}
     >
-      <Label data-slot="combobox-label" className="gj:text-sm gj:font-semibold">
+      <Label data-slot="combobox-label" className="usoro:text-sm usoro:font-semibold">
         {label}
       </Label>
       <Group data-slot="combobox-control" className={fieldVariants({ size })}>
         <Input
           data-slot="combobox-input"
           placeholder={placeholder}
-          className="gj:min-w-0 gj:flex-1 gj:border-0 gj:bg-surface gj:text-inherit gj:outline-none gj:placeholder:text-muted"
+          className="usoro:min-w-0 usoro:flex-1 usoro:border-0 usoro:bg-surface usoro:text-inherit usoro:outline-none usoro:placeholder:text-muted"
         />
         <Button
           data-slot="combobox-toggle"
           aria-label={toggleLabel}
-          className="gj:min-h-8 gj:min-w-8 gj:border-0 gj:bg-surface gj:text-ink"
+          className="usoro:min-h-8 usoro:min-w-8 usoro:border-0 usoro:bg-surface usoro:text-ink"
         >
           <span aria-hidden="true">⌄</span>
         </Button>

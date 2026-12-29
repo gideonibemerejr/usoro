@@ -15,7 +15,7 @@ import { populate } from "./handoff.mjs";
 
 const layers = ["ui", "contracts", "figma", "docs", "quality"];
 const usage =
-  "node scripts/create-usoro.mjs NAME [--layers ui,contracts,figma,docs,quality]";
+  "create-usoro NAME [--layers ui,contracts,figma,docs,quality]";
 const bundle = new URL("../templates.json", import.meta.url);
 const templates = existsSync(bundle)
   ? JSON.parse(readFileSync(bundle, "utf8"))

@@ -13,4 +13,4 @@ Use a React Aria compatible trigger, a visible title and children. Pair isOpen w
 
 Design only · Hover, Focus
 
-Tokens · --gj-color-surface, --gj-color-ink, --gj-color-muted, --gj-color-action
+Tokens · --usoro-color-surface, --usoro-color-ink, --usoro-color-muted, --usoro-color-action

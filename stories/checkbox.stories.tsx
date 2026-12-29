@@ -11,7 +11,7 @@ export const StateClasses = {
   render: () => (
     <Checkbox
       className={({ isSelected }) =>
-        isSelected ? "gj:font-semibold" : "gj:text-muted"
+        isSelected ? "usoro:font-semibold" : "usoro:text-muted"
       }
     >
       Show my name on my profile

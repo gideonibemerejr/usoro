@@ -18,14 +18,14 @@ for (const { id } of JSON.parse(read("contracts/manifest.json")).components) {
         ? read("packages/ui/src/button/button.variants.ts")
         : "");
     const colors = [
-      ...source.matchAll(/gj:(?:[\w-]+:)*(?:bg|text|outline|border)-([\w-]+)/g),
+      ...source.matchAll(/usoro:(?:[\w-]+:)*(?:bg|text|outline|border)-([\w-]+)/g),
     ]
       .map((m) => m[1])
       .filter((name) => names.includes(name));
     assert.ok(colors.length, "No matching theme utilities found");
     assert.deepEqual(
-      tokens.filter((t) => t.startsWith("--gj-color-")).sort(),
-      [...new Set(colors)].map((name) => "--gj-color-" + name).sort(),
+      tokens.filter((t) => t.startsWith("--usoro-color-")).sort(),
+      [...new Set(colors)].map((name) => "--usoro-color-" + name).sort(),
     );
   });
 }

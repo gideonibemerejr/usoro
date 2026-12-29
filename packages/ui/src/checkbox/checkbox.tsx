@@ -13,7 +13,7 @@ export function Checkbox({ children, className, ...props }: CheckboxProps) {
       {...props}
       data-slot="checkbox"
       className={classes(
-        "gj:inline-flex gj:min-h-9 gj:items-center gj:gap-2.5 gj:text-base gj:text-ink gj:data-disabled:opacity-50 gj:data-focus-visible:outline-2 gj:data-focus-visible:outline-offset-4 gj:data-focus-visible:outline-action",
+        "usoro:inline-flex usoro:min-h-9 usoro:items-center usoro:gap-2.5 usoro:text-base usoro:text-ink usoro:data-disabled:opacity-50 usoro:data-focus-visible:outline-2 usoro:data-focus-visible:outline-offset-4 usoro:data-focus-visible:outline-action",
         className,
       )}
     >
@@ -24,8 +24,8 @@ export function Checkbox({ children, className, ...props }: CheckboxProps) {
             data-slot="checkbox-indicator"
             className={
               isSelected
-                ? "gj:grid gj:size-5 gj:place-items-center gj:rounded-sm gj:bg-action gj:text-on-action"
-                : "gj:box-border gj:size-5 gj:rounded-sm gj:border gj:border-solid gj:border-outline gj:bg-surface"
+                ? "usoro:grid usoro:size-5 usoro:place-items-center usoro:rounded-sm usoro:bg-action usoro:text-on-action"
+                : "usoro:box-border usoro:size-5 usoro:rounded-sm usoro:border usoro:border-solid usoro:border-outline usoro:bg-surface"
             }
           >
             {isSelected && (

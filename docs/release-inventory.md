@@ -27,7 +27,7 @@ The enum adapter does not translate arbitrary label text. Label is a separate st
 
 ### Tokens
 
-The [theme](../packages/ui/src/theme.css) defines action, on-action, surface, ink, muted, outline and error. The generated CSS uses the `--gj-color-` prefix. Button uses action, on-action and surface. Checkbox also uses ink and outline. TextField uses action, surface, ink, muted, outline and error. Dialog uses ink, surface, muted and action. The token coverage test compares these records with static theme utilities in the starter components. Compare the compiled styles, Storybook, docs and the Figma modes before closing R3.
+The [theme](../packages/ui/src/theme.css) defines action, on-action, surface, ink, muted, outline and error. The generated CSS uses the `--usoro-color-` prefix. Button uses action, on-action and surface. Checkbox also uses ink and outline. TextField uses action, surface, ink, muted, outline and error. Dialog uses ink, surface, muted and action. The token coverage test compares these records with static theme utilities in the starter components. Compare the compiled styles, Storybook, docs and the Figma modes before closing R3.
 
 ## Minimum inputs and evidence
 
@@ -58,4 +58,4 @@ Record the source version separately from the schema version. The component read
 
 Run `pnpm test`, `pnpm contracts`, `pnpm registry` and inspect generated diffs. Run `pnpm test:registry` for clean consumer installs, `pnpm figma:parse` for local parsing and `pnpm build:storybook` followed by `pnpm test:browser` for browser interactions. Record skipped checks and hosted prerequisites separately.
 
-Before public distribution, claim the `@usoro` scope and `create-usoro` on npm, then settle asset permissions and hosting. Original code uses the [MIT License](../LICENSE). Keep separately licensed documentation templates outside the reusable starter. A public repository alone does not settle redistribution rights.
+Before public distribution, settle asset permissions and hosting. The `usoro` organization on npm owns the `@usoro` scope. The first publish claims `create-usoro`. Original code uses the [MIT License](../LICENSE). Keep separately licensed documentation templates outside the reusable starter. A public repository alone does not settle redistribution rights.

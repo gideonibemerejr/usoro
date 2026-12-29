@@ -47,12 +47,12 @@ test("compiled client entry and CSS contain expected directives and tokens", () 
 });
 test("render defaults, form submission and disabled state independently", () => {
   assert.match(render({}), /type="button"/);
-  assert.match(render({}), /gj:bg-action/);
+  assert.match(render({}), /usoro:bg-action/);
   assert.match(
     render({ variant: "secondary", type: "submit" }),
     /type="submit"/,
   );
-  assert.match(render({ variant: "secondary" }), /gj:bg-surface/);
+  assert.match(render({ variant: "secondary" }), /usoro:bg-surface/);
   assert.match(render({ isDisabled: true }), /disabled/);
 });
 test("no global barrel", async () =>

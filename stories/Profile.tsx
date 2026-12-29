@@ -17,7 +17,7 @@ export function Profile() {
       noValidate
       style={{
         fontFamily: "Inter, system-ui, sans-serif",
-        color: "var(--gj-color-ink)",
+        color: "var(--usoro-color-ink)",
         display: "grid",
         gap: 18,
         width: "min(364px, 100%)",
@@ -59,8 +59,8 @@ export function Profile() {
           fontSize: 14,
           color:
             status === "saved"
-              ? "var(--gj-color-action)"
-              : "var(--gj-color-error)",
+              ? "var(--usoro-color-action)"
+              : "var(--usoro-color-error)",
         }}
       >
         {status === "failed"

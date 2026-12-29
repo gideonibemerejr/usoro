@@ -57,11 +57,11 @@ export async function interactions(page) {
   );
   await visit("components-checkbox--state-classes");
   const root = page.locator('[data-slot="checkbox"]');
-  assert.match(await root.getAttribute("class"), /gj:text-muted/);
+  assert.match(await root.getAttribute("class"), /usoro:text-muted/);
   await root.click();
   await page.waitForSelector('[data-slot="checkbox"][data-selected]');
-  assert.match(await root.getAttribute("class"), /gj:font-semibold/);
-  assert.doesNotMatch(await root.getAttribute("class"), /gj:text-muted/);
+  assert.match(await root.getAttribute("class"), /usoro:font-semibold/);
+  assert.doesNotMatch(await root.getAttribute("class"), /usoro:text-muted/);
   console.log(
     "Passed validation, Tab/Space, edit preservation, mobile width, retry, reset and disabled controls.",
   );

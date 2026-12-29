@@ -22,11 +22,11 @@
     ]
   },
   "tokens": [
-    "--gj-color-action",
-    "--gj-color-on-action",
-    "--gj-color-surface",
-    "--gj-color-ink",
-    "--gj-color-outline"
+    "--usoro-color-action",
+    "--usoro-color-on-action",
+    "--usoro-color-surface",
+    "--usoro-color-ink",
+    "--usoro-color-outline"
   ],
   "guidance": "Pass a visible string as children. Use boolean props. Pair isSelected with onChange for controlled state.",
   "designOnly": [

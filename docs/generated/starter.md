@@ -13,4 +13,4 @@ Use a verb as the label. Reserve primary for the main action. Set type="submit" 
 
 Design only · Hover, Focus
 
-Tokens · --gj-color-action, --gj-color-on-action, --gj-color-surface
+Tokens · --usoro-color-action, --usoro-color-on-action, --usoro-color-surface

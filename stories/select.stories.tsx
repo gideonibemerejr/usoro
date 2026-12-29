@@ -10,7 +10,7 @@ const args = {
   label: "Status",
   items,
   defaultValue: "all",
-  className: "gj:w-full",
+  className: "usoro:w-full",
 };
 export const Status = { args };
 export const Disabled = { args: { ...args, isDisabled: true } };

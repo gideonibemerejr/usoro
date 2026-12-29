@@ -13,9 +13,9 @@ import {
 import { cn } from "../lib/classes";
 
 export const dialogVariants = cva(
-  "gj:box-border gj:w-full gj:max-h-full gj:overflow-y-auto gj:rounded-2xl gj:bg-surface gj:text-ink gj:shadow-xl",
+  "usoro:box-border usoro:w-full usoro:max-h-full usoro:overflow-y-auto usoro:rounded-2xl usoro:bg-surface usoro:text-ink usoro:shadow-xl",
   {
-    variants: { size: { sm: "gj:max-w-sm", md: "gj:max-w-lg" } },
+    variants: { size: { sm: "usoro:max-w-sm", md: "usoro:max-w-lg" } },
     defaultVariants: { size: "md" },
   },
 );
@@ -49,7 +49,7 @@ export function Dialog({
       <ModalOverlay
         isDismissable={isDismissable}
         data-slot="dialog-overlay"
-        className="gj:fixed gj:inset-0 gj:z-50 gj:box-border gj:grid gj:place-items-center gj:bg-ink/45 gj:p-4"
+        className="usoro:fixed usoro:inset-0 usoro:z-50 usoro:box-border usoro:grid usoro:place-items-center usoro:bg-ink/45 usoro:p-4"
       >
         <Modal
           data-slot="dialog-panel"
@@ -58,13 +58,13 @@ export function Dialog({
         >
           <AriaDialog
             data-slot="dialog"
-            className="gj:box-border gj:p-6 gj:outline-none"
+            className="usoro:box-border usoro:p-6 usoro:outline-none"
           >
-            <div className="gj:mb-5 gj:flex gj:items-start gj:justify-between gj:gap-4">
+            <div className="usoro:mb-5 usoro:flex usoro:items-start usoro:justify-between usoro:gap-4">
               <Heading
                 slot="title"
                 data-slot="dialog-title"
-                className="gj:m-0 gj:text-xl gj:font-semibold"
+                className="usoro:m-0 usoro:text-xl usoro:font-semibold"
               >
                 {title}
               </Heading>
@@ -72,7 +72,7 @@ export function Dialog({
                 slot="close"
                 aria-label={closeLabel}
                 data-slot="dialog-close"
-                className="gj:grid gj:size-9 gj:shrink-0 gj:place-items-center gj:rounded-lg gj:border-0 gj:bg-surface gj:text-xl gj:text-muted gj:hover:bg-ink/10 gj:focus-visible:outline-2 gj:focus-visible:outline-action"
+                className="usoro:grid usoro:size-9 usoro:shrink-0 usoro:place-items-center usoro:rounded-lg usoro:border-0 usoro:bg-surface usoro:text-xl usoro:text-muted usoro:hover:bg-ink/10 usoro:focus-visible:outline-2 usoro:focus-visible:outline-action"
               >
                 <span aria-hidden="true">×</span>
               </CloseButton>

@@ -61,4 +61,4 @@ jobs:
         with:
           name: reviewed-packages
           path: packages
-      - run: for pkg in packages/*.tgz; do npm publish "$pkg" --access public --provenance --ignore-scripts; done
+      - run: for pkg in packages/*.tgz; do npm publish "$pkg" --access public --provenance --tag preview --ignore-scripts; done

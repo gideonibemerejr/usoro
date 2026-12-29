@@ -35,7 +35,7 @@ export function Save() {
 }
 ```
 
-Keep the theme as a separate CSS entry so its `gj:` prefix stays local to that compilation. It omits Preflight. Add an `@source` path in that stylesheet for any extra prefixed utilities used outside the supplied files. Review changes before overwriting edited copies during updates.
+Keep the theme as a separate CSS entry so its `usoro:` prefix stays local to that compilation. It omits Preflight. Add an `@source` path in that stylesheet for any extra prefixed utilities used outside the supplied files. Review changes before overwriting edited copies during updates.
 
 ## Bring your own design system
 

@@ -8,10 +8,10 @@ export type Option = {
   isDisabled?: boolean;
 };
 export const fieldVariants = cva(
-  "gj:box-border gj:flex gj:w-full gj:items-center gj:gap-2 gj:rounded-lg gj:border gj:border-solid gj:border-outline gj:bg-surface gj:px-3 gj:text-ink gj:focus-within:outline-2 gj:focus-within:outline-offset-2 gj:focus-within:outline-action",
+  "usoro:box-border usoro:flex usoro:w-full usoro:items-center usoro:gap-2 usoro:rounded-lg usoro:border usoro:border-solid usoro:border-outline usoro:bg-surface usoro:px-3 usoro:text-ink usoro:focus-within:outline-2 usoro:focus-within:outline-offset-2 usoro:focus-within:outline-action",
   {
     variants: {
-      size: { sm: "gj:min-h-9 gj:text-sm", md: "gj:min-h-11 gj:text-base" },
+      size: { sm: "usoro:min-h-9 usoro:text-sm", md: "usoro:min-h-11 usoro:text-base" },
     },
     defaultVariants: { size: "md" },
   },
@@ -28,14 +28,14 @@ export function Options({
   return (
     <Popover
       data-slot="options-popover"
-      className="gj:z-50 gj:box-border gj:w-(--trigger-width) gj:max-w-[calc(100vw-2rem)] gj:overflow-hidden gj:rounded-lg gj:border gj:border-solid gj:border-outline gj:bg-surface gj:text-ink gj:shadow-lg"
+      className="usoro:z-50 usoro:box-border usoro:w-(--trigger-width) usoro:max-w-[calc(100vw-2rem)] usoro:overflow-hidden usoro:rounded-lg usoro:border usoro:border-solid usoro:border-outline usoro:bg-surface usoro:text-ink usoro:shadow-lg"
     >
       <ListBox<Option>
         items={items}
         data-slot="options-list"
-        className="gj:max-h-60 gj:overflow-auto gj:p-1 gj:outline-none"
+        className="usoro:max-h-60 usoro:overflow-auto usoro:p-1 usoro:outline-none"
         renderEmptyState={() => (
-          <div className="gj:p-3 gj:text-sm gj:text-muted">{emptyText}</div>
+          <div className="usoro:p-3 usoro:text-sm usoro:text-muted">{emptyText}</div>
         )}
       >
         {(item) => (
@@ -44,11 +44,11 @@ export function Options({
             textValue={item.label}
             isDisabled={item.isDisabled}
             data-slot="option"
-            className="gj:flex gj:min-h-10 gj:items-center gj:justify-between gj:gap-3 gj:rounded-md gj:px-3 gj:outline-none gj:data-focused:bg-action gj:data-focused:text-on-action gj:data-disabled:opacity-50 gj:data-selected:font-semibold"
+            className="usoro:flex usoro:min-h-10 usoro:items-center usoro:justify-between usoro:gap-3 usoro:rounded-md usoro:px-3 usoro:outline-none usoro:data-focused:bg-action usoro:data-focused:text-on-action usoro:data-disabled:opacity-50 usoro:data-selected:font-semibold"
           >
             {({ isSelected }) => (
               <>
-                <span className="gj:wrap-anywhere">{item.label}</span>
+                <span className="usoro:wrap-anywhere">{item.label}</span>
                 {isSelected && <span aria-hidden="true">✓</span>}
               </>
             )}

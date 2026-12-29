@@ -32,6 +32,7 @@
     "test:consumer": "node scripts/check-consumer.mjs",
     "test:visual": "node tests/visual.mjs",
     "release:pack": "node scripts/release.mjs",
+    "release:publish": "node scripts/publish.mjs",
     "preview": "node scripts/preview.mjs",
     "generate": "pnpm contracts && node scripts/handoff.mjs && pnpm theme && pnpm registry && pnpm reference",
     "test:sanity": "node --test tests/sanity.test.mjs",

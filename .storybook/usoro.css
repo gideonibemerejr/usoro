@@ -1,6 +1,6 @@
 /* Component examples inherit the installed theme. Only decorate the canvas. */
 body {
-  background-color: var(--gj-color-surface);
-  color: var(--gj-color-ink);
+  background-color: var(--usoro-color-surface);
+  color: var(--usoro-color-ink);
   font-family: system-ui, sans-serif;
 }

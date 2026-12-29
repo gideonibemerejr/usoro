@@ -12,7 +12,7 @@ The repository preview is 0.0.7. UI source is 0.0.7, the contracts workspace pac
 
 ## Starter components
 
-Each ID is also the suffix of its `@gideonjr/ui/` import. Hover and Focus are design-only in the starter records. Keep keyboard focus visible. Never persist interaction states as variant props.
+Each ID is also the suffix of its `@usoro/ui/` import. Hover and Focus are design-only in the starter records. Keep keyboard focus visible. Never persist interaction states as variant props.
 
 | ID and original set | Design choices and code | Runtime inputs and review cases | States to verify |
 | --- | --- | --- | --- |
@@ -58,4 +58,4 @@ Record the source version separately from the schema version. The component read
 
 Run `pnpm test`, `pnpm contracts`, `pnpm registry` and inspect generated diffs. Run `pnpm test:registry` for clean consumer installs, `pnpm figma:parse` for local parsing and `pnpm build:storybook` followed by `pnpm test:browser` for browser interactions. Record skipped checks and hosted prerequisites separately.
 
-Before public distribution, settle npm names, asset permissions and hosting. Original code uses the [MIT License](../LICENSE). Keep separately licensed documentation templates outside the reusable starter. A public repository alone does not settle redistribution rights.
+Before public distribution, claim the `@usoro` scope and `create-usoro` on npm, then settle asset permissions and hosting. Original code uses the [MIT License](../LICENSE). Keep separately licensed documentation templates outside the reusable starter. A public repository alone does not settle redistribution rights.

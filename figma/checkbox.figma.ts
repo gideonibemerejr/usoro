@@ -5,6 +5,6 @@ const disabled = figma.properties.boolean("Disabled");
 const label = JSON.stringify(figma.properties.string("Label"));
 export default {
   id: "Checkbox",
-  imports: ['import { Checkbox } from "@gideonjr/ui/checkbox"'],
+  imports: ['import { Checkbox } from "@usoro/ui/checkbox"'],
   example: figma.code`<Checkbox isSelected={${selected}} onChange={setSelected} isDisabled={${disabled}}>{${label}}</Checkbox>`,
 };

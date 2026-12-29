@@ -90,8 +90,8 @@ Without shadcn, build packages/contracts and use its component subpath with Zod.
 ## Use the starter in a workspace React 19 app
 
 ```tsx
-import '@gideonjr/ui/theme.css'
-import { Button } from '@gideonjr/ui/button'
+import '@usoro/ui/theme.css'
+import { Button } from '@usoro/ui/button'
 
 export function Save() {
   return <Button type="submit" variant="primary">Save changes</Button>
@@ -105,8 +105,8 @@ Use within a form. Override --gj-color-action and --gj-color-on-action together 
 Run `pnpm storybook` and open Components → Dialog → Transaction Review. Edit the note on fictional transaction TX-1042. The first save fails intentionally. Retry to save in memory. Escape or Cancel discards the current draft and returns focus to the trigger. Read Only has no edit controls. There is no backend.
 
 ```tsx
-import { Button } from "@gideonjr/ui/button"
-import { Dialog } from "@gideonjr/ui/dialog"
+import { Button } from "@usoro/ui/button"
+import { Dialog } from "@usoro/ui/dialog"
 
 export function Payment() {
   return (
@@ -124,8 +124,8 @@ Use a React Aria compatible trigger. Provide a visible title and localize closeL
 In Components → Dialog → Transaction Review, choose Flagged and type “pa”. The flagged transaction stays visible until you select Payroll. That account has only a cleared transaction, so the queue shows an empty state. Reset filters restores both rows.
 
 ```tsx
-import { Select } from "@gideonjr/ui/select"
-import { Combobox } from "@gideonjr/ui/combobox"
+import { Select } from "@usoro/ui/select"
+import { Combobox } from "@usoro/ui/combobox"
 
 export function Filters() {
   return (

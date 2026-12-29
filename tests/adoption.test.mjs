@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { resolve, reference } from "@gideonjr/contracts/component";
+import { resolve, reference } from "@usoro/contracts/component";
 import { custom, existing, starter, textField } from "../examples/catalog.mjs";
 import { adopt } from "../scripts/adopt.mjs";
 import { choicesFor } from "../scripts/choices.mjs";
@@ -85,7 +85,7 @@ test("single-record adoption preserves the team's API and refuses overwrites", (
   ]) {
     assert.ok(read(file).includes(custom.importPath));
     assert.ok(read(file).includes(custom.sourceVersion));
-    assert.ok(!read(file).includes("@gideonjr/ui"));
+    assert.ok(!read(file).includes("@usoro/ui"));
   }
 });
 

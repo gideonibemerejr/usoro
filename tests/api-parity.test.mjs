@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import test from "node:test";
 import ts from "typescript";
-import { reference } from "@gideonjr/contracts/component";
+import { reference } from "@usoro/contracts/component";
 
 const read = (name) => JSON.parse(readFileSync(name, "utf8"));
 const pkg = read("packages/ui/package.json");

@@ -14,10 +14,10 @@ importers:
       '@figma/code-connect':
         specifier: ^2.2.0
         version: 2.2.0(supports-color@7.2.0)
-      '@gideonjr/contracts':
+      '@usoro/contracts':
         specifier: workspace:*
         version: link:packages/contracts
-      '@gideonjr/ui':
+      '@usoro/ui':
         specifier: workspace:*
         version: link:packages/ui
       '@storybook/react-vite':

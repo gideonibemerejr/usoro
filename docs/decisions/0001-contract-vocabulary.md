@@ -9,7 +9,7 @@ A designer chooses `Variant = Primary` in Figma. What should a developer or an a
 | Button | Supported choices in the record | Result for Primary |
 | --- | --- | --- |
 | Example team · `@example/controls` | `appearance` accepts `brand` or `quiet` | `appearance="brand"` |
-| Usoro · `@gideonjr/ui/button` | `variant` accepts `primary` or `secondary` | `variant="primary"` |
+| Usoro · `@usoro/ui/button` | `variant` accepts `primary` or `secondary` | `variant="primary"` |
 | Native-only example · `@acme/ui/button` | `type` accepts `button`, `reset` or `submit` | Ask the maintainer how to express emphasis. |
 
 The [two example libraries](../../examples/catalog.mjs) are fictional. The third row matters because guessing `type="submit"` from a visual choice could submit a form.
@@ -41,7 +41,7 @@ Try it from the repository root after `pnpm build`. The experiment changes an in
 node --input-type=module <<'JS'
 import assert from "node:assert/strict";
 import { custom } from "./examples/catalog.mjs";
-import { component, resolve, reference } from "@gideonjr/contracts/component";
+import { component, resolve, reference } from "@usoro/contracts/component";
 
 const record = structuredClone(custom);
 record.mappings.Variant.values.Primary = "primary";

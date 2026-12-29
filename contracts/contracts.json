@@ -6,7 +6,7 @@
     ],
     "id": "button",
     "sourceVersion": "0.0.7",
-    "importPath": "@gideonjr/ui/button",
+    "importPath": "@usoro/ui/button",
     "exportName": "Button",
     "props": {
       "variant": [
@@ -60,7 +60,7 @@
     ],
     "id": "checkbox",
     "sourceVersion": "0.0.7",
-    "importPath": "@gideonjr/ui/checkbox",
+    "importPath": "@usoro/ui/checkbox",
     "exportName": "Checkbox",
     "booleanProps": [
       "isSelected",
@@ -115,7 +115,7 @@
     ],
     "id": "combobox",
     "sourceVersion": "0.0.7",
-    "importPath": "@gideonjr/ui/combobox",
+    "importPath": "@usoro/ui/combobox",
     "exportName": "Combobox",
     "booleanProps": [
       "isDisabled"
@@ -194,7 +194,7 @@
     ],
     "id": "dialog",
     "sourceVersion": "0.0.7",
-    "importPath": "@gideonjr/ui/dialog",
+    "importPath": "@usoro/ui/dialog",
     "exportName": "Dialog",
     "booleanProps": [
       "isDismissable"
@@ -260,7 +260,7 @@
     ],
     "id": "select",
     "sourceVersion": "0.0.7",
-    "importPath": "@gideonjr/ui/select",
+    "importPath": "@usoro/ui/select",
     "exportName": "Select",
     "booleanProps": [
       "isDisabled"
@@ -331,7 +331,7 @@
     ],
     "id": "text-field",
     "sourceVersion": "0.0.7",
-    "importPath": "@gideonjr/ui/text-field",
+    "importPath": "@usoro/ui/text-field",
     "exportName": "TextField",
     "booleanProps": [
       "isDisabled"

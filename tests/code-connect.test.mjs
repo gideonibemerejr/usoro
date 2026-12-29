@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { resolve } from "@gideonjr/contracts/component";
+import { resolve } from "@usoro/contracts/component";
 
 // Execute the starter templates against local choices. No Figma file or API token.
 async function render(record, choices) {

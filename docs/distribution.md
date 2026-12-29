@@ -4,13 +4,13 @@
 
 The release policy is [release.json](../release.json). Original code in this repository is available under the [MIT License](../LICENSE). Keep the copyright and permission notice with copies. The hosted Figma starter file is not covered until its assets are audited. npm publication stays off while `publish` is false. Keep third-party notices, privately licensed site templates, local CMS data and credentials out of packages.
 
-Build on Node 24 with a frozen install. Run `pnpm build`, `pnpm release:pack` and `pnpm test:consumer`. The output directory artifacts/packages contains UI, contracts, create-usoro and their integrity inventory. The npm scope is provisional. Source workspaces stay private. Review the exact package contents, including embedded templates, before any release.
+Build on Node 24 with a frozen install. Run `pnpm build`, `pnpm release:pack` and `pnpm test:consumer`. The output directory artifacts/packages contains UI, contracts, create-usoro and their integrity inventory. Packages use the `@usoro` scope. Claim it on npm before publishing. Source workspaces stay private. Review the exact package contents, including embedded templates, before any release.
 
 To test from outside the repository, download the npm-preview artifact, unpack it and use absolute paths to the three tarballs. For a new workspace run the following from a fresh directory.
 
 ```sh
 npm init -y
-npm install /path/to/gideonjr-create-usoro-0.0.7.tgz
+npm install /path/to/create-usoro-0.0.7.tgz
 npx --no-install create-usoro studio
 cd studio
 npm install

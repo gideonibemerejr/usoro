@@ -165,7 +165,7 @@ export function scaffold(
       ).dependencies;
       pkg.scripts.contracts = "node packages/contracts/src/generate.mjs";
       guide.push(
-        "Edit contracts/components records to match your own imports and versions. Run npm run contracts to validate and regenerate. The starter records reference @gideonjr/ui.",
+        "Edit contracts/components records to match your own imports and versions. Run npm run contracts to validate and regenerate. The starter records reference @usoro/ui.",
       );
     }
     if (has("docs") || has("ui") || has("figma")) {
@@ -272,7 +272,7 @@ export function scaffold(
         write(
           "tests/api-parity.test.mjs",
           source("tests/api-parity.test.mjs").replace(
-            "@gideonjr/contracts/component",
+            "@usoro/contracts/component",
             "../packages/contracts/src/component.ts",
           ),
         );

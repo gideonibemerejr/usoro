@@ -5,7 +5,7 @@
   ],
   "id": "text-field",
   "sourceVersion": "0.0.7",
-  "importPath": "@gideonjr/ui/text-field",
+  "importPath": "@usoro/ui/text-field",
   "exportName": "TextField",
   "booleanProps": [
     "isDisabled"

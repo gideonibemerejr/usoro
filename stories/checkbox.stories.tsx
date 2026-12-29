@@ -1,5 +1,5 @@
 import React from "react";
-import { Checkbox } from "@gideonjr/ui/checkbox";
+import { Checkbox } from "@usoro/ui/checkbox";
 export default { title: "Components/Checkbox", component: Checkbox };
 export const Default = { args: { children: "Show my name on my profile" } };
 export const Selected = { args: { ...Default.args, defaultSelected: true } };

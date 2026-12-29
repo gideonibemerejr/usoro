@@ -3,6 +3,7 @@
   "type": "module",
   "private": true,
   "version": "0.0.3",
+  "description": "Component contracts that people and coding agents can both read.",
   "files": [
     "dist"
   ],

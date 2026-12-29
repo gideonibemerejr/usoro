@@ -3,6 +3,7 @@
   "type": "module",
   "private": true,
   "version": "0.0.7",
+  "description": "Accessible React components from the Usoro design system.",
   "files": [
     "dist"
   ],

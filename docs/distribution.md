@@ -1,10 +1,26 @@
 # Distribution and repository controls
 
-## Preview only
+## Preview release
 
-The release policy is [release.json](../release.json). Original code in this repository is available under the [MIT License](../LICENSE). Keep the copyright and permission notice with copies. The hosted Figma starter file is not covered until its assets are audited. npm publication stays off while `publish` is false. Keep third-party notices, privately licensed site templates, local CMS data and credentials out of packages.
+The release policy is [release.json](../release.json). Original code in this repository is available under the [MIT License](../LICENSE). Keep the copyright and permission notice with copies. The hosted Figma starter file is not covered until its assets are audited. `publish` allows a release, but nothing is published until someone runs the publish command. Every release goes to the `preview` tag. Keep third-party notices, privately licensed site templates, local CMS data and credentials out of packages.
 
-Build on Node 24 with a frozen install. Run `pnpm build`, `pnpm release:pack` and `pnpm test:consumer`. The output directory artifacts/packages contains UI, contracts, create-usoro and their integrity inventory. Packages use the `@usoro` scope. Claim it on npm before publishing. Source workspaces stay private. Review the exact package contents, including embedded templates, before any release.
+Build on Node 24 with a frozen install. Run `pnpm build`, `pnpm release:pack` and `pnpm test:consumer`. The output directory artifacts/packages contains UI, contracts, create-usoro and their integrity inventory. Packages use the `@usoro` scope. Source workspaces stay private. Review the exact package contents, including embedded templates, before any release.
+
+### Publish the first preview
+
+npm can only trust a workflow for a package that already exists, so publish the first version from a terminal signed in to an owner of the `usoro` organization. Run this from a clean checkout of main:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm release:pack
+pnpm release:publish
+pnpm release:publish --confirm
+```
+
+The fourth command is a rehearsal. The last one publishes UI, contracts and create-usoro in that order. It stops if the checkout differs from main. If a run is interrupted, run it again and it skips versions that are already up. After the first release, configure trusted publishing for each package and use the workflow below.
+
+### Test a package before release
 
 To test from outside the repository, download the npm-preview artifact, unpack it and use absolute paths to the three tarballs. For a new workspace run the following from a fresh directory.
 

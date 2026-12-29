@@ -190,7 +190,7 @@ try {
     "example.tsx",
     'import { Button } from "./components/ui/usoro/button/button";\n<Button variant="primary" size="sm">Save</Button>;',
   );
-  assert.ok((await check()).includes("gj\\:bg-action"));
+  assert.ok((await check()).includes("usoro\\:bg-action"));
   await add("@usoro/checkbox", "@usoro/text-field", "@usoro/dialog");
   for (const name of [
     "checkbox",
@@ -202,8 +202,8 @@ try {
     assert.ok(existsSync(join(cwd, ui + name + "/" + name + ".tsx")));
   }
   const css = await check();
-  assert.ok(css.includes("gj\\:text-error"));
-  assert.ok(css.includes("gj\\:max-w-lg"));
+  assert.ok(css.includes("usoro\\:text-error"));
+  assert.ok(css.includes("usoro\\:max-w-lg"));
 } finally {
   server.close();
   rmSync(cwd, { recursive: true, force: true });

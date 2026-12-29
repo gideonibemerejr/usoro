@@ -47,15 +47,15 @@ export function Select({
       data-slot="select"
       data-size={size}
       className={classes(
-        "gj:grid gj:min-w-0 gj:gap-1.5 gj:text-ink gj:data-disabled:opacity-50",
+        "usoro:grid usoro:min-w-0 usoro:gap-1.5 usoro:text-ink usoro:data-disabled:opacity-50",
         className,
       )}
     >
-      <Label data-slot="select-label" className="gj:text-sm gj:font-semibold">
+      <Label data-slot="select-label" className="usoro:text-sm usoro:font-semibold">
         {label}
       </Label>
       <Button data-slot="select-trigger" className={fieldVariants({ size })}>
-        <SelectValue className="gj:flex-1 gj:truncate gj:text-left gj:data-placeholder:text-muted" />
+        <SelectValue className="usoro:flex-1 usoro:truncate usoro:text-left usoro:data-placeholder:text-muted" />
         <span aria-hidden="true">⌄</span>
       </Button>
       <Options items={items} emptyText={emptyText} />

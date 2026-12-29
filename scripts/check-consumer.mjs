@@ -38,8 +38,8 @@ try {
     "--input-type=module",
     "-e",
     `
-    import {Button} from "@gideonjr/ui/button";
-    import {resolve} from "@gideonjr/contracts/component";
+    import {Button} from "@usoro/ui/button";
+    import {resolve} from "@usoro/contracts/component";
     import assert from "node:assert/strict";
     assert.ok(Button && resolve);
   `,

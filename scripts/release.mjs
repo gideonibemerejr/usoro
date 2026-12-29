@@ -21,7 +21,8 @@ const versions = read("release.json");
 const licensed = existsSync("LICENSE") && versions.license !== "UNLICENSED";
 const json = (path, item) =>
   writeFileSync(path, JSON.stringify(item, null, 2) + "\n");
-function pack(dir, pkg) {
+function pack(dir, pkg, readme) {
+  copyFileSync(readme, join(dir, "README.md"));
   if (licensed) copyFileSync("LICENSE", join(dir, "LICENSE"));
   const manifest = {
     ...pkg,
@@ -31,6 +32,9 @@ function pack(dir, pkg) {
       type: "git",
       url: "git+https://github.com/gideonibemerejr/usoro.git",
     },
+    homepage: "https://github.com/gideonibemerejr/usoro#readme",
+    author: "Gideon Ibemere, Jr (https://gideonjr.dev)",
+    publishConfig: { access: "public", tag: versions.tag },
   };
   delete manifest.scripts;
   json(join(dir, "package.json"), manifest);
@@ -67,7 +71,7 @@ try {
         if (!existsSync(join(dest, path)))
           throw new Error("Build " + path + " before packaging");
     }
-    pack(dest, pkg);
+    pack(dest, pkg, "packages/" + part + "/README.md");
   }
   const dir = join(tmp, "cli");
   mkdirSync(join(dir, "scripts"), { recursive: true });
@@ -86,13 +90,18 @@ try {
   writeFileSync(join(dir, "scripts/create-usoro.mjs"), generator, {
     mode: 0o755,
   });
-  pack(dir, {
-    name: versions.generatorName,
-    version: versions.generatorVersion,
-    type: "module",
-    bin: { "create-usoro": "scripts/create-usoro.mjs" },
-    engines: { node: ">=24" },
-  });
+  pack(
+    dir,
+    {
+      name: versions.generatorName,
+      version: versions.generatorVersion,
+      description: "Create a Usoro design system workspace, or adopt one part.",
+      type: "module",
+      bin: { "create-usoro": "scripts/create-usoro.mjs" },
+      engines: { node: ">=24" },
+    },
+    "scripts/create-usoro.README.md",
+  );
   json(join(output, "inventory.json"), inventory);
   console.log(inventory.map((p) => p.filename).join("\n"));
 } finally {

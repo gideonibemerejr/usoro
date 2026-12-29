@@ -5,7 +5,7 @@
   ],
   "id": "text-field",
   "sourceVersion": "0.0.7",
-  "importPath": "@gideonjr/ui/text-field",
+  "importPath": "@usoro/ui/text-field",
   "exportName": "TextField",
   "booleanProps": [
     "isDisabled"
@@ -27,12 +27,12 @@
     }
   ],
   "tokens": [
-    "--gj-color-action",
-    "--gj-color-surface",
-    "--gj-color-ink",
-    "--gj-color-muted",
-    "--gj-color-outline",
-    "--gj-color-error"
+    "--usoro-color-action",
+    "--usoro-color-surface",
+    "--usoro-color-ink",
+    "--usoro-color-muted",
+    "--usoro-color-outline",
+    "--usoro-color-error"
   ],
   "guidance": "Supply label. Invalid needs an explicit error string from validation. Ask for the message if missing. Keep the current value.",
   "designOnly": [

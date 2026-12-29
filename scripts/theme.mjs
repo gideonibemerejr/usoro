@@ -36,7 +36,7 @@ export function themeCSS() {
   return (
     ":root{" +
     Object.entries(palette())
-      .map(([key, hex]) => "--gj-color-" + key + ":" + hex + ";")
+      .map(([key, hex]) => "--usoro-color-" + key + ":" + hex + ";")
       .join("") +
     "}"
   );

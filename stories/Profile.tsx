@@ -1,8 +1,8 @@
 "use client";
 import React, { useState } from "react";
-import { TextField } from "@gideonjr/ui/text-field";
-import { Checkbox } from "@gideonjr/ui/checkbox";
-import { Button } from "@gideonjr/ui/button";
+import { TextField } from "@usoro/ui/text-field";
+import { Checkbox } from "@usoro/ui/checkbox";
+import { Button } from "@usoro/ui/button";
 
 export function Profile() {
   const [name, setName] = useState("Gideon Jr.");
@@ -17,7 +17,7 @@ export function Profile() {
       noValidate
       style={{
         fontFamily: "Inter, system-ui, sans-serif",
-        color: "var(--gj-color-ink)",
+        color: "var(--usoro-color-ink)",
         display: "grid",
         gap: 18,
         width: "min(364px, 100%)",
@@ -59,8 +59,8 @@ export function Profile() {
           fontSize: 14,
           color:
             status === "saved"
-              ? "var(--gj-color-action)"
-              : "var(--gj-color-error)",
+              ? "var(--usoro-color-action)"
+              : "var(--usoro-color-error)",
         }}
       >
         {status === "failed"

@@ -4,6 +4,6 @@ const flag = figma.properties.boolean("Disabled");
 const text = JSON.stringify(figma.properties.string("Label"));
 export default {
   id: "Select",
-  imports: ['import { Select } from "@gideonjr/ui/select"'],
+  imports: ['import { Select } from "@usoro/ui/select"'],
   example: figma.code`<Select label={${text}} items={items} size="${size}" isDisabled={${flag}} />`,
 };

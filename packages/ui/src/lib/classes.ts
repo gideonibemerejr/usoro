@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-const merge = extendTailwindMerge({ prefix: "gj" });
+const merge = extendTailwindMerge({ prefix: "usoro" });
 export function cn(...values: ClassValue[]) {
   return merge(clsx(values));
 }

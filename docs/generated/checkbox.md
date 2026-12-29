@@ -2,7 +2,7 @@
 
 Pass a visible string as children. Use boolean props. Pair isSelected with onChange for controlled state.
 
-`import { Checkbox } from "@gideonjr/ui/checkbox"`
+`import { Checkbox } from "@usoro/ui/checkbox"`
 
 - Selected = True → isSelected={true}
 - Selected = False → isSelected={false}
@@ -13,4 +13,4 @@ Pass a visible string as children. Use boolean props. Pair isSelected with onCha
 
 Design only · Hover, Focus
 
-Tokens · --gj-color-action, --gj-color-on-action, --gj-color-surface, --gj-color-ink, --gj-color-outline
+Tokens · --usoro-color-action, --usoro-color-on-action, --usoro-color-surface, --usoro-color-ink, --usoro-color-outline

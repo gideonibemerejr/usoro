@@ -10,7 +10,7 @@
     "enum-map"
   ],
   "sourceVersion": "0.0.7",
-  "importPath": "@gideonjr/ui/button",
+  "importPath": "@usoro/ui/button",
   "props": {
     "variant": [
       "primary",
@@ -27,9 +27,9 @@
     ]
   },
   "tokens": [
-    "--gj-color-action",
-    "--gj-color-on-action",
-    "--gj-color-surface"
+    "--usoro-color-action",
+    "--usoro-color-on-action",
+    "--usoro-color-surface"
   ],
   "mappings": {
     "Variant": {

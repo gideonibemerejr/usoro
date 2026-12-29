@@ -15,7 +15,7 @@ import { populate } from "./handoff.mjs";
 
 const layers = ["ui", "contracts", "figma", "docs", "quality"];
 const usage =
-  "node scripts/create-usoro.mjs NAME [--layers ui,contracts,figma,docs,quality]";
+  "create-usoro NAME [--layers ui,contracts,figma,docs,quality]";
 const bundle = new URL("../templates.json", import.meta.url);
 const templates = existsSync(bundle)
   ? JSON.parse(readFileSync(bundle, "utf8"))
@@ -169,7 +169,7 @@ export function scaffold(
       ).dependencies;
       pkg.scripts.contracts = "node packages/contracts/src/generate.mjs";
       guide.push(
-        "Edit contracts/components records to match your own imports and versions. Run npm run contracts to validate and regenerate. The starter records reference @gideonjr/ui.",
+        "Edit contracts/components records to match your own imports and versions. Run npm run contracts to validate and regenerate. The starter records reference @usoro/ui.",
       );
     }
     if (has("docs") || has("ui") || has("figma")) {
@@ -276,7 +276,7 @@ export function scaffold(
         write(
           "tests/api-parity.test.mjs",
           source("tests/api-parity.test.mjs").replace(
-            "@gideonjr/contracts/component",
+            "@usoro/contracts/component",
             "../packages/contracts/src/component.ts",
           ),
         );

@@ -78,14 +78,14 @@ export function render(name, records, live = false) {
 <title>${escape(name)} · Components</title>
 <style>
 ${themeCSS()}
-body{margin:auto;max-width:52rem;padding:clamp(1rem,5vw,4rem);font:1.05rem/1.6 system-ui;color:var(--gj-color-ink);background:var(--gj-color-surface);overflow-wrap:anywhere}
+body{margin:auto;max-width:52rem;padding:clamp(1rem,5vw,4rem);font:1.05rem/1.6 system-ui;color:var(--usoro-color-ink);background:var(--usoro-color-surface);overflow-wrap:anywhere}
 h1,h2{line-height:1.1;letter-spacing:-.04em}h1{font-size:clamp(2rem,7vw,4rem);margin:.3em 0}h2{font-size:2rem}
-a,small{color:var(--gj-color-action)}nav{display:flex;gap:1rem;flex-wrap:wrap}section{border-top:1px solid var(--gj-color-outline);padding:1rem 0;margin-top:2rem}
-code{font-size:.92em;background:color-mix(in srgb,var(--gj-color-action) 9%,var(--gj-color-surface));padding:.2em .4em}dt{font-weight:600}dd{margin:0 0 .7em}
+a,small{color:var(--usoro-color-action)}nav{display:flex;gap:1rem;flex-wrap:wrap}section{border-top:1px solid var(--usoro-color-outline);padding:1rem 0;margin-top:2rem}
+code{font-size:.92em;background:color-mix(in srgb,var(--usoro-color-action) 9%,var(--usoro-color-surface));padding:.2em .4em}dt{font-weight:600}dd{margin:0 0 .7em}
 table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:1rem}
-th,td{text-align:left;vertical-align:top;padding:.8rem .3rem;border-bottom:1px solid var(--gj-color-outline)}
-th:first-child{width:39%}th[scope]{font-weight:500}thead{color:var(--gj-color-muted)}
-td strong{display:block;color:var(--gj-color-action)}.note{color:var(--gj-color-muted);font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:.8rem .3rem;border-bottom:1px solid var(--usoro-color-outline)}
+th:first-child{width:39%}th[scope]{font-weight:500}thead{color:var(--usoro-color-muted)}
+td strong{display:block;color:var(--usoro-color-action)}.note{color:var(--usoro-color-muted);font-size:.9rem}
 </style><main><small>COMPONENT REFERENCE</small><h1>${escape(name)}</h1>
 <nav>${components.map((c) => `<a href="#${escape(c.id)}">${escape(c.exportName)}</a>`).join("")}</nav>
 ${components

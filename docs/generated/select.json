@@ -5,7 +5,7 @@
   ],
   "id": "select",
   "sourceVersion": "0.0.7",
-  "importPath": "@gideonjr/ui/select",
+  "importPath": "@usoro/ui/select",
   "exportName": "Select",
   "booleanProps": [
     "isDisabled"
@@ -24,12 +24,12 @@
     "Label": "label"
   },
   "tokens": [
-    "--gj-color-action",
-    "--gj-color-on-action",
-    "--gj-color-ink",
-    "--gj-color-surface",
-    "--gj-color-outline",
-    "--gj-color-muted"
+    "--usoro-color-action",
+    "--usoro-color-on-action",
+    "--usoro-color-ink",
+    "--usoro-color-surface",
+    "--usoro-color-outline",
+    "--usoro-color-muted"
   ],
   "guidance": "Pass a visible label and items with stable unique string or numeric IDs. Use value and onChange for controlled selection. Use for a finite list. Disable unavailable options with isDisabled. Use Combobox when users need search. Figma choices are proposed.",
   "designOnly": [

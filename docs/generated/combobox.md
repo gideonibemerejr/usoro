@@ -2,7 +2,7 @@
 
 Pass a visible label and items with stable unique string or numeric IDs. Use value and onChange for controlled selection. Keep query text separate from selection. Use external filtering for server results and announce loading, errors and empty results. Figma choices are proposed.
 
-`import { Combobox } from "@gideonjr/ui/combobox"`
+`import { Combobox } from "@usoro/ui/combobox"`
 
 - Size = Small → size="sm"
 - Size = Medium → size="md"
@@ -13,4 +13,4 @@ Pass a visible label and items with stable unique string or numeric IDs. Use val
 
 Design only · Hover, Focus, Open
 
-Tokens · --gj-color-action, --gj-color-on-action, --gj-color-ink, --gj-color-surface, --gj-color-outline, --gj-color-muted
+Tokens · --usoro-color-action, --usoro-color-on-action, --usoro-color-ink, --usoro-color-surface, --usoro-color-outline, --usoro-color-muted

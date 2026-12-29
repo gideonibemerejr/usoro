@@ -1,6 +1,6 @@
 # Usoro 0.0.7 · MVP acceptance
 
-This preview keeps an existing team's library in place. For a quick demonstration, generate contracts and docs, adopt a Button with an existing import and compare the HTML and agent output. See [Bring one existing component](../README.md#bring-one-existing-component). The adapter preserves the package's version and import. Unknown design choices need a maintainer's decision.
+This preview keeps an existing team's library in place. For a quick demonstration, generate contracts and docs, adopt a Button with an existing import and compare the HTML and agent output. See [Bring one existing component](usage.md#bring-one-existing-component). The adapter preserves the package's version and import. Unknown design choices need a maintainer's decision.
 
 ## Run the checks
 

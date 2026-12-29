@@ -5,7 +5,7 @@
   ],
   "id": "select",
   "sourceVersion": "0.0.7",
-  "importPath": "@gideonjr/ui/select",
+  "importPath": "@usoro/ui/select",
   "exportName": "Select",
   "booleanProps": [
     "isDisabled"
@@ -21,12 +21,12 @@
     ]
   },
   "tokens": [
-    "--gj-color-action",
-    "--gj-color-on-action",
-    "--gj-color-ink",
-    "--gj-color-surface",
-    "--gj-color-outline",
-    "--gj-color-muted"
+    "--usoro-color-action",
+    "--usoro-color-on-action",
+    "--usoro-color-ink",
+    "--usoro-color-surface",
+    "--usoro-color-outline",
+    "--usoro-color-muted"
   ],
   "designOnly": [
     "Hover",

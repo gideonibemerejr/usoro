@@ -7,7 +7,7 @@
 <style>
 /* tokens */
 * { box-sizing:border-box }
-:root { --ink:var(--gj-color-ink); --muted:var(--gj-color-muted); --rule:#dedbe4; --accent:var(--gj-color-action); --lilac:color-mix(in srgb,var(--accent) 9%,white) }
+:root { --ink:var(--usoro-color-ink); --muted:var(--usoro-color-muted); --rule:#dedbe4; --accent:var(--usoro-color-action); --lilac:color-mix(in srgb,var(--accent) 9%,white) }
 body { margin:0; color:var(--ink); background:#f8f7fa; font:16px/1.5 system-ui,sans-serif }
 main,header { max-width:1170px; padding:0 clamp(16px,4vw,54px); margin:auto }
 header,nav,.bar,.actions,.meta { display:flex; align-items:center; gap:16px; flex-wrap:wrap }
@@ -35,7 +35,7 @@ textarea { resize:vertical; line-height:1.4 }
 textarea::placeholder { color:#726e7e }
 button { font-size:15px; font-weight:630; cursor:pointer; padding:12px 20px; border-color:var(--accent); color:var(--accent) }
 button:hover { background:var(--lilac) }
-#publish { background:var(--accent); color:var(--gj-color-on-action) }
+#publish { background:var(--accent); color:var(--usoro-color-on-action) }
 #publish:disabled,button:disabled { cursor:default; color:#655f6d; border-color:var(--rule); background:#e8e5ed }
 :focus-visible { outline:3px solid #8b4ccb; outline-offset:3px }
 .actions { gap:10px; margin-top:6px }

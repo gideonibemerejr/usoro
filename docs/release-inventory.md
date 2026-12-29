@@ -12,7 +12,7 @@ The repository preview is 0.0.7. UI source is 0.0.7, the contracts workspace pac
 
 ## Starter components
 
-Each ID is also the suffix of its `@gideonjr/ui/` import. Hover and Focus are design-only in the starter records. Keep keyboard focus visible. Never persist interaction states as variant props.
+Each ID is also the suffix of its `@usoro/ui/` import. Hover and Focus are design-only in the starter records. Keep keyboard focus visible. Never persist interaction states as variant props.
 
 | ID and original set | Design choices and code | Runtime inputs and review cases | States to verify |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ The enum adapter does not translate arbitrary label text. Label is a separate st
 
 ### Tokens
 
-The [theme](../packages/ui/src/theme.css) defines action, on-action, surface, ink, muted, outline and error. The generated CSS uses the `--gj-color-` prefix. Button uses action, on-action and surface. Checkbox also uses ink and outline. TextField uses action, surface, ink, muted, outline and error. Dialog uses ink, surface, muted and action. The token coverage test compares these records with static theme utilities in the starter components. Compare the compiled styles, Storybook, docs and the Figma modes before closing R3.
+The [theme](../packages/ui/src/theme.css) defines action, on-action, surface, ink, muted, outline and error. The generated CSS uses the `--usoro-color-` prefix. Button uses action, on-action and surface. Checkbox also uses ink and outline. TextField uses action, surface, ink, muted, outline and error. Dialog uses ink, surface, muted and action. The token coverage test compares these records with static theme utilities in the starter components. Compare the compiled styles, Storybook, docs and the Figma modes before closing R3.
 
 ## Minimum inputs and evidence
 
@@ -58,4 +58,4 @@ Record the source version separately from the schema version. The component read
 
 Run `pnpm test`, `pnpm contracts`, `pnpm registry` and inspect generated diffs. Run `pnpm test:registry` for clean consumer installs, `pnpm figma:parse` for local parsing and `pnpm build:storybook` followed by `pnpm test:browser` for browser interactions. Record skipped checks and hosted prerequisites separately.
 
-Before public distribution, settle npm names, licensing, asset permissions and hosting. Keep separately licensed documentation templates outside the reusable starter. A public repository alone does not settle redistribution rights.
+Before public distribution, settle asset permissions and hosting. The `usoro` organization on npm owns the `@usoro` scope. The first publish claims `create-usoro`. Original code uses the [MIT License](../LICENSE). Keep separately licensed documentation templates outside the reusable starter. A public repository alone does not settle redistribution rights.

@@ -1,6 +1,7 @@
 {
   "name": "usoro",
   "private": true,
+  "license": "MIT",
   "packageManager": "pnpm@11.25.0",
   "engines": {
     "node": ">=22.18"
@@ -31,6 +32,7 @@
     "test:consumer": "node scripts/check-consumer.mjs",
     "test:visual": "node tests/visual.mjs",
     "release:pack": "node scripts/release.mjs",
+    "release:publish": "node scripts/publish.mjs",
     "preview": "node scripts/preview.mjs",
     "generate": "pnpm contracts && node scripts/handoff.mjs && pnpm theme && pnpm registry && pnpm reference",
     "test:sanity": "node --test tests/sanity.test.mjs",
@@ -39,8 +41,8 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@figma/code-connect": "^2.2.0",
-    "@gideonjr/contracts": "workspace:*",
-    "@gideonjr/ui": "workspace:*",
+    "@usoro/contracts": "workspace:*",
+    "@usoro/ui": "workspace:*",
     "@storybook/react-vite": "^10.6.11",
     "@tailwindcss/cli": "^4",
     "@types/react": "^19",

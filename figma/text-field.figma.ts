@@ -8,6 +8,6 @@ const state = figma.properties.enum("State", {
 const label = JSON.stringify(figma.properties.string("Label"));
 export default {
   id: "TextField",
-  imports: ['import { TextField } from "@gideonjr/ui/text-field"'],
+  imports: ['import { TextField } from "@usoro/ui/text-field"'],
   example: figma.code`<TextField label={${label}}${state} />`,
 };

@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { Select } from "@gideonjr/ui/select";
-import { Combobox } from "@gideonjr/ui/combobox";
-import { Dialog } from "@gideonjr/ui/dialog";
-import { Button } from "@gideonjr/ui/button";
-import { TextField } from "@gideonjr/ui/text-field";
+import { Select } from "@usoro/ui/select";
+import { Combobox } from "@usoro/ui/combobox";
+import { Dialog } from "@usoro/ui/dialog";
+import { Button } from "@usoro/ui/button";
+import { TextField } from "@usoro/ui/text-field";
 
 export default { title: "Components/Dialog", component: Dialog };
 

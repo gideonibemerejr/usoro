@@ -3,15 +3,15 @@
   "requiredCapabilities": ["enum-map"],
   "id": "dialog",
   "sourceVersion": "0.0.7",
-  "importPath": "@gideonjr/ui/dialog",
+  "importPath": "@usoro/ui/dialog",
   "exportName": "Dialog",
   "booleanProps": ["isDismissable"],
   "props": { "size": ["sm", "md"], "isDismissable": ["true", "false"] },
   "tokens": [
-    "--gj-color-surface",
-    "--gj-color-ink",
-    "--gj-color-muted",
-    "--gj-color-action"
+    "--usoro-color-surface",
+    "--usoro-color-ink",
+    "--usoro-color-muted",
+    "--usoro-color-action"
   ],
   "designOnly": ["Hover", "Focus"],
   "mappings": {

@@ -1,6 +1,7 @@
 {
-  "generatorName": "@gideonjr/create-usoro",
+  "generatorName": "create-usoro",
   "generatorVersion": "0.0.7",
-  "license": "UNLICENSED",
-  "publish": false
+  "license": "MIT",
+  "tag": "preview",
+  "publish": true
 }

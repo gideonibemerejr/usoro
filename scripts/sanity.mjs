@@ -2,10 +2,12 @@
 export const query = `*[
   _type == "usoroGuidance" && componentId == $id &&
   sourceVersion == $sourceVersion && importPath == $importPath &&
-  exportName == $exportName && !(_id in path("drafts.**")) &&
+  exportName == $exportName && coalesce(importKind, "named") == $importKind &&
+  !(_id in path("drafts.**")) &&
   !(_id in path("versions.**"))
 ][0...2]{
   "_source": _id, "id": componentId, sourceVersion, importPath, exportName,
+  "importKind": coalesce(importKind, "named"),
   revision, purpose, "examples": coalesce(examples, []),
   "cautions": coalesce(cautions, []), "links": coalesce(links, [])
 }`;
@@ -21,7 +23,13 @@ export function sanityProvider({ projectId, dataset, token, request = fetch }) {
   const endpoint =
     "https://" + projectId + ".api.sanity.io/v2025-02-19/data/query/" + dataset;
   return {
-    async readPublished({ id, sourceVersion, importPath, exportName }) {
+    async readPublished({
+      id,
+      sourceVersion,
+      importPath,
+      exportName,
+      importKind = "named",
+    }) {
       const url = new URL(endpoint);
       url.searchParams.set("perspective", "published");
       url.searchParams.set("query", query);
@@ -30,6 +38,7 @@ export function sanityProvider({ projectId, dataset, token, request = fetch }) {
         sourceVersion,
         importPath,
         exportName,
+        importKind,
       }))
         url.searchParams.set("$" + name, JSON.stringify(value));
       const response = await request(url, {

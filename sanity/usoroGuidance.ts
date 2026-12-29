@@ -14,6 +14,13 @@ export default defineType({
         }),
     ),
     defineField({
+      name: "importKind",
+      title: "Import style",
+      type: "string",
+      initialValue: "named",
+      options: { list: ["named", "default"] },
+    }),
+    defineField({
       name: "revision",
       title: "Guidance revision",
       type: "number",

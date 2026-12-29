@@ -1,4 +1,21 @@
 // Presentation for validated snapshots. The docs-only scaffold has no npm dependencies.
+export function importFor({
+  importKind = "named",
+  exportName,
+  importPath,
+  requiredCapabilities = [],
+}) {
+  if (
+    !["named", "default"].includes(importKind) ||
+    (importKind === "default") !==
+      requiredCapabilities.includes("default-import")
+  )
+    throw new Error("Check importKind and the default-import capability.");
+  const binding =
+    importKind === "default" ? exportName : "{ " + exportName + " }";
+  return "import " + binding + " from " + JSON.stringify(importPath);
+}
+
 export function choicesFor(c) {
   const rows = [];
   for (const [property, mapping] of Object.entries(c.mappings)) {

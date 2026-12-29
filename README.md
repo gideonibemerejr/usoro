@@ -81,6 +81,16 @@ Open `button-preview/index.html`. You'll see Primary translated to `appearance="
 
 To use your own component, copy the example record, fill in your real import, version, props and mappings, and run `adopt` with a new destination. The [contract guide](docs/contracts.md) covers each field.
 
+If your Button is a **default export**, run `npm run adopt -- docs/button.default.json default-preview` in the same workspace. In this [CVA example](docs/generated/defaultButton.json), Primary and Medium become:
+
+```tsx
+import Button from "@/ui/action"
+
+<Button variant="default" size="default">Save</Button>
+```
+
+Your app owns the component and the alias, so [check the import against your app](docs/contracts.md#verify-an-existing-button) before trusting a generated snippet.
+
 ## Pick a starting point
 
 The primary user is a design engineer joining an established team. They should be able to find one missing capability and add only that.
@@ -119,6 +129,8 @@ These eight requirements define Usoro 1.0. Each one is a promise to the person u
 - **0.1 · Adopt one part.** Publish the generator, components and contracts. Verify a real Figma duplicate, then run every starting point from a clean environment.
 - **0.5 · Survive change.** Test against more existing systems. Cover a second theme, a stale CMS revision, an unavailable provider and a deprecated option. Add an extension guide for contributors.
 - **1.0 · Make it dependable.** Freeze the public API, tokens and record schema. Publish compatibility commitments, migrations and rollback instructions, with evidence for all eight requirements.
+
+Follow the [MVP tracker](https://github.com/gideonibemerejr/usoro/issues/22) and the [milestones through 1.0](https://github.com/gideonibemerejr/usoro/milestones).
 
 New components come from documented use cases. The transaction review workflow in Storybook drove Dialog, Select and Combobox. Date selection and a data table are proposed next.
 

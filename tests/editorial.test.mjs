@@ -33,6 +33,12 @@ test("the local provider persists compatible revisions and rejects a second writ
   const saved = provider.publish(key, copy, 0);
   const reopened = localProvider(path);
   assert.deepEqual(reopened.readPublished(key), saved);
+  assert.deepEqual(
+    reopened.readPublished(identity({ ...custom, importKind: "named" })),
+    saved,
+  );
+  const separate = identity({ ...custom, importKind: "default" });
+  assert.equal(reopened.readPublished(separate).status, "missing");
   assert.throws(() => provider.publish(key, copy, 0), Conflict);
   for (const change of [
     { sourceVersion: "2.2.0" },

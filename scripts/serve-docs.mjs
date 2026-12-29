@@ -8,7 +8,7 @@ import { localProvider, withGuidance } from "./guidance.mjs";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 
-import { choicesFor } from "./choices.mjs";
+import { choicesFor, importFor } from "./choices.mjs";
 
 const escape = (value) =>
   String(value)
@@ -93,7 +93,7 @@ ${components
     (
       c,
     ) => `<section id="${escape(c.id)}"><small>v${escape(c.sourceVersion)}</small>
-<h2>${escape(c.exportName)}</h2><code>import { ${escape(c.exportName)} } from ${escape(JSON.stringify(c.importPath))}</code>
+<h2>${escape(c.exportName)}</h2><code>${escape(importFor(c))}</code>
 ${approved(c, live)}
 ${c.figmaStatus === "proposed" ? "<p>Proposed Figma mapping</p>" : ""}
 ${designChoices(c)}

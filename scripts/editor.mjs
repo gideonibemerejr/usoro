@@ -66,11 +66,10 @@ async function openComponent(id) {
     ...data.components.map(([value, label]) => new Option(label, value)),
   );
   component.value = data.id;
-  const { sourceVersion, importPath, exportName } = data.key;
+  const { sourceVersion, exportName } = data.key;
   find("#version").textContent = "Component v" + sourceVersion;
   find("h2").textContent = exportName;
-  find("#source").textContent =
-    "import { " + exportName + " } from " + JSON.stringify(importPath);
+  find("#source").textContent = data.importStatement;
   revision.replaceChildren(
     ...data.history.map(
       ({ revision: n }, i) =>

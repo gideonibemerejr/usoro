@@ -9,7 +9,13 @@ import { scaffold } from "../scripts/create-usoro.mjs";
 import { adopt } from "../scripts/adopt.mjs";
 import { populate } from "../scripts/handoff.mjs";
 import { render } from "../scripts/serve-docs.mjs";
-import { custom, existing, starter, textField } from "../examples/catalog.mjs";
+import {
+  custom,
+  defaultButton,
+  existing,
+  starter,
+  textField,
+} from "../examples/catalog.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({
@@ -31,7 +37,7 @@ try {
   await local.route("**/*", (route) => route.abort());
   const html = readFileSync("figma/handoff.html", "utf8");
   await local.setContent(
-    populate(html, { custom, existing, starter, textField }),
+    populate(html, { custom, existing, starter, textField, defaultButton }),
   );
   const selection = local.locator("#component");
   const design = local.locator("#property");
@@ -66,6 +72,12 @@ try {
   assert.ok(
     (await code.innerText()).includes(textField.reviewChoices[0].reason),
   );
+  await selection.selectOption({ index: 4 });
+  const defaultImport = 'import Button from "@/ui/action"';
+  assert.ok((await code.innerText()).startsWith(defaultImport + "\n"));
+  assert.match(await code.innerText(), /variant="default"/);
+  await choice.selectOption("Success");
+  assert.equal(await decision.innerText(), "Review required");
   assert.ok(
     await local.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -89,7 +101,7 @@ try {
   console.log("Passed existing-system docs and offline translation checks.");
   const temp = mkdtempSync(join(tmpdir(), "editor-"));
   const workspace = scaffold("editor", ["docs"], temp);
-  adopt(custom, join(workspace, "example"));
+  adopt(defaultButton, join(workspace, "example"));
   const processDocs = spawn(
     process.execPath,
     ["scripts/serve-docs.mjs", "--edit", "--record", "example/agent.json"],
@@ -120,9 +132,10 @@ try {
     const api = new URL("/agent.json", url);
     const live = async () => (await (await fetch(api)).json()).button;
     await purpose.fill("Private draft");
+    assert.equal(await editor.locator("#source").innerText(), defaultImport);
     await preview.click();
     await editor.getByText("Private preview", { exact: true }).waitFor();
-    assert.equal((await live()).guidance, custom.guidance);
+    assert.equal((await live()).guidance, defaultButton.guidance);
     assert.ok(!editor.url().includes("#"));
     assert.ok(
       await editor.evaluate(
@@ -160,10 +173,12 @@ try {
     const saved = await live();
     assert.equal(saved.guidance, "Save the profile");
     assert.equal(saved.editorial.revision, 3);
-    assert.deepEqual(saved.props, custom.props);
+    assert.deepEqual(saved.props, defaultButton.props);
+    assert.equal(saved.importKind, "default");
     await editor.goto(new URL("/", url).href);
     await editor.getByText("Save the profile", { exact: true }).waitFor();
-    await editor.getByText('appearance="brand"', { exact: true }).waitFor();
+    await editor.getByText(defaultImport, { exact: true }).waitFor();
+    await editor.getByText('variant="default"', { exact: true }).waitFor();
     await editor.close();
     console.log(
       "Passed scaffolded editor preview, isolation, publication, rollback and mobile axe checks.",

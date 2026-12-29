@@ -34,7 +34,7 @@ A new library version starts from its own contract copy. A missing publication r
 
 ## Connect another CMS
 
-The public boundary in [guidance.mjs](../scripts/guidance.mjs) is `await provider.readPublished({ id, sourceVersion, importPath, exportName })`. Return `{ status: "missing" }` or a published record like this fictional example.
+The public boundary in [guidance.mjs](../scripts/guidance.mjs) is `await provider.readPublished({ id, sourceVersion, importPath, exportName, importKind })`. Named exports retain the original four-field key. For default exports, match and return `importKind: "default"` as well. The reader keeps guidance for those two imports separate. Return `{ status: "missing" }` or a published record like this fictional example.
 
 ```json
 {
@@ -57,7 +57,7 @@ The included editor uses the local provider’s history and publish operations. 
 
 ## Use Sanity Studio
 
-Register the default export from [usoroGuidance.ts](../sanity/usoroGuidance.ts) in your Studio's schema types. Install Sanity only in that Studio. Keep one guidance document per component ID, source version, import path and export name. Use the same spelling as your contract. Supply a positive revision and increment it on every publication, including restores. Keep examples, cautions and links public-safe.
+Register the default export from [usoroGuidance.ts](../sanity/usoroGuidance.ts) in your Studio's schema types. Install Sanity only in that Studio. Keep one guidance document per component ID, source version, import path, export name and import style. Existing documents with no import style resolve to named exports. Use the same spelling as your contract. Supply a positive revision and increment it on every publication, including restores. Keep examples, cautions and links public-safe.
 
 Run the reader with your project and dataset. Set SANITY_READ_TOKEN in the server environment only if the dataset requires a reader token. The local editor remains independent.
 
@@ -70,4 +70,4 @@ SANITY_PROJECT_ID=myproject SANITY_DATASET=production npm run docs:sanity
 3. Restore the first wording through Studio history. Increment the revision before publishing again.
 4. A missing match uses the contract copy. Ambiguous or unreachable data displays a notice and preserves contract facts. To switch back, stop the server and run npm run docs.
 
-The hosted reader requests only published documents and has no mutation endpoint. Another CMS can implement readPublished using the same four identity fields. Credentials, roles and history remain with the provider.
+The hosted reader requests only published documents and has no mutation endpoint. Another CMS can implement readPublished using the same identity fields. Credentials, roles and history remain with the provider.

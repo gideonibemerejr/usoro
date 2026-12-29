@@ -2,7 +2,7 @@
 
 Use a verb as the label. Reserve primary for the main action. Set type="submit" only for form submission. Defaults are primary, md and button.
 
-`import { Button } from "@gideonjr/ui/button"`
+`import { Button } from "@usoro/ui/button"`
 
 - Variant = Primary → variant="primary"
 - Variant = Secondary → variant="secondary"

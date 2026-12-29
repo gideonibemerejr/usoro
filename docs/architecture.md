@@ -8,7 +8,7 @@
 
 ## 0.0.3 · Product identity
 
-Usoro is the name of the project. The public npm scope is undecided. Display names, design token prefixes and public imports are separate decisions. The UI palette now feeds Storybook, docs and the Figma plugin. Apply it explicitly in a duplicate.
+Usoro is the name of the project. Packages use the `@usoro` scope, and the generator is `create-usoro`. The scope matches the shadcn registry name, so both install paths read the same. Display names, design token prefixes and public imports are separate decisions. The UI palette now feeds Storybook, docs and the Figma plugin. Apply it explicitly in a duplicate.
 
 ## Decision records
 

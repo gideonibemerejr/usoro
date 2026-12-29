@@ -2,7 +2,7 @@
 
 Supply label. Invalid needs an explicit error string from validation. Ask for the message if missing. Keep the current value.
 
-`import { TextField } from "@gideonjr/ui/text-field"`
+`import { TextField } from "@usoro/ui/text-field"`
 
 - State = Default → isDisabled={false}
 - State = Disabled → isDisabled={true}

@@ -5,7 +5,7 @@
   ],
   "id": "button",
   "sourceVersion": "0.0.7",
-  "importPath": "@gideonjr/ui/button",
+  "importPath": "@usoro/ui/button",
   "exportName": "Button",
   "props": {
     "variant": [

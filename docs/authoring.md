@@ -11,9 +11,9 @@ Use CVA for explicit visual choices such as Button size and emphasis. Infer thei
 Import the theme once. The built CSS covers classes used in the component sources. Additional utilities need to be emitted by the consuming app with its own matching Tailwind configuration. Plain CSS selectors work without Tailwind.
 
 ```tsx
-import "@gideonjr/ui/theme.css"
-import { Button, buttonVariants } from "@gideonjr/ui/button"
-import { Checkbox } from "@gideonjr/ui/checkbox"
+import "@usoro/ui/theme.css"
+import { Button, buttonVariants } from "@usoro/ui/button"
+import { Checkbox } from "@usoro/ui/checkbox"
 
 <Button className="gj:px-3 account-save">Save</Button>
 <Checkbox className={({ isSelected }) => isSelected ? "selected" : ""}>

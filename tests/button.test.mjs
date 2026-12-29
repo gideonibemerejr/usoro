@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Button } from "@gideonjr/ui/button";
+import { Button } from "@usoro/ui/button";
 import { starter, existing, custom } from "../examples/catalog.mjs";
-import { resolve, reference, component } from "@gideonjr/contracts/component";
+import { resolve, reference, component } from "@usoro/contracts/component";
 const render = (props) =>
   renderToStaticMarkup(createElement(Button, props, "Save"));
 test("native-only catalog reports a gap for visual emphasis", () =>
@@ -36,11 +36,11 @@ test("preserve optional additions and reject incompatible input", () => {
 });
 test("compiled client entry and CSS contain expected directives and tokens", () => {
   assert.match(
-    readFileSync(new URL(import.meta.resolve("@gideonjr/ui/button")), "utf8"),
+    readFileSync(new URL(import.meta.resolve("@usoro/ui/button")), "utf8"),
     /^["']use client["']/,
   );
   const css = readFileSync(
-    new URL(import.meta.resolve("@gideonjr/ui/theme.css")),
+    new URL(import.meta.resolve("@usoro/ui/theme.css")),
     "utf8",
   );
   for (const token of starter.tokens) assert.ok(css.includes(token));
@@ -56,6 +56,6 @@ test("render defaults, form submission and disabled state independently", () => 
   assert.match(render({ isDisabled: true }), /disabled/);
 });
 test("no global barrel", async () =>
-  await assert.rejects(import("@gideonjr/ui"), {
+  await assert.rejects(import("@usoro/ui"), {
     code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
   }));

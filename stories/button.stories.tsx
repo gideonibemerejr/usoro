@@ -1,4 +1,4 @@
-import { Button } from "@gideonjr/ui/button";
+import { Button } from "@usoro/ui/button";
 export default { title: "Components/Button", component: Button };
 export const Primary = { args: { children: "Save changes" } };
 export const Secondary = {

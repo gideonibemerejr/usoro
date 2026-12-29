@@ -8,6 +8,6 @@ const size = figma.properties.enum("Size", { Medium: "md", Small: "sm" });
 const label = JSON.stringify(figma.properties.string("Label"));
 export default {
   id: "Button",
-  imports: ['import { Button } from "@gideonjr/ui/button"'],
+  imports: ['import { Button } from "@usoro/ui/button"'],
   example: figma.code`<Button variant="${variant}" size="${size}">{${label}}</Button>`,
 };

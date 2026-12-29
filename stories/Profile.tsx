@@ -1,8 +1,8 @@
 "use client";
 import React, { useState } from "react";
-import { TextField } from "@gideonjr/ui/text-field";
-import { Checkbox } from "@gideonjr/ui/checkbox";
-import { Button } from "@gideonjr/ui/button";
+import { TextField } from "@usoro/ui/text-field";
+import { Checkbox } from "@usoro/ui/checkbox";
+import { Button } from "@usoro/ui/button";
 
 export function Profile() {
   const [name, setName] = useState("Gideon Jr.");

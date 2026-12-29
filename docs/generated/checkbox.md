@@ -2,7 +2,7 @@
 
 Pass a visible string as children. Use boolean props. Pair isSelected with onChange for controlled state.
 
-`import { Checkbox } from "@gideonjr/ui/checkbox"`
+`import { Checkbox } from "@usoro/ui/checkbox"`
 
 - Selected = True → isSelected={true}
 - Selected = False → isSelected={false}

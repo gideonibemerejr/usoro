@@ -2,22 +2,22 @@
 
 ## Preview only
 
-The release policy is [release.json](../release.json). Original code is currently UNLICENSED. No open-source grant has been selected. The proposed option is [MIT](https://opensource.org/license/mit) for original code, with the copyright and permission notice included. Confirm authorship and coverage before adoption. Audit Figma assets separately. Keep third-party notices, privately licensed site templates, local CMS data and credentials out of packages.
+The release policy is [release.json](../release.json). Original code in this repository is available under the [MIT License](../LICENSE). Keep the copyright and permission notice with copies. The hosted Figma starter file is not covered until its assets are audited. npm publication stays off while `publish` is false. Keep third-party notices, privately licensed site templates, local CMS data and credentials out of packages.
 
-Build on Node 24 with a frozen install. Run `pnpm build`, `pnpm release:pack` and `pnpm test:consumer`. The output directory artifacts/packages contains UI, contracts, create-usoro and their integrity inventory. The npm scope is provisional. Source workspaces stay private. Review the exact package contents, including embedded templates, before any release.
+Build on Node 24 with a frozen install. Run `pnpm build`, `pnpm release:pack` and `pnpm test:consumer`. The output directory artifacts/packages contains UI, contracts, create-usoro and their integrity inventory. Packages use the `@usoro` scope. Claim it on npm before publishing. Source workspaces stay private. Review the exact package contents, including embedded templates, before any release.
 
 To test from outside the repository, download the npm-preview artifact, unpack it and use absolute paths to the three tarballs. For a new workspace run the following from a fresh directory.
 
 ```sh
 npm init -y
-npm install /path/to/gideonjr-create-usoro-0.0.7.tgz
+npm install /path/to/create-usoro-0.0.7.tgz
 npx --no-install create-usoro studio
 cd studio
 npm install
 npm run verify
 ```
 
-The manual [distribution workflow](../.github/workflows/release.yml) runs in dry-run mode by default. The publish job needs an approved license and LICENSE file, publication enabled in release.json, an explicit publish dispatch on main, USORO_PUBLISH set to true, and an npm environment with registry trust configured per package for release.yml. Configure environment review and restrict it to main before enabling. Never store a registry token in a template. Avoid reusing a published version. For partial publication, inspect each registry version and integrity before a recovery release.
+The manual [distribution workflow](../.github/workflows/release.yml) runs in dry-run mode by default. The publish job needs the LICENSE file, publication enabled in release.json, an explicit publish dispatch on main, USORO_PUBLISH set to true, and an npm environment with registry trust configured per package for release.yml. Configure environment review and restrict it to main before enabling. Never store a registry token in a template. Avoid reusing a published version. For partial publication, inspect each registry version and integrity before a recovery release.
 
 ## Checks on main
 

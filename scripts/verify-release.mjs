@@ -13,7 +13,7 @@ const dir = "artifacts/packages/";
 const inventory = json(dir + "inventory.json");
 assert.deepEqual(
   inventory.map((x) => x.name),
-  ["@gideonjr/ui", "@gideonjr/contracts", policy.generatorName],
+  ["@usoro/ui", "@usoro/contracts", policy.generatorName],
 );
 for (const { filename, licensed, integrity } of inventory) {
   assert.ok(licensed);

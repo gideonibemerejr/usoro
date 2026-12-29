@@ -98,7 +98,7 @@ export function Save() {
 }
 ```
 
-Use within a form. Override --gj-color-action and --gj-color-on-action together and check contrast. No packages have been published.
+Use within a form. Override --usoro-color-action and --usoro-color-on-action together and check contrast. No packages have been published.
 
 ## Review a transaction
 

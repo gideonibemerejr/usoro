@@ -8,5 +8,5 @@ export const Disabled = {
   args: { children: "Save changes", isDisabled: true },
 };
 export const CustomClasses = {
-  args: { children: "Save changes", className: "gj:px-3 gj:rounded-sm" },
+  args: { children: "Save changes", className: "usoro:px-3 usoro:rounded-sm" },
 };

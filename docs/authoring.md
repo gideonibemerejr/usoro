@@ -15,13 +15,13 @@ import "@usoro/ui/theme.css"
 import { Button, buttonVariants } from "@usoro/ui/button"
 import { Checkbox } from "@usoro/ui/checkbox"
 
-<Button className="gj:px-3 account-save">Save</Button>
+<Button className="usoro:px-3 account-save">Save</Button>
 <Checkbox className={({ isSelected }) => isSelected ? "selected" : ""}>
   Show my name
 </Checkbox>
 ```
 
-Static strings and React Aria callbacks are merged after the base classes. For conflicting gj-prefixed utilities the last one wins. Unprefixed app classes are preserved. The buttonVariants recipe returns the base class string for a given size and variant. It does not add any button behavior.
+Static strings and React Aria callbacks are merged after the base classes. For conflicting usoro-prefixed utilities the last one wins. Unprefixed app classes are preserved. The buttonVariants recipe returns the base class string for a given size and variant. It does not add any button behavior.
 
 ## Styling hooks
 

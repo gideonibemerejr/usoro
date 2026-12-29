@@ -8,10 +8,10 @@
   "booleanProps": ["isDismissable"],
   "props": { "size": ["sm", "md"], "isDismissable": ["true", "false"] },
   "tokens": [
-    "--gj-color-surface",
-    "--gj-color-ink",
-    "--gj-color-muted",
-    "--gj-color-action"
+    "--usoro-color-surface",
+    "--usoro-color-ink",
+    "--usoro-color-muted",
+    "--usoro-color-action"
   ],
   "designOnly": ["Hover", "Focus"],
   "mappings": {

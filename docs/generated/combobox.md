@@ -13,4 +13,4 @@ Pass a visible label and items with stable unique string or numeric IDs. Use val
 
 Design only · Hover, Focus, Open
 
-Tokens · --gj-color-action, --gj-color-on-action, --gj-color-ink, --gj-color-surface, --gj-color-outline, --gj-color-muted
+Tokens · --usoro-color-action, --usoro-color-on-action, --usoro-color-ink, --usoro-color-surface, --usoro-color-outline, --usoro-color-muted

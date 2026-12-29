@@ -2,9 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Button, buttonVariants } from "@gideonjr/ui/button";
-import { Checkbox } from "@gideonjr/ui/checkbox";
-import { TextField } from "@gideonjr/ui/text-field";
+import { Button, buttonVariants } from "@usoro/ui/button";
+import { Checkbox } from "@usoro/ui/checkbox";
+import { TextField } from "@usoro/ui/text-field";
 const render = (c, p) => renderToStaticMarkup(createElement(c, p));
 test("Button merges prefixed utilities, preserves external classes and exposes its recipe", () => {
   const html = render(Button, {

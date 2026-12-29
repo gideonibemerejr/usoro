@@ -121,7 +121,7 @@ test("existing Figma Button can keep its own names and file without adopting the
     "Quiet",
     "Scale",
     "Caption",
-    "@gideonjr/ui/button",
+    "@usoro/ui/button",
   ])
     assert.ok(source.includes(name));
 });

@@ -5,7 +5,7 @@
   ],
   "id": "select",
   "sourceVersion": "0.0.7",
-  "importPath": "@gideonjr/ui/select",
+  "importPath": "@usoro/ui/select",
   "exportName": "Select",
   "booleanProps": [
     "isDisabled"

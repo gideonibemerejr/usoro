@@ -5,7 +5,7 @@
   ],
   "id": "dialog",
   "sourceVersion": "0.0.7",
-  "importPath": "@gideonjr/ui/dialog",
+  "importPath": "@usoro/ui/dialog",
   "exportName": "Dialog",
   "booleanProps": [
     "isDismissable"

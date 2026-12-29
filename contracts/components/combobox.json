@@ -5,7 +5,7 @@
   ],
   "id": "combobox",
   "sourceVersion": "0.0.7",
-  "importPath": "@gideonjr/ui/combobox",
+  "importPath": "@usoro/ui/combobox",
   "exportName": "Combobox",
   "booleanProps": [
     "isDisabled"

@@ -1,4 +1,4 @@
-import { TextField } from "@gideonjr/ui/text-field";
+import { TextField } from "@usoro/ui/text-field";
 export default { title: "Components/TextField", component: TextField };
 export const Default = {
   args: {

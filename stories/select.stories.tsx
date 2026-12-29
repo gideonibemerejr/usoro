@@ -1,4 +1,4 @@
-import { Select } from "@gideonjr/ui/select";
+import { Select } from "@usoro/ui/select";
 export default { title: "Components/Select", component: Select };
 const items = [
   { id: "all", label: "All statuses" },

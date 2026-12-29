@@ -62,8 +62,8 @@ export default defineConfig(
         {
           paths: [
             {
-              name: "@gideonjr/ui",
-              message: "Use a component subpath, e.g. @gideonjr/ui/button.",
+              name: "@usoro/ui",
+              message: "Use a component subpath, e.g. @usoro/ui/button.",
             },
           ],
         },

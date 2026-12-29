@@ -5,7 +5,7 @@
   ],
   "id": "checkbox",
   "sourceVersion": "0.0.7",
-  "importPath": "@gideonjr/ui/checkbox",
+  "importPath": "@usoro/ui/checkbox",
   "exportName": "Checkbox",
   "booleanProps": [
     "isSelected",

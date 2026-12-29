@@ -1,4 +1,4 @@
-import { reference, resolve, schema } from "@gideonjr/contracts/component";
+import { reference, resolve, schema } from "@usoro/contracts/component";
 import * as catalog from "./catalog.mjs";
 import { populate } from "../scripts/handoff.mjs";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";

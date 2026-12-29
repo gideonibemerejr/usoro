@@ -3,7 +3,7 @@ import {
   Combobox,
   useOptionSearch,
   type OptionLoader,
-} from "@gideonjr/ui/combobox";
+} from "@usoro/ui/combobox";
 export default { title: "Components/Combobox", component: Combobox };
 const accounts = [
   { id: "op", label: "Operating" },

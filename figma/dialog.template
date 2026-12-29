@@ -4,6 +4,6 @@ const flag = figma.properties.boolean("Outside dismiss");
 const text = JSON.stringify(figma.properties.string("Title"));
 export default {
   id: "Dialog",
-  imports: ['import { Dialog } from "@gideonjr/ui/dialog"'],
+  imports: ['import { Dialog } from "@usoro/ui/dialog"'],
   example: figma.code`<Dialog trigger={trigger} title={${text}} size="${size}" isDismissable={${flag}}>{children}</Dialog>`,
 };

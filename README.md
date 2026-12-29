@@ -1,27 +1,74 @@
 # Usoro
 
-**Design engineering infrastructure by Gideon Jr.** · Preview 0.0.7
+**Design engineering infrastructure for teams that already have a design system.**
 
-[Usoro](https://nkowaokwu.com/word?word=usoro) is an Igbo word for a system, pattern or process. Use the tools together or add a single capability to an existing design system.
+[Usoro](https://nkowaokwu.com/word?word=usoro) is an Igbo word for a system, pattern or process. It connects a team's Figma file, component code, usage guidance and coding agents through one reviewed contract per component. Take the whole system or adopt one part, and keep your own names, imports and tokens either way.
 
-- **Existing team** — Start with the three Button catalogs below. Keep your own component names, imports, tokens and conventions.
-- **Designers** — Open the [Figma starter](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=3-95) and follow the [free Figma guide](figma/START.md). Download figma/handoff.html and open it locally without npm or Dev Mode.
-- **React teams** — [Install individual components with shadcn](docs/registry.md) and edit the source in your app.
-- **New project** — Create a local workspace with the layers you need.
+By [Gideon Ibemere, Jr](https://gideonjr.dev) · Preview 0.0.7 · [Product contract](#the-product-contract) · [Quickstart](#quickstart) · [Roadmap](#roadmap) · [Docs](#documentation)
 
-Usoro is the product name. The workspace uses `@gideonjr/ui` and `@gideonjr/contracts`. These imports work inside this repository. No public npm release is required.
+> This README describes the product Usoro is being built to be. The [product contract](#the-product-contract) marks what the preview does today and what is still ahead.
 
-Edit [the shared theme](packages/ui/src/theme.css) and run `pnpm theme`. Storybook, the library and docs use the same semantic colors. Apply the regenerated palette to a Figma copy with the local plugin.
+## The problem
 
-[Check the MVP criteria](docs/acceptance.md) · [Test the package previews](docs/distribution.md) · [Use a different CMS](docs/editorial.md#use-sanity-studio)
+A designer picks `Variant = Primary` in Figma. What should a developer, or an agent, write in code?
 
-See [Component authoring](docs/authoring.md) for typed variants, state callbacks and styling hooks.
+It depends on which Button the app imports.
 
-## Bring one existing component
+| Button | What it accepts | What Primary means |
+| --- | --- | --- |
+| A team's own library (example) | `appearance`: `brand`, `quiet` | `appearance="brand"` |
+| Usoro starter | `variant`: `primary`, `secondary` | `variant="primary"` |
+| A native-only Button (example) | `type`: `button`, `reset`, `submit` | Nothing yet. Ask the maintainer. |
 
-[Download the offline comparison](docs/generated/button-comparison.html) and open it in a browser. Choose Primary in three libraries. One uses `appearance="brand"`, one cannot express emphasis, and Usoro uses `variant="primary"`. Native form behavior stays independent.
+The third row is why this project exists. An agent that guesses `type="submit"` has written code that looks plausible and can submit a form nobody asked it to submit.
 
-To try a component from your own library, generate only contracts and docs from a Usoro checkout with Node 24.
+Visual choices, component APIs and usage guidance usually evolve in separate places. People fill the gaps by asking each other. Agents fill them by guessing.
+
+## How it works
+
+Each component has one JSON record that says what the component accepts and how design terms translate to code. Every reader works from that record.
+
+```mermaid
+flowchart LR
+  F[Figma choices] --> C
+  A[Component API] --> C
+  G[Usage guidance] --> C
+  C[Reviewed contract] --> H[Docs for people]
+  C --> J[JSON for agents]
+  C --> O[Offline design handoff]
+```
+
+This is the part of a record that translates Primary for a team with its own library:
+
+```json
+{
+  "id": "button",
+  "sourceVersion": "2.1.0",
+  "importPath": "@example/controls",
+  "props": { "appearance": ["brand", "quiet"] },
+  "mappings": {
+    "Variant": {
+      "prop": "appearance",
+      "values": { "Primary": "brand", "Secondary": "quiet" }
+    }
+  }
+}
+```
+
+Resolving a design choice against a record gives one of four answers:
+
+| Result | Meaning | What to do |
+| --- | --- | --- |
+| `mapped` | The choice has a supported prop and value | Use it |
+| `text-binding` | The choice is free text, such as a label | Pass the text to the named prop |
+| `design-only` | The choice is an interaction state, such as Hover | Leave it out of the props |
+| `review` | The record has no supported answer | Stop and ask the maintainer |
+
+`review` is a real result, with the component, version and reason attached. An agent gets a specific question to bring back instead of a blank to fill.
+
+## Quickstart
+
+You need Node 24 and a checkout of this repository. No accounts or npm release are required.
 
 ```sh
 node scripts/create-usoro.mjs team-guide --layers contracts,docs
@@ -30,146 +77,110 @@ npm install
 npm run adopt -- docs/button.example.json button-preview
 ```
 
-Open `button-preview/index.html` for the human reference or `button-preview/handoff.html` to try a choice offline. The same directory contains `reference.md` and `agent.json`. Only Zod is required. The generator does not inspect an installed component or contact Figma.
+Open `button-preview/index.html`. You'll see Primary translated to `appearance="brand"` for a fictional team's Button. The same directory has `agent.json` for coding agents, `reference.md`, and `handoff.html`, where a designer can try choices offline.
 
-Copy the example to a separate JSON file and enter your actual import, export, installed version, tokens, guidance and choices. Run the command with this record and a new destination. Adoption validates the input and refuses to overwrite an existing directory. It does not replace the six starter records. See the [contract guide](docs/contracts.md) to integrate reviewed records into a catalog.
+To use your own component, copy the example record, fill in your real import, version, props and mappings, and run `adopt` with a new destination. The [contract guide](docs/contracts.md) covers each field.
 
-In the monorepo after installing dependencies, the equivalent is `pnpm adopt docs/generated/custom.json button-preview`.
+## Pick a starting point
 
-## Edit guidance locally
+The primary user is a design engineer joining an established team. They should be able to find one missing capability and add only that.
 
-Run `pnpm docs:edit` from this checkout, or `npm run docs:edit` in a generated docs workspace. Open the private link printed in your terminal. Preview a change, publish it locally, then compare the refreshed docs with `/agent.json`. Both readers use the same revision.
+| You have | Start here | You keep |
+| --- | --- | --- |
+| An existing component library | [Map one component](#quickstart) with the contract alone | Component names, imports, tokens |
+| An existing Figma library | [Bind your Button](figma/START.md#bring-your-own-figma-button) to the UI package | Your file, property names, values |
+| An existing CMS | [Connect a provider](docs/editorial.md#connect-another-cms) for usage guidance | Your editor, roles, history |
+| Figma and no code | [Duplicate the starter](figma/START.md) on a free plan | One local file, no npm or Dev Mode |
+| Nothing yet | [Create a workspace](docs/usage.md#create-a-workspace) with every layer | A foundation you can edit |
 
-To use the existing Button from the adoption example, run `npm run docs:edit -- --record button-preview/agent.json` inside `team-guide`. See [the editorial guide](docs/editorial.md) for restoration, local storage and the CMS interface.
+React teams can also [install single components with shadcn](docs/registry.md) and own the source.
 
-## Create a workspace
+When these paths compete, independent adoption wins. Defaults that only suit the starter stay in the generator.
 
-Use Node 24 from a checkout of this repository. The local preview creates a new directory under your current working directory. It never installs dependencies automatically. No npm publication or hosted credentials are required.
+## The product contract
 
-```sh
-node scripts/create-usoro.mjs studio
-cd studio
-npm install
-npm run check
-npm run contracts
-npm run figma:parse
-npm run storybook
-```
+These eight requirements define Usoro 1.0. Each one is a promise to the person using it, and a release needs evidence for it.
 
-Start `npm run docs` in a second terminal in the generated directory. The local reference at http://127.0.0.1:4173 reads the contract bundle on refresh. It contains no licensed template assets.
+| | The promise | In the preview | Still ahead |
+| --- | --- | --- | --- |
+| **R1 Installation** | One command creates a named system with Storybook and docs, and never overwrites existing files | Works from a checkout and from packaged previews | Public npm install |
+| **R2 Design parity** | Every supported Figma choice becomes a valid prop, an explicit translation or a documented design-only state | Six local sets, checked against simulated files | Verification on a real duplicate and in Dev Mode |
+| **R3 Customization** | One theme change reaches the library, stories, docs and Figma | UI, docs and the plugin palette share tokens | Comparison against live Figma modes |
+| **R4 Quality** | Every component has a typed API, keyboard behavior, accessible naming and a visual baseline | Automated type, keyboard, axe and screenshot checks | Manual assistive technology checks |
+| **R5 Knowledge** | People and agents read the same released facts, and an unsupported choice says what is missing | Docs, agent JSON and handoff come from one record | A repeat check on each release candidate |
+| **R6 Editorial access** | A writer previews, publishes and restores guidance without a code change, and drafts stay private | Local editor and Sanity reader behind one interface | Permission and Studio review per deployment |
+| **R7 Portability** | A team keeps its names and imports, and can replace the CMS without touching components | Existing-code fixture and a provider swap | Recorded runs of all five starting points |
+| **R8 Maintenance** | Upgrades preserve local edits and come with migration and rollback steps | Unsupported required capabilities are rejected | A full upgrade and rollback rehearsal |
 
-For an independent install, run one of these examples from the checkout.
+[Acceptance](docs/acceptance.md) has the commands and evidence behind each row.
 
-```sh
-node scripts/create-usoro.mjs atlas --layers contracts
-node scripts/create-usoro.mjs palette --layers ui,docs
-node scripts/create-usoro.mjs bindings --layers figma
-node scripts/create-usoro.mjs reference --layers docs
-node scripts/create-usoro.mjs team-checks --layers quality
-```
+## Roadmap
 
-Choose any combination of ui, contracts, figma, docs and quality. Quality adds an independent GitHub workflow, review planner, lint rules and tests for selected layers. Run `npm run verify` after install. The generated README lists the available commands. The Figma layer includes local templates and a link to the original starter. Duplicate the file manually and rebind the URLs before publishing. Docs without contracts use a snapshot. The contracts layer includes example records that need your own API details.
+- **0.1 · Adopt one part.** Publish the generator, components and contracts. Verify a real Figma duplicate, then run every starting point from a clean environment.
+- **0.5 · Survive change.** Test against more existing systems. Cover a second theme, a stale CMS revision, an unavailable provider and a deprecated option. Add an extension guide for contributors.
+- **1.0 · Make it dependable.** Freeze the public API, tokens and record schema. Publish compatibility commitments, migrations and rollback instructions, with evidence for all eight requirements.
 
-Use a fresh lowercase name. Existing directories, files and symlinks are refused. A failed copy leaves the destination available for retry. If a process is forcibly killed, inspect any hidden staging directory before removing it. If npm install is interrupted, rerun it inside the generated directory. Keep your edits there.
+New components come from documented use cases. The transaction review workflow in Storybook drove Dialog, Select and Combobox. Date selection and a data table are proposed next.
 
-## Run the comparison
+Autonomous publishing, runtime-generated interfaces and other UI frameworks are out of scope for now.
 
-Use Node 24 and pnpm 11.25.0. From this directory run
+## Decisions that shape it
+
+**The contract doesn't dictate prop names.** I was reading the schema and couldn't explain why `props` accepted any string when I'm used to being strict about what `variant` can be. A global list of names would force a team to rename `appearance` before they could use the tooling, which is the migration Usoro is supposed to spare them. So the shared format stays open, and each record is strict about its own component.
+
+**A record can agree with itself and still be wrong.** While testing that decision I changed a mapping to a bad value and the resolver caught it. Then I changed the allowed list to match, and everything passed. The starter components are checked against their built TypeScript declarations. Checking an outside team's declarations is an open question, and until it's answered their maintainer has to review the record.
+
+**Appearance never implies behavior.** Primary doesn't mean submit. The contract keeps visual emphasis and form behavior separate, even when that means returning a question.
+
+**Writers and engineers own different facts.** Guidance can change through a CMS. Imports, props and versions can't. If the CMS is unavailable, the reviewed contract text still appears.
+
+[ADR 0001](docs/decisions/0001-contract-vocabulary.md) has the full reasoning for the first two, with an experiment you can run.
+
+## Documentation
+
+The docs are part of the product, so each kind of knowledge has one home.
+
+| Question | Where it's answered |
+| --- | --- |
+| What are we promising? | [Product contract](#the-product-contract) |
+| Why is it built this way? | [Architecture](docs/architecture.md) and [decision records](docs/decisions/0001-contract-vocabulary.md) |
+| What does this component accept? | [Component records](contracts/components), which generate the [references](docs/generated) |
+| How do I do a specific task? | [Usage](docs/usage.md), [contracts](docs/contracts.md), [registry](docs/registry.md), [Figma](figma/START.md), [editorial](docs/editorial.md), [authoring](docs/authoring.md) |
+| How do we know it works? | [Acceptance](docs/acceptance.md) and [release inventory](docs/release-inventory.md) |
+| How does a change get in? | [Review](docs/review.md), [distribution](docs/distribution.md) and [agent instructions](AGENTS.md) |
+
+The process behind them:
+
+1. **Start with a question someone would actually ask.** ADR 0001 is titled "Who decides what a Button prop can be called?"
+2. **Record the decision with its consequences.** Include what it doesn't solve and when to revisit it.
+3. **Make the example runnable.** A reader should be able to test the claim.
+4. **Generate anything that can drift.** Prop lists and mappings come from the records. CI regenerates them and checks for differences.
+5. **Keep promises and evidence apart.** A plan, a parsed template or a skipped check doesn't count as verification.
+
+## Work on Usoro
+
+Use Node 24 and pnpm 11.25.0.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm test
+pnpm storybook
 ```
 
-This builds both packages, checks TypeScript, generates Markdown and JSON in docs/generated, then runs the tests. Run `pnpm reference` again after changing examples/catalog.mjs. The existing catalog models the native-only API from the earlier Turborepo example. The custom catalog is fictional.
+In Storybook, open **Components → Dialog → Transaction Review**. The first save fails on purpose, so you can see the note survive a retry.
 
-| Request | Existing native Button | Custom library | Starter |
-| --- | --- | --- | --- |
-| Variant = Primary | Request review | appearance="brand" | variant="primary" |
-| Focus = Visible | Design only | Design only | Design only |
+| Path | Contents |
+| --- | --- |
+| [`packages/contracts`](packages/contracts) | Record schema, resolver and reference generator. Depends only on Zod. |
+| [`packages/ui`](packages/ui) | Button, Checkbox, TextField, Dialog, Select and Combobox, built on React Aria, CVA and Tailwind |
+| [`contracts`](contracts) | The reviewed records and their generated bundle |
+| [`figma`](figma) | Starter plugin, Code Connect templates and offline handoff |
+| [`scripts`](scripts) | Workspace generator, adoption, docs server and release tooling |
 
-## Find a component contract
+Before opening a PR, run `pnpm review:checks` and follow the [review guide](docs/review.md).
 
-Edit one JSON file per starter component under [contracts/components](contracts/components). Run `pnpm contracts` to rebuild the [manifest](contracts/manifest.json), [schema](contracts/component.schema.json) and [combined bundle](contracts/contracts.json). Use the manifest for discovery or the bundle for a single request. The existing and custom Button adapters stay in examples/catalog.mjs so their shared Button id cannot shadow the starter.
+## Status and license
 
-Run `pnpm reference` to refresh the comparison docs and `pnpm registry` to update installable items. The registry payload at r/contracts.json installs the tooling. Teams supply their own reviewed component records.
+Usoro is an open-source preview. Packages are not on npm yet. They will publish as `@usoro/ui`, `@usoro/contracts` and `create-usoro`.
 
-## Adopt only the contract
-
-With the [registry configured](docs/registry.md), run `npx shadcn@4.24.1 add @usoro/contracts`. This copies the validator, resolver, index generator, fictional Button example and [adaptation guide](docs/contracts.md) into your lib directory. Only Zod is added. Your existing components and agent instructions stay untouched.
-
-Without shadcn, build packages/contracts and use its component subpath with Zod. No React, Figma or CMS dependency. Copy one example record and declare the actual package version, import, supported values, guidance and mappings. Use resolve for each design choice. A review result must go to the maintainer before generating code. Never turn visual emphasis into form submission. The current records are hand-authored. Checking their accuracy against installed code remains a maintainer responsibility.
-
-## Use the starter in a workspace React 19 app
-
-```tsx
-import '@gideonjr/ui/theme.css'
-import { Button } from '@gideonjr/ui/button'
-
-export function Save() {
-  return <Button type="submit" variant="primary">Save changes</Button>
-}
-```
-
-Use within a form. Override --gj-color-action and --gj-color-on-action together and check contrast. No packages have been published.
-
-## Review a transaction
-
-Run `pnpm storybook` and open Components → Dialog → Transaction Review. Edit the note on fictional transaction TX-1042. The first save fails intentionally. Retry to save in memory. Escape or Cancel discards the current draft and returns focus to the trigger. Read Only has no edit controls. There is no backend.
-
-```tsx
-import { Button } from "@gideonjr/ui/button"
-import { Dialog } from "@gideonjr/ui/dialog"
-
-export function Payment() {
-  return (
-    <Dialog title="Payment details" trigger={<Button>View details</Button>}>
-      <p>Payment TX-1042 was received on December 18.</p>
-    </Dialog>
-  )
-}
-```
-
-Use a React Aria compatible trigger. Provide a visible title and localize closeLabel when needed. For controlled use, pass isOpen and onOpenChange together. Outside clicks dismiss only with isDismissable. The [Dialog contract](contracts/components/dialog.json) includes composition metadata. Its Figma choices are proposed. The generator only emits Code Connect templates for the three original sets.
-
-## Try the profile editor
-
-Run `pnpm storybook` after installing and open Patterns → Profile → Save And Retry. Edit the name and toggle visibility with Space. A single character triggers validation. The first valid submission simulates a failure. Retry succeeds with the edits intact. Cancel restores the original fixture. This demo has no backend.
-
-Run `pnpm build:storybook` then `pnpm test:browser` to test the static build. Set CHROME_PATH to a local Chromium or Chrome executable if it isn't /usr/bin/chromium. The test loads the static files directly and does not need a web server.
-
-## Editable design and Code Connect
-
-[Start here](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=3-95) · [Edit profile](https://www.figma.com/design/r0Fc00yjWn1SyW7GqEpjfT?node-id=7-12)
-
-The three figma/*.figma.ts templates reference the original component sets. Run `pnpm figma:parse` locally. Before using a duplicate, replace each url directive with the corresponding new set link and adapt imports. Recheck Label and variant names. Do not publish against the original file. Local parsing does not verify Dev Mode. The checkbox snippet requires a state setter and a live selected value in the consuming app. Invalid fields require validationMessage from the form. The legacy development plugin creates only the original Button preview.
-
-## Scope
-
-This is an original Turbo workspace. The design variables and hand-maintained catalogs are not synced automatically. Remaining work includes live Code Connect, duplicate verification, Chromatic baselines, additional accessibility checks, a hosted CMS adapter, redistributable documentation, Changesets and public CLI distribution. npm scope and distribution licenses remain undecided.
-
-## Filter the transaction queue
-
-In Components → Dialog → Transaction Review, choose Flagged and type “pa”. The flagged transaction stays visible until you select Payroll. That account has only a cleared transaction, so the queue shows an empty state. Reset filters restores both rows.
-
-```tsx
-import { Select } from "@gideonjr/ui/select"
-import { Combobox } from "@gideonjr/ui/combobox"
-
-export function Filters() {
-  return (
-    <>
-      <Select label="Status" items={[{ id: "flagged", label: "Flagged" }, { id: "cleared", label: "Cleared" }]} />
-      <Combobox label="Account" items={[{ id: "pay", label: "Payroll" }, { id: "op", label: "Operating" }]} />
-    </>
-  )
-}
-```
-
-Use stable, unique IDs and pass `value` and `onChange` for controlled selection. Set `isDisabled` on an unavailable item. Combobox filters locally by default. For remote data, pass `filterMode="external"`, `inputValue` and `onInputChange`. Keep the query separate from the selected ID. When controlling both, update the displayed label on selection.
-
-The [async story](stories/combobox.stories.tsx) uses `useOptionSearch(query, load)` with a stable loader accepting a query and AbortSignal. The hook ignores superseded results and returns items, status and retry. The example simulates latency and failure locally. The [Select](contracts/components/select.json) and [Combobox](contracts/components/combobox.json) design mappings are proposals pending Figma verification.
-
-## Review Usoro
-
-Use [the six-critic review guide](docs/review.md) for a whole-project audit or pre-PR review. Run `pnpm review:all` to plan a full audit and `pnpm review:checks` for local verification. Optional visual uploads are disabled by default.
+The original code in this repository is available under the [MIT License](LICENSE). The hosted Figma starter file is not covered yet, and dependencies keep their own licenses.

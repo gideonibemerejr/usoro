@@ -96,7 +96,7 @@ export function bindButton(fileKey, map, dest = ".usoro/bindings") {
       json(label) +
       "));",
     'export default {id:"Button",imports:[' +
-      json('import { Button } from "@gideonjr/ui/button"') +
+      json('import { Button } from "@usoro/ui/button"') +
       "],",
     'example: figma.code`<Button variant="${variant}" size="${size}">{${label}}</Button>`};',
     "",

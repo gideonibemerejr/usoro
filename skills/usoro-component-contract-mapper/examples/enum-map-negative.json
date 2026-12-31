@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "requiredCapabilities": ["enum-map"],
+  "id": "example-badge",
+  "sourceVersion": "1.0.0",
+  "importPath": "@example/ui/badge",
+  "exportName": "Badge",
+  "props": {
+    "emphasis": ["low", "high"]
+  },
+  "tokens": [],
+  "guidance": "Synthetic evidence source: Example Badge API v1.0.0, § Props (invented solely for this example). Requested choice Weight=Bold is unresolved and intentionally omitted from mappings; record it in review notes.",
+  "designOnly": [],
+  "mappings": {
+    "Visual": {
+      "prop": "emphasis",
+      "values": {
+        "Subtle": "low"
+      }
+    }
+  }
+}

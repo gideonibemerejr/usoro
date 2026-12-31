@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requiredCapabilities": ["enum-map"],
+  "id": "example-badge",
+  "sourceVersion": "1.0.0",
+  "importPath": "@example/ui/badge",
+  "exportName": "Badge",
+  "booleanProps": [],
+  "props": {
+    "emphasis": ["low", "high"]
+  },
+  "tokens": [],
+  "guidance": "Draft only. Cite sources in guidance and keep a mapping evidence ledger keyed by mappings.<property>.values.<designValue> in the review report.",
+  "designOnly": [],
+  "mappings": {
+    "Visual": {
+      "prop": "emphasis",
+      "values": {
+        "Subtle": "low"
+      }
+    }
+  }
+}
